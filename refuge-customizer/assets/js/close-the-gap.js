@@ -20,7 +20,7 @@
     var slides = root.querySelectorAll(".ros-circle-slide");
     var stats = root.querySelectorAll(".ros-stat");
     var green = root.querySelector(".ros-ring-fill--green");
-    var red = root.querySelector(".ros-ring-fill--red");
+    var yellow = root.querySelector(".ros-ring-fill--yellow");
     var title = root.querySelector(".ros-stage-title");
     var narrative = root.querySelector(".ros-narrative");
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -86,7 +86,7 @@
 
     function setRing(beat) {
       paint(green, GREEN_RINGS[beat]);
-      paint(red, RED_RINGS[beat]);
+      paint(yellow, RED_RINGS[beat]);
     }
 
     function litFor(beat) {

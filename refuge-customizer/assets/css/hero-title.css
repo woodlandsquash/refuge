@@ -1,0 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&display=swap");
+
+.ros-hero-header {
+  width: 100%;
+  max-width: 100%;
+  color: #fff;
+  font-family: var(--refuge-display-font, "Zilla Slab", Georgia, serif);
+  line-height: 1.05;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ros-hero-header *,
+.ros-hero-header *::before,
+.ros-hero-header *::after {
+  box-sizing: border-box;
+}
+
+h1.ros-hero-header.ros-hero-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-family: var(--refuge-display-font, "Zilla Slab", Georgia, serif);
+  font-size: clamp(2.4rem, 5.6vw, 4.8rem);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 0.98;
+  letter-spacing: normal;
+  text-align: center;
+  text-transform: none;
+}
+
+h1.ros-hero-header.ros-hero-title::before,
+h1.ros-hero-header.ros-hero-title::after {
+  content: none;
+  display: none;
+}
+
+.ros-hero-header .ros-hero-above,
+.ros-hero-header .ros-hero-below,
+.ros-hero-header .ros-hero-highlight {
+  display: block;
+}
+
+.ros-hero-header .ros-hero-above,
+.ros-hero-header .ros-hero-below {
+  color: #fff;
+}
+
+.ros-hero-header .ros-hero-highlight {
+  margin-top: 0.08em;
+}
+
+.ros-hero-header .ros-hero-accent,
+.ros-hero-header .ros-hero-yellow {
+  color: var(--refuge-yellow, #ffd100);
+}
+
+.ros-hero-header .ros-hero-accent {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.16em;
+  margin-right: 0.22em;
+}
+
+.ros-hero-header .ros-hero-underline {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 0.02em;
+  width: 104%;
+  height: 0.28em;
+  color: var(--refuge-yellow, #ffd100);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ros-hero-header .ros-hero-below {
+  margin-top: 0.12em;
+}

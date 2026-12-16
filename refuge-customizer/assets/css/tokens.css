@@ -1,0 +1,7 @@
+:root {
+  --refuge-yellow: #ffd100;
+  --refuge-green: #168a45;
+  --refuge-gray: #3a4654;
+  --refuge-heading-font: var(--et_global_heading_font, sans-serif), Helvetica, Arial, Lucida, sans-serif;
+  --refuge-display-font: "Zilla Slab", Georgia, serif;
+}

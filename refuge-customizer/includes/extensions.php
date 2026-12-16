@@ -21,6 +21,11 @@ function refuge_customizer_extensions() {
             'shortcode' => 'close_the_gap_animation',
             'show_in_admin_preview' => false,
         ),
+        'hero-title' => array(
+            'label' => 'Hero Title',
+            'shortcode' => 'refuge_hero_title',
+            'show_in_admin_preview' => true,
+        ),
     );
 }
 

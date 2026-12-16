@@ -23,7 +23,7 @@ $refuge_label = $refuge_content['stage_title'] !== '' ? $refuge_content['stage_t
           <div class="ros-ring-wrap">
             <svg class="ros-ring" viewBox="0 0 100 100" aria-hidden="true">
               <circle class="ros-ring-track" cx="50" cy="50" r="44"></circle>
-              <circle class="ros-ring-fill ros-ring-fill--red" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 50 50)"></circle>
+              <circle class="ros-ring-fill ros-ring-fill--yellow" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 50 50)"></circle>
               <circle class="ros-ring-fill ros-ring-fill--green" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 50 50)"></circle>
             </svg>
             <div class="ros-ring-circle">

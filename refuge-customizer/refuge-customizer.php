@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Refuge Customizer
- * Description:       Interactive extensions for Refuge Outreach Services. Place Close the Gap with [close_the_gap_animation].
- * Version:           2.0.0
+ * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title] and Close the Gap with [close_the_gap_animation].
+ * Version:           2.1.0
  * Author:            Refuge Outreach Services
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -15,22 +15,32 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('REFUGE_CUSTOMIZER_VERSION', '2.0.0');
+define('REFUGE_CUSTOMIZER_VERSION', '2.1.0');
 define('REFUGE_CUSTOMIZER_FILE', __FILE__);
 define('REFUGE_CUSTOMIZER_URL', plugin_dir_url(__FILE__));
 define('REFUGE_CUSTOMIZER_PATH', plugin_dir_path(__FILE__));
 
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/extensions.php';
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/content.php';
+require_once REFUGE_CUSTOMIZER_PATH . 'includes/hero.php';
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/render.php';
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/settings.php';
 
 function refuge_customizer_register_assets() {
+    if (!wp_style_is('refuge-customizer-tokens', 'registered')) {
+        wp_register_style(
+            'refuge-customizer-tokens',
+            REFUGE_CUSTOMIZER_URL . 'assets/css/tokens.css',
+            array(),
+            REFUGE_CUSTOMIZER_VERSION
+        );
+    }
+
     if (!wp_style_is('refuge-customizer-close-the-gap', 'registered')) {
         wp_register_style(
             'refuge-customizer-close-the-gap',
             REFUGE_CUSTOMIZER_URL . 'assets/css/close-the-gap.css',
-            array(),
+            array('refuge-customizer-tokens'),
             REFUGE_CUSTOMIZER_VERSION
         );
     }
@@ -44,28 +54,43 @@ function refuge_customizer_register_assets() {
             true
         );
     }
+
+    if (!wp_style_is('refuge-customizer-hero', 'registered')) {
+        wp_register_style(
+            'refuge-customizer-hero',
+            REFUGE_CUSTOMIZER_URL . 'assets/css/hero-title.css',
+            array('refuge-customizer-tokens'),
+            REFUGE_CUSTOMIZER_VERSION
+        );
+    }
 }
 
-function refuge_customizer_enqueue_assets() {
+function refuge_customizer_enqueue_close_the_gap_assets() {
     refuge_customizer_register_assets();
     wp_enqueue_style('refuge-customizer-close-the-gap');
     wp_enqueue_script('refuge-customizer-close-the-gap');
 }
 
+function refuge_customizer_enqueue_hero_assets() {
+    refuge_customizer_register_assets();
+    wp_enqueue_style('refuge-customizer-hero');
+}
+
 /**
- * @param mixed $content Post or layout content.
+ * @param mixed  $content Post or layout content.
+ * @param string $tag     Shortcode tag.
  */
-function refuge_customizer_content_has_shortcode($content) {
+function refuge_customizer_content_has_tag($content, $tag) {
     if (!is_string($content) || $content === '') {
         return false;
     }
 
-    if (shortcode_exists('close_the_gap_animation') && has_shortcode($content, 'close_the_gap_animation')) {
+    if (shortcode_exists($tag) && has_shortcode($content, $tag)) {
         return true;
     }
 
-    return false !== strpos($content, '[close_the_gap_animation')
-        || false !== strpos($content, '&#91;close_the_gap_animation');
+    return false !== strpos($content, '[' . $tag)
+        || false !== strpos($content, '&#91;' . $tag);
 }
 
 function refuge_customizer_enqueue_for_main_query() {
@@ -81,18 +106,22 @@ function refuge_customizer_enqueue_for_main_query() {
         return;
     }
 
-    if (refuge_customizer_content_has_shortcode($post->post_content)) {
-        refuge_customizer_enqueue_assets();
+    if (refuge_customizer_content_has_tag($post->post_content, 'close_the_gap_animation')) {
+        refuge_customizer_enqueue_close_the_gap_assets();
+    }
+    if (refuge_customizer_content_has_tag($post->post_content, 'refuge_hero_title')) {
+        refuge_customizer_enqueue_hero_assets();
     }
 }
 add_action('wp_enqueue_scripts', 'refuge_customizer_enqueue_for_main_query');
 
 function refuge_customizer_print_late_style() {
-    if (!wp_style_is('refuge-customizer-close-the-gap', 'enqueued') || wp_style_is('refuge-customizer-close-the-gap', 'done')) {
-        return;
+    $handles = array('refuge-customizer-tokens', 'refuge-customizer-close-the-gap', 'refuge-customizer-hero');
+    foreach ($handles as $handle) {
+        if (wp_style_is($handle, 'enqueued') && !wp_style_is($handle, 'done')) {
+            wp_print_styles($handle);
+        }
     }
-
-    wp_print_styles('refuge-customizer-close-the-gap');
 }
 add_action('wp_footer', 'refuge_customizer_print_late_style', 1);
 
@@ -107,17 +136,39 @@ function refuge_customizer_close_the_gap_shortcode() {
         return refuge_customizer_placeholder('close-the-gap-animation');
     }
 
-    refuge_customizer_enqueue_assets();
+    refuge_customizer_enqueue_close_the_gap_assets();
     return refuge_customizer_render_close_the_gap();
 }
 add_shortcode('close_the_gap_animation', 'refuge_customizer_close_the_gap_shortcode');
 
 /**
- * Save the built-in copy and the default preview switches once.
+ * [refuge_hero_title]
+ *
+ * The published page always renders the title. WordPress and Divi previews
+ * render a placeholder only when this extension's preview switch is off.
  */
-function refuge_customizer_activate() {
+function refuge_customizer_hero_title_shortcode() {
+    if (refuge_customizer_use_placeholder('hero-title')) {
+        return refuge_customizer_placeholder('hero-title');
+    }
+
+    refuge_customizer_enqueue_hero_assets();
+    return refuge_customizer_render_hero_title();
+}
+add_shortcode('refuge_hero_title', 'refuge_customizer_hero_title_shortcode');
+
+/**
+ * Save built-in copy the first time each option is missing.
+ *
+ * Already-active installs pick up a new extension here, because WordPress
+ * does not run the activation hook again when files are replaced.
+ */
+function refuge_customizer_seed_options() {
     if (get_option('refuge_customizer_close_the_gap', null) === null) {
         add_option('refuge_customizer_close_the_gap', refuge_customizer_close_the_gap_defaults());
+    }
+    if (get_option('refuge_customizer_hero_title', null) === null) {
+        add_option('refuge_customizer_hero_title', refuge_customizer_hero_title_defaults());
     }
 
     if (get_option('refuge_customizer_admin_preview', null) === null) {
@@ -128,4 +179,9 @@ function refuge_customizer_activate() {
         add_option('refuge_customizer_admin_preview', $preview);
     }
 }
+
+function refuge_customizer_activate() {
+    refuge_customizer_seed_options();
+}
+add_action('init', 'refuge_customizer_seed_options');
 register_activation_hook(REFUGE_CUSTOMIZER_FILE, 'refuge_customizer_activate');

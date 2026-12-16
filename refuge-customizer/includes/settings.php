@@ -28,6 +28,7 @@ function refuge_customizer_render_settings_page() {
     }
 
     $content = refuge_customizer_close_the_gap_content();
+    $hero = refuge_customizer_hero_title_content();
     $preview = get_option('refuge_customizer_admin_preview', array());
     if (!is_array($preview)) {
         $preview = array();
@@ -95,7 +96,18 @@ function refuge_customizer_render_settings_page() {
     refuge_customizer_text_field('CTA URL', 'refuge-cta-url', 'refuge_customizer_close_the_gap[cta_url]', $content['cta_url']);
     echo '<p class="description">The gold button. The URL can be a full link or an on-page link such as #get-involved.</p>';
 
-    submit_button('Save Close the Gap');
+    echo '<h2>Hero Title</h2>';
+    echo '<p>Shortcode: <code>[refuge_hero_title]</code></p>';
+    echo '<p class="description">White lines, then the gold underlined word and the gold words after it. Leave white text below empty to hide that line.</p>';
+    refuge_customizer_preview_field('hero-title', $preview);
+    refuge_customizer_textarea_field('White text above', 'refuge-hero-above', 'refuge_customizer_hero_title[above]', $hero['above']);
+    echo '<p class="description">Line breaks stay in the title.</p>';
+    refuge_customizer_text_field('Yellow underlined text', 'refuge-hero-underlined', 'refuge_customizer_hero_title[underlined]', $hero['underlined']);
+    refuge_customizer_text_field('Yellow text', 'refuge-hero-yellow', 'refuge_customizer_hero_title[yellow]', $hero['yellow']);
+    refuge_customizer_textarea_field('White text below', 'refuge-hero-below', 'refuge_customizer_hero_title[below]', $hero['below']);
+    echo '<p class="description">Optional. An empty field is not shown.</p>';
+
+    submit_button('Save changes');
     echo '</form></div>';
 }
 
@@ -123,10 +135,15 @@ function refuge_customizer_preview_field($slug, $preview) {
 
 /**
  * @param string $label Field label.
- * @param string $id    Input id.
- * @param string $name  Input name.
+ * @param string $id    Textarea id.
+ * @param string $name  Textarea name.
  * @param string $value Stored value.
  */
+function refuge_customizer_textarea_field($label, $id, $name, $value) {
+    echo '<p style="margin:12px 0 0"><label for="' . esc_attr($id) . '"><strong>' . esc_html($label) . '</strong></label><br>';
+    echo '<textarea class="large-text" rows="3" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '">' . esc_textarea($value) . '</textarea></p>';
+}
+
 function refuge_customizer_text_field($label, $id, $name, $value) {
     echo '<p style="margin:0"><label for="' . esc_attr($id) . '"><strong>' . esc_html($label) . '</strong></label><br>';
     echo '<input type="text" class="widefat" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '"></p>';
@@ -144,6 +161,12 @@ function refuge_customizer_handle_save() {
     }
     update_option('refuge_customizer_close_the_gap', refuge_customizer_sanitize_content($raw));
 
+    $hero_raw = array();
+    if (isset($_POST['refuge_customizer_hero_title']) && is_array($_POST['refuge_customizer_hero_title'])) {
+        $hero_raw = wp_unslash($_POST['refuge_customizer_hero_title']);
+    }
+    update_option('refuge_customizer_hero_title', refuge_customizer_sanitize_hero_title($hero_raw));
+
     $preview_raw = array();
     if (isset($_POST['refuge_customizer_preview']) && is_array($_POST['refuge_customizer_preview'])) {
         $preview_raw = wp_unslash($_POST['refuge_customizer_preview']);
@@ -159,6 +182,6 @@ function refuge_customizer_admin_notice() {
     if (!isset($_GET['page']) || $_GET['page'] !== 'refuge-customizer' || empty($_GET['updated'])) {
         return;
     }
-    echo '<div class="notice notice-success is-dismissible"><p>Close the Gap Animation saved.</p></div>';
+    echo '<div class="notice notice-success is-dismissible"><p>Refuge Customizer saved.</p></div>';
 }
 add_action('admin_notices', 'refuge_customizer_admin_notice');
