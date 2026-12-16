@@ -19,13 +19,16 @@
     var stage = root.querySelector(".ros-story-stage");
     var slides = root.querySelectorAll(".ros-circle-slide");
     var stats = root.querySelectorAll(".ros-stat");
-    var fill = root.querySelector(".ros-ring-fill");
+    var green = root.querySelector(".ros-ring-fill--green");
+    var red = root.querySelector(".ros-ring-fill--red");
     var title = root.querySelector(".ros-stage-title");
     var narrative = root.querySelector(".ros-narrative");
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    var BASE = 4.3 / 66;
-    var RINGS = [0, BASE / 3, (BASE * 2) / 3, BASE, BASE, 1, 1];
+    var GREEN = 4.3 / 100;
+    var RED = 66 / 100;
+    var GREEN_RINGS = [0, GREEN / 3, (GREEN * 2) / 3, GREEN, GREEN, GREEN, GREEN];
+    var RED_RINGS = [0, 0, 0, 0, 0, RED, RED];
     var EDGES = [0.13, 0.26, 0.39, 0.52, 0.64, 0.76];
     var HYST = 0.012;
 
@@ -75,9 +78,15 @@
       }
     }
 
-    function setRing(amount) {
-      fill.style.strokeDashoffset = String(100 * (1 - amount));
-      fill.style.opacity = amount > 0 ? "1" : "0";
+    function paint(el, amount) {
+      if (!el) return;
+      el.style.strokeDashoffset = String(100 * (1 - amount));
+      el.style.opacity = amount > 0 ? "1" : "0";
+    }
+
+    function setRing(beat) {
+      paint(green, GREEN_RINGS[beat]);
+      paint(red, RED_RINGS[beat]);
     }
 
     function litFor(beat) {
@@ -102,7 +111,7 @@
       if (beat === lastBeat) return;
       lastBeat = beat;
       setSlide(beat > 5 ? 5 : beat);
-      setRing(RINGS[beat]);
+      setRing(beat);
       setStats(litFor(beat));
       var split = beat >= 6;
       stage.classList.toggle("is-split", split);
@@ -137,7 +146,7 @@
 
     if (reduce) {
       setSlide(5);
-      setRing(1);
+      setRing(6);
       setStats(3);
       stage.classList.add("is-split");
       narrative.removeAttribute("aria-hidden");
