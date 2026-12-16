@@ -1,13 +1,23 @@
 <?php
+/**
+ * Scroll-story section. Markup matches the current story; only the text changes.
+ *
+ * Expects $harvest_section_id (string) and $harvest_content (normalized array).
+ *
+ * @package Harvest_Story
+ */
+
 if (!defined('ABSPATH')) {
     exit;
 }
+
+$harvest_label = $harvest_content['stage_title'] !== '' ? $harvest_content['stage_title'] : 'Harvest Story';
 ?>
-<section id="rosImpactStory" class="ros-scroll-story" aria-label="Why Does Harvest of Hope Exist">
+<section id="<?php echo esc_attr($harvest_section_id); ?>" class="ros-scroll-story" aria-label="<?php echo esc_attr($harvest_label); ?>">
   <div class="ros-scroll-track">
     <div class="ros-sticky-viewport">
       <div class="ros-story-stage">
-        <h2 class="ros-stage-title">Why Does Harvest of Hope Exist</h2>
+        <h2 class="ros-stage-title"><?php echo esc_html($harvest_content['stage_title']); ?></h2>
 
         <div class="ros-scroll-rail">
           <div class="ros-ring-wrap">
@@ -18,44 +28,51 @@ if (!defined('ABSPATH')) {
             <div class="ros-ring-circle">
               <div class="ros-circle-slide is-active">
                 <span class="ros-slide-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32"><rect x="6" y="8" width="20" height="18" rx="2"></rect><path d="M6 14h20M11 5v6M21 5v6"></path></svg>
+                  <?php echo harvest_story_icon_svg('calendar') . "\n"; ?>
                 </span>
-                <p class="ros-slide-num">15+</p>
-                <p class="ros-slide-label">Years Serving</p>
+                <p class="ros-slide-num"><?php echo esc_html($harvest_content['beats'][0]['number']); ?></p>
+                <p class="ros-slide-label"><?php echo esc_html($harvest_content['beats'][0]['label']); ?></p>
               </div>
               <div class="ros-circle-slide" aria-hidden="true">
                 <span class="ros-slide-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32"><circle cx="12" cy="11" r="3.2"></circle><circle cx="21.2" cy="12.2" r="2.5"></circle><path d="M5.5 24.5c.7-3.6 3.2-5.5 6.5-5.5s5.8 1.9 6.5 5.5M18.2 24.5c.4-2.5 2.1-4 4.4-4 2.2 0 3.8 1.4 4.3 4"></path></svg>
+                  <?php echo harvest_story_icon_svg('people') . "\n"; ?>
                 </span>
-                <p class="ros-slide-num">200+</p>
-                <p class="ros-slide-label">Weekly Families</p>
+                <p class="ros-slide-num"><?php echo esc_html($harvest_content['beats'][1]['number']); ?></p>
+                <p class="ros-slide-label"><?php echo esc_html($harvest_content['beats'][1]['label']); ?></p>
               </div>
               <div class="ros-circle-slide" aria-hidden="true">
                 <span class="ros-slide-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32"><path d="M7 14.5h18c-.6 6.2-3.6 9.5-9 9.5s-8.4-3.3-9-9.5z"></path><path d="M16 24v2.5M11.5 26.5h9"></path></svg>
+                  <?php echo harvest_story_icon_svg('meal') . "\n"; ?>
                 </span>
-                <p class="ros-slide-num">2,000+</p>
-                <p class="ros-slide-label">Weekly Meals</p>
+                <p class="ros-slide-num"><?php echo esc_html($harvest_content['beats'][2]['number']); ?></p>
+                <p class="ros-slide-label"><?php echo esc_html($harvest_content['beats'][2]['label']); ?></p>
               </div>
               <div class="ros-circle-slide" aria-hidden="true">
-                <p class="ros-slide-num">4.3%</p>
-                <p class="ros-slide-label">of our community supported</p>
+                <p class="ros-slide-num"><?php echo esc_html($harvest_content['beats'][3]['number']); ?></p>
+                <p class="ros-slide-label"><?php echo esc_html($harvest_content['beats'][3]['label']); ?></p>
               </div>
               <div class="ros-circle-slide" aria-hidden="true">
-                <p class="ros-slide-num ros-slide-num--word">But...</p>
+<?php if ($harvest_content['beats'][4]['label'] === '') : ?>
+                <p class="ros-slide-num ros-slide-num--word"><?php echo esc_html($harvest_content['beats'][4]['number']); ?></p>
+<?php else : ?>
+                <p class="ros-slide-num"><?php echo esc_html($harvest_content['beats'][4]['number']); ?></p>
+                <p class="ros-slide-label"><?php echo esc_html($harvest_content['beats'][4]['label']); ?></p>
+<?php endif; ?>
               </div>
               <div class="ros-circle-slide" aria-hidden="true">
-                <p class="ros-slide-kicker">We need to reach</p>
-                <p class="ros-slide-num">66%</p>
+<?php if ($harvest_content['beats'][5]['label'] !== '') : ?>
+                <p class="ros-slide-kicker"><?php echo esc_html($harvest_content['beats'][5]['label']); ?></p>
+<?php endif; ?>
+                <p class="ros-slide-num"><?php echo esc_html($harvest_content['beats'][5]['number']); ?></p>
               </div>
             </div>
           </div>
         </div>
 
         <div class="ros-narrative" aria-hidden="true">
-          <h3 class="ros-narrative-heading">Let’s Close the Gap Together</h3>
-          <p class="ros-narrative-body">We currently support 4.3% of the people within 1 mile, and we need to reach 66% because that is how many people in that area live below the California poverty line.</p>
-          <a class="ros-narrative-cta" href="#get-involved">See How You Can Help</a>
+          <h3 class="ros-narrative-heading"><?php echo esc_html($harvest_content['narrative_heading']); ?></h3>
+          <p class="ros-narrative-body"><?php echo nl2br(esc_html($harvest_content['narrative_body']), false); ?></p>
+          <a class="ros-narrative-cta" href="<?php echo esc_url($harvest_content['cta_url']); ?>"><?php echo esc_html($harvest_content['cta_label']); ?></a>
         </div>
 
         <div class="ros-bottom-stats-bar">
@@ -63,28 +80,28 @@ if (!defined('ABSPATH')) {
             <li class="ros-stat" aria-hidden="true">
               <span class="ros-stat-body">
                 <span class="ros-slide-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32"><rect x="6" y="8" width="20" height="18" rx="2"></rect><path d="M6 14h20M11 5v6M21 5v6"></path></svg>
+                  <?php echo harvest_story_icon_svg('calendar') . "\n"; ?>
                 </span>
-                <span class="ros-stat-num">15+</span>
-                <span class="ros-stat-label">Years Serving</span>
+                <span class="ros-stat-num"><?php echo esc_html($harvest_content['stats'][0]['number']); ?></span>
+                <span class="ros-stat-label"><?php echo esc_html($harvest_content['stats'][0]['label']); ?></span>
               </span>
             </li>
             <li class="ros-stat" aria-hidden="true">
               <span class="ros-stat-body">
                 <span class="ros-slide-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32"><circle cx="12" cy="11" r="3.2"></circle><circle cx="21.2" cy="12.2" r="2.5"></circle><path d="M5.5 24.5c.7-3.6 3.2-5.5 6.5-5.5s5.8 1.9 6.5 5.5M18.2 24.5c.4-2.5 2.1-4 4.4-4 2.2 0 3.8 1.4 4.3 4"></path></svg>
+                  <?php echo harvest_story_icon_svg('people') . "\n"; ?>
                 </span>
-                <span class="ros-stat-num">200+</span>
-                <span class="ros-stat-label">Weekly Families</span>
+                <span class="ros-stat-num"><?php echo esc_html($harvest_content['stats'][1]['number']); ?></span>
+                <span class="ros-stat-label"><?php echo esc_html($harvest_content['stats'][1]['label']); ?></span>
               </span>
             </li>
             <li class="ros-stat" aria-hidden="true">
               <span class="ros-stat-body">
                 <span class="ros-slide-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32"><path d="M7 14.5h18c-.6 6.2-3.6 9.5-9 9.5s-8.4-3.3-9-9.5z"></path><path d="M16 24v2.5M11.5 26.5h9"></path></svg>
+                  <?php echo harvest_story_icon_svg('meal') . "\n"; ?>
                 </span>
-                <span class="ros-stat-num">2,000+</span>
-                <span class="ros-stat-label">Weekly Meals</span>
+                <span class="ros-stat-num"><?php echo esc_html($harvest_content['stats'][2]['number']); ?></span>
+                <span class="ros-stat-label"><?php echo esc_html($harvest_content['stats'][2]['label']); ?></span>
               </span>
             </li>
           </ol>

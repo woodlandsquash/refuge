@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Harvest Story
- * Description:       Harvest of Hope scroll story for Refuge Outreach Services. Place it with the [harvest_story] shortcode.
- * Version:           1.0.0
+ * Description:       Editable Harvest of Hope scroll stories. Add each one under Harvest Stories and place it with [harvest_story id="slug"].
+ * Version:           1.1.0
  * Author:            Refuge Outreach Services
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -15,10 +15,15 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HARVEST_STORY_VERSION', '1.0.0');
+define('HARVEST_STORY_VERSION', '1.1.0');
 define('HARVEST_STORY_FILE', __FILE__);
 define('HARVEST_STORY_URL', plugin_dir_url(__FILE__));
 define('HARVEST_STORY_PATH', plugin_dir_path(__FILE__));
+
+require_once HARVEST_STORY_PATH . 'includes/content.php';
+require_once HARVEST_STORY_PATH . 'includes/render.php';
+require_once HARVEST_STORY_PATH . 'includes/post-type.php';
+require_once HARVEST_STORY_PATH . 'includes/meta-box.php';
 
 /**
  * Register the stylesheet and the footer script once.
@@ -105,17 +110,30 @@ function harvest_story_print_late_style() {
 add_action('wp_footer', 'harvest_story_print_late_style', 1);
 
 /**
- * Print the story section.
+ * Print one story section.
  *
- * The script looks up #rosImpactStory and ignores a second run via data-ros-ready,
- * so one shortcode on the page initializes once.
+ * [harvest_story id="the-post-slug"] renders that published story.
+ * With no id, the shortcode renders the story only when one story is published.
+ * Each section initializes once. The scroll math is unchanged.
+ *
+ * @param array<string, string>|string $atts Shortcode attributes.
  */
-function harvest_story_shortcode() {
-    harvest_story_enqueue_assets();
+function harvest_story_shortcode($atts) {
+    $atts = shortcode_atts(
+        array(
+            'id' => '',
+        ),
+        $atts,
+        'harvest_story'
+    );
 
-    ob_start();
-    include HARVEST_STORY_PATH . 'templates/section.php';
-    return (string) ob_get_clean();
+    $post = harvest_story_resolve($atts['id']);
+    if (!$post instanceof WP_Post) {
+        return harvest_story_editor_note(is_string($post) ? $post : '');
+    }
+
+    harvest_story_enqueue_assets();
+    return harvest_story_render_post($post);
 }
 
 /**
@@ -125,3 +143,21 @@ function harvest_story_register_shortcode() {
     add_shortcode('harvest_story', 'harvest_story_shortcode');
 }
 add_action('init', 'harvest_story_register_shortcode');
+
+/**
+ * Register the story type and seed Harvest of Hope before the first admin screen.
+ */
+function harvest_story_activate() {
+    harvest_story_register_post_type();
+    harvest_story_maybe_seed();
+    flush_rewrite_rules();
+}
+register_activation_hook(HARVEST_STORY_FILE, 'harvest_story_activate');
+
+/**
+ * Drop rewrite rules added for the story type.
+ */
+function harvest_story_deactivate() {
+    flush_rewrite_rules();
+}
+register_deactivation_hook(HARVEST_STORY_FILE, 'harvest_story_deactivate');

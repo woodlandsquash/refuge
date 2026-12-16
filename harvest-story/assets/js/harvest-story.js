@@ -2,14 +2,17 @@
   "use strict";
 
   function boot(left) {
-    var root = document.getElementById("rosImpactStory");
-    if (!root) {
+    var roots = document.querySelectorAll(".ros-scroll-story");
+    var i;
+    if (!roots.length) {
       if (left > 0) window.setTimeout(function () { boot(left - 1); }, 40);
       return;
     }
-    if (root.getAttribute("data-ros-ready") === "1") return;
-    root.setAttribute("data-ros-ready", "1");
-    init(root);
+    for (i = 0; i < roots.length; i++) {
+      if (roots[i].getAttribute("data-ros-ready") === "1") continue;
+      roots[i].setAttribute("data-ros-ready", "1");
+      init(roots[i]);
+    }
   }
 
   function init(root) {
