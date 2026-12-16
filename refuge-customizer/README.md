@@ -11,7 +11,7 @@ Staging is [erikl38.sg-host.com](https://erikl38.sg-host.com). Activate the plug
 1. In WordPress admin, open **Plugins**. If **Harvest Story** is still listed, delete it. The old folder has been removed.
 2. Activate **Refuge Customizer**.
 3. Open **Refuge Customizer**. Edit **Close the Gap Animation**: the stage title, six circle beats, three bottom-bar stats, narrative, and button. **Show in WordPress and Divi admin preview** stays off unless you want the full scroll scene inside the builder.
-4. On the same screen, edit **Hero Title**: white text above, yellow underlined text, yellow text, and optional white text below. Leave white text below empty to hide that line. Its preview switch is on.
+4. On the same screen, edit **Hero Title**: white text above, yellow underlined text, yellow text, and optional white text below. Leave white text below empty to hide that line. **Show in WordPress and Divi admin preview** stays on, so the Visual Builder shows the title on a dark strip. The live page stays white text, left aligned, at the site’s normal H1 size. If a Code module still shows the raw shortcode, save and reload the builder; the plugin runs the shortcode when Divi leaves `[refuge_hero_title]` or `&#91;refuge_hero_title&#93;` in the module. The published page always renders it.
 5. In a Divi **Code** module, use:
 
 ```
@@ -25,6 +25,8 @@ Replace any old `[harvest_story]` shortcode with:
 ```
 
 6. Save the page. If cache is on, purge it and reload the live page. If Refuge Customizer is already active, you do not need to activate it again. The new title is available as soon as the files are on the site.
+
+On the last Close the Gap beat, the circle eases so there are 40px above it and 40px between it and the stats bar, then those gaps stay until a full refresh. To turn that off, set `LOCK_FINAL_FRAME` to `false` at the top of `assets/js/close-the-gap.js`, deploy that file, purge cache, and refresh.
 
 ## If the plugin is not in the list yet
 

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Refuge Customizer
  * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title] and Close the Gap with [close_the_gap_animation].
- * Version:           2.1.0
+ * Version:           2.2.0
  * Author:            Refuge Outreach Services
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('REFUGE_CUSTOMIZER_VERSION', '2.1.0');
+define('REFUGE_CUSTOMIZER_VERSION', '2.2.0');
 define('REFUGE_CUSTOMIZER_FILE', __FILE__);
 define('REFUGE_CUSTOMIZER_URL', plugin_dir_url(__FILE__));
 define('REFUGE_CUSTOMIZER_PATH', plugin_dir_path(__FILE__));
@@ -149,13 +149,44 @@ add_shortcode('close_the_gap_animation', 'refuge_customizer_close_the_gap_shortc
  */
 function refuge_customizer_hero_title_shortcode() {
     if (refuge_customizer_use_placeholder('hero-title')) {
-        return refuge_customizer_placeholder('hero-title');
+        return refuge_customizer_hero_title_placeholder();
     }
 
     refuge_customizer_enqueue_hero_assets();
-    return refuge_customizer_render_hero_title();
+    return refuge_customizer_render_hero_title(refuge_customizer_is_admin_preview());
 }
 add_shortcode('refuge_hero_title', 'refuge_customizer_hero_title_shortcode');
+
+/**
+ * Divi Code modules store shortcodes as text and sometimes as &#91; &#93;.
+ * Run ours when that markup is still sitting in the module output.
+ *
+ * @param mixed $output      Module HTML.
+ * @param mixed $render_slug Module slug, when Divi passes it.
+ */
+function refuge_customizer_render_builder_shortcodes($output, $render_slug = '') {
+    static $running = false;
+    unset($render_slug);
+    if ($running || !is_string($output) || $output === '') {
+        return $output;
+    }
+
+    $decoded = preg_replace(
+        '/(?:&#0?91;|\[)\s*(refuge_hero_title|close_the_gap_animation)\b([^\[\]]*?)(?:&#0?93;|\])/',
+        '[$1$2]',
+        $output
+    );
+    if (!is_string($decoded) || (strpos($decoded, '[refuge_hero_title') === false && strpos($decoded, '[close_the_gap_animation') === false)) {
+        return $output;
+    }
+
+    $running = true;
+    $rendered = do_shortcode($decoded);
+    $running = false;
+    return $rendered;
+}
+add_filter('et_module_shortcode_output', 'refuge_customizer_render_builder_shortcodes', 20, 2);
+add_filter('et_builder_render_layout', 'refuge_customizer_render_builder_shortcodes', 20);
 
 /**
  * Save built-in copy the first time each option is missing.
@@ -171,12 +202,25 @@ function refuge_customizer_seed_options() {
         add_option('refuge_customizer_hero_title', refuge_customizer_hero_title_defaults());
     }
 
-    if (get_option('refuge_customizer_admin_preview', null) === null) {
+    $preview = get_option('refuge_customizer_admin_preview', null);
+    if (!is_array($preview)) {
         $preview = array();
         foreach (refuge_customizer_extensions() as $slug => $extension) {
             $preview[$slug] = !empty($extension['show_in_admin_preview']) ? '1' : '0';
         }
         add_option('refuge_customizer_admin_preview', $preview);
+        return;
+    }
+
+    $changed = false;
+    foreach (refuge_customizer_extensions() as $slug => $extension) {
+        if (!array_key_exists($slug, $preview)) {
+            $preview[$slug] = !empty($extension['show_in_admin_preview']) ? '1' : '0';
+            $changed = true;
+        }
+    }
+    if ($changed) {
+        update_option('refuge_customizer_admin_preview', $preview);
     }
 }
 

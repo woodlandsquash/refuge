@@ -114,6 +114,7 @@
     width: var(--ros-ring-size);
     aspect-ratio: 1;
     container-type: inline-size;
+    transition: width 0.55s ease;
   }
 
   .ros-scroll-story .ros-story-stage.is-split .ros-ring-wrap {
@@ -489,6 +490,19 @@
 
     .ros-scroll-story .ros-narrative {
       bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  @media (min-width: 861px) {
+    .ros-scroll-story.is-final-locked .ros-scroll-rail,
+    .ros-scroll-story.is-final-locked .ros-story-stage.is-split .ros-scroll-rail {
+      top: var(--ros-locked-top, 40px);
+      transform: translate(-50%, 0);
+    }
+
+    .ros-scroll-story.is-final-locked .ros-ring-wrap,
+    .ros-scroll-story.is-final-locked .ros-story-stage.is-split .ros-ring-wrap {
+      width: var(--ros-locked-size, calc(100dvh - var(--ros-locked-bar, 120px) - 80px));
     }
   }
 

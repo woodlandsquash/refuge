@@ -1,6 +1,9 @@
 (function () {
   "use strict";
 
+  // Set to false and refresh to restore the original end-frame circle position.
+  var LOCK_FINAL_FRAME = true;
+
   function boot(left) {
     var roots = document.querySelectorAll(".ros-scroll-story");
     var i;
@@ -38,6 +41,7 @@
     var lastSlide = -1;
     var scheduled = false;
     var needsMeasure = true;
+    var finalLocked = false;
 
     function measure() {
       var rect = root.getBoundingClientRect();
@@ -107,6 +111,31 @@
       }
     }
 
+    function lockFinalFrame() {
+      if (!LOCK_FINAL_FRAME || finalLocked || reduce) return;
+      var bar = root.querySelector(".ros-bottom-stats-bar");
+      var stageH = stage.getBoundingClientRect().height;
+      var barH = bar ? bar.getBoundingClientRect().height : 0;
+      if (stageH < 80) return;
+      var size = Math.max(120, stageH - 80 - barH);
+      root.style.setProperty("--ros-locked-top", "40px");
+      root.style.setProperty("--ros-locked-gap", "40px");
+      root.style.setProperty("--ros-locked-bar", barH + "px");
+      root.style.setProperty("--ros-locked-size", size + "px");
+      root.classList.add("is-final-locked");
+      finalLocked = true;
+    }
+
+    function syncLockedSize() {
+      if (!finalLocked) return;
+      var bar = root.querySelector(".ros-bottom-stats-bar");
+      var stageH = stage.getBoundingClientRect().height;
+      var barH = bar ? bar.getBoundingClientRect().height : 0;
+      if (stageH < 80) return;
+      root.style.setProperty("--ros-locked-bar", barH + "px");
+      root.style.setProperty("--ros-locked-size", Math.max(120, stageH - 80 - barH) + "px");
+    }
+
     function apply(beat) {
       if (beat === lastBeat) return;
       lastBeat = beat;
@@ -130,7 +159,9 @@
         needsMeasure = false;
         measure();
       }
-      apply(beatFor(progress()));
+      var beat = beatFor(progress());
+      apply(beat);
+      if (beat >= 6) lockFinalFrame();
     }
 
     function schedule() {
@@ -141,6 +172,7 @@
 
     function requestMeasure() {
       needsMeasure = true;
+      syncLockedSize();
       schedule();
     }
 
