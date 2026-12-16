@@ -113,11 +113,12 @@
 
     function lockFinalFrame() {
       if (!LOCK_FINAL_FRAME || finalLocked || reduce) return;
+      var ring = root.querySelector(".ros-ring-wrap");
       var bar = root.querySelector(".ros-bottom-stats-bar");
-      var stageH = stage.getBoundingClientRect().height;
+      if (!ring) return;
+      var size = ring.getBoundingClientRect().width;
       var barH = bar ? bar.getBoundingClientRect().height : 0;
-      if (stageH < 80) return;
-      var size = Math.max(120, stageH - 80 - barH);
+      if (size < 40) return;
       root.style.setProperty("--ros-locked-top", "40px");
       root.style.setProperty("--ros-locked-gap", "40px");
       root.style.setProperty("--ros-locked-bar", barH + "px");
@@ -126,14 +127,15 @@
       finalLocked = true;
     }
 
-    function syncLockedSize() {
+    function syncLockedGaps() {
       if (!finalLocked) return;
+      var ring = root.querySelector(".ros-ring-wrap");
       var bar = root.querySelector(".ros-bottom-stats-bar");
-      var stageH = stage.getBoundingClientRect().height;
-      var barH = bar ? bar.getBoundingClientRect().height : 0;
-      if (stageH < 80) return;
-      root.style.setProperty("--ros-locked-bar", barH + "px");
-      root.style.setProperty("--ros-locked-size", Math.max(120, stageH - 80 - barH) + "px");
+      if (!ring) return;
+      var size = ring.getBoundingClientRect().width;
+      if (size < 40) return;
+      root.style.setProperty("--ros-locked-size", size + "px");
+      if (bar) root.style.setProperty("--ros-locked-bar", bar.getBoundingClientRect().height + "px");
     }
 
     function apply(beat) {
@@ -155,6 +157,7 @@
 
     function frame() {
       scheduled = false;
+      if (finalLocked) return;
       if (needsMeasure) {
         needsMeasure = false;
         measure();
@@ -172,7 +175,7 @@
 
     function requestMeasure() {
       needsMeasure = true;
-      syncLockedSize();
+      syncLockedGaps();
       schedule();
     }
 
