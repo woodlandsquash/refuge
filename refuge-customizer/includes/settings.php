@@ -1,6 +1,8 @@
 <?php
 /**
- * Refuge Customizer settings screen.
+ * Refuge Customizer settings screens.
+ *
+ * One top-level menu. Each registered extension gets its own submenu page.
  *
  * @package Refuge_Customizer
  */
@@ -15,41 +17,94 @@ function refuge_customizer_register_menu() {
         'Refuge Customizer',
         'manage_options',
         'refuge-customizer',
-        'refuge_customizer_render_settings_page',
+        'refuge_customizer_render_overview',
         'dashicons-admin-customizer',
         58
     );
+
+    add_submenu_page(
+        'refuge-customizer',
+        'Refuge Customizer',
+        'Overview',
+        'manage_options',
+        'refuge-customizer',
+        'refuge_customizer_render_overview'
+    );
+
+    foreach (refuge_customizer_extensions() as $slug => $extension) {
+        add_submenu_page(
+            'refuge-customizer',
+            $extension['label'],
+            $extension['label'],
+            'manage_options',
+            refuge_customizer_admin_page($slug),
+            'refuge_customizer_render_extension_page'
+        );
+    }
 }
 add_action('admin_menu', 'refuge_customizer_register_menu');
 
-function refuge_customizer_render_settings_page() {
+function refuge_customizer_render_overview() {
     if (!current_user_can('manage_options')) {
         return;
     }
 
-    $content = refuge_customizer_close_the_gap_content();
-    $hero = refuge_customizer_hero_title_content();
+    echo '<div class="wrap">';
+    echo '<h1>Refuge Customizer</h1>';
+    echo '<p>Each interactive piece has its own page under this menu. The live page always shows the piece. The preview switch only controls the WordPress and Divi editors.</p>';
+    echo '<table class="widefat striped" style="max-width:720px"><thead><tr><th>Extension</th><th>Shortcode</th></tr></thead><tbody>';
+    foreach (refuge_customizer_extensions() as $slug => $extension) {
+        $url = admin_url('admin.php?page=' . refuge_customizer_admin_page($slug));
+        echo '<tr><td><a href="' . esc_url($url) . '">' . esc_html($extension['label']) . '</a></td>';
+        echo '<td><code>[' . esc_html($extension['shortcode']) . ']</code></td></tr>';
+    }
+    echo '</tbody></table></div>';
+}
+
+function refuge_customizer_render_extension_page() {
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+
+    $slug = refuge_customizer_requested_extension();
+    $extension = refuge_customizer_extension($slug);
+    if (!$extension) {
+        echo '<div class="wrap"><h1>Refuge Customizer</h1><p>That extension is not registered.</p></div>';
+        return;
+    }
+
     $preview = get_option('refuge_customizer_admin_preview', array());
     if (!is_array($preview)) {
         $preview = array();
     }
 
     echo '<div class="wrap">';
-    echo '<h1>Refuge Customizer</h1>';
-    echo '<p>Each interactive piece has its own text. The live page always shows the piece. The preview switch only controls the WordPress and Divi editors.</p>';
+    echo '<h1>' . esc_html($extension['label']) . '</h1>';
+    echo '<p>Shortcode: <code>[' . esc_html($extension['shortcode']) . ']</code></p>';
     echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
     echo '<input type="hidden" name="action" value="refuge_customizer_save">';
+    echo '<input type="hidden" name="refuge_customizer_slug" value="' . esc_attr($slug) . '">';
     wp_nonce_field('refuge_customizer_save', 'refuge_customizer_nonce');
+    refuge_customizer_preview_field($slug, $preview);
 
-    echo '<h2>Close the Gap Animation</h2>';
-    echo '<p>Shortcode: <code>[close_the_gap_animation]</code></p>';
-    refuge_customizer_preview_field('close-the-gap-animation', $preview);
+    if (!empty($extension['render_settings']) && is_callable($extension['render_settings'])) {
+        call_user_func($extension['render_settings']);
+    } else {
+        echo '<p>This extension does not have settings yet.</p>';
+    }
 
-    echo '<h3>Stage</h3>';
+    submit_button('Save ' . $extension['label']);
+    echo '</form></div>';
+}
+
+function refuge_customizer_render_close_the_gap_fields() {
+    $content = refuge_customizer_close_the_gap_content();
+
+    echo '<h2>Stage</h2>';
     refuge_customizer_text_field('Stage title', 'refuge-stage-title', 'refuge_customizer_close_the_gap[stage_title]', $content['stage_title']);
     echo '<p class="description">Centered above the circle.</p>';
 
-    echo '<h3>Circle beats</h3>';
+    echo '<h2>Circle beats</h2>';
     echo '<p class="description">Six lines inside the circle, in scroll order. Circles 1–3 keep the calendar, people, and meal icons. Leave circle 5’s label empty to show its number as one large word. Circle 6 is the number, then the line under it.</p>';
     for ($i = 0; $i < 6; $i++) {
         $n = $i + 1;
@@ -69,7 +124,7 @@ function refuge_customizer_render_settings_page() {
         echo '</div>';
     }
 
-    echo '<h3>Bottom bar</h3>';
+    echo '<h2>Bottom bar</h2>';
     for ($i = 0; $i < 3; $i++) {
         $n = $i + 1;
         echo '<div style="display:grid;grid-template-columns:minmax(8rem,14rem) minmax(0,1fr);gap:12px 16px;margin:0 0 10px;max-width:860px">';
@@ -88,27 +143,37 @@ function refuge_customizer_render_settings_page() {
         echo '</div>';
     }
 
-    echo '<h3>Closing</h3>';
+    echo '<h2>Closing</h2>';
     refuge_customizer_text_field('Narrative heading', 'refuge-narrative-heading', 'refuge_customizer_close_the_gap[narrative_heading]', $content['narrative_heading']);
     echo '<p><label for="refuge-narrative-body"><strong>Narrative body</strong></label><br>';
     echo '<textarea class="large-text" rows="4" id="refuge-narrative-body" name="refuge_customizer_close_the_gap[narrative_body]">' . esc_textarea($content['narrative_body']) . '</textarea></p>';
     refuge_customizer_text_field('CTA label', 'refuge-cta-label', 'refuge_customizer_close_the_gap[cta_label]', $content['cta_label']);
     refuge_customizer_text_field('CTA URL', 'refuge-cta-url', 'refuge_customizer_close_the_gap[cta_url]', $content['cta_url']);
     echo '<p class="description">The gold button. The URL can be a full link or an on-page link such as #get-involved.</p>';
+}
 
-    echo '<h2>Hero Title</h2>';
-    echo '<p>Shortcode: <code>[refuge_hero_title]</code></p>';
+function refuge_customizer_render_hero_title_fields() {
+    $hero = refuge_customizer_hero_title_content();
+
     echo '<p class="description">White lines, then the gold underlined word and the gold words after it. Leave white text below empty to hide that line.</p>';
-    refuge_customizer_preview_field('hero-title', $preview);
     refuge_customizer_textarea_field('White text above', 'refuge-hero-above', 'refuge_customizer_hero_title[above]', $hero['above']);
     echo '<p class="description">Line breaks stay in the title.</p>';
     refuge_customizer_text_field('Yellow underlined text', 'refuge-hero-underlined', 'refuge_customizer_hero_title[underlined]', $hero['underlined']);
     refuge_customizer_text_field('Yellow text', 'refuge-hero-yellow', 'refuge_customizer_hero_title[yellow]', $hero['yellow']);
     refuge_customizer_textarea_field('White text below', 'refuge-hero-below', 'refuge_customizer_hero_title[below]', $hero['below']);
     echo '<p class="description">Optional. An empty field is not shown.</p>';
+}
 
-    submit_button('Save changes');
-    echo '</form></div>';
+/**
+ * Extension slug for the submenu page being viewed.
+ */
+function refuge_customizer_requested_extension() {
+    $page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+    $prefix = 'refuge-customizer-';
+    if (strpos($page, $prefix) !== 0) {
+        return '';
+    }
+    return substr($page, strlen($prefix));
 }
 
 /**
@@ -155,33 +220,53 @@ function refuge_customizer_handle_save() {
     }
     check_admin_referer('refuge_customizer_save', 'refuge_customizer_nonce');
 
-    $raw = array();
-    if (isset($_POST['refuge_customizer_close_the_gap']) && is_array($_POST['refuge_customizer_close_the_gap'])) {
-        $raw = wp_unslash($_POST['refuge_customizer_close_the_gap']);
+    $slug = isset($_POST['refuge_customizer_slug']) ? sanitize_key(wp_unslash($_POST['refuge_customizer_slug'])) : '';
+    $extension = refuge_customizer_extension($slug);
+    if (!$extension) {
+        wp_die(esc_html('That extension is not registered.'));
     }
-    update_option('refuge_customizer_close_the_gap', refuge_customizer_sanitize_content($raw));
 
-    $hero_raw = array();
-    if (isset($_POST['refuge_customizer_hero_title']) && is_array($_POST['refuge_customizer_hero_title'])) {
-        $hero_raw = wp_unslash($_POST['refuge_customizer_hero_title']);
+    if ($slug === 'close-the-gap-animation') {
+        $raw = array();
+        if (isset($_POST['refuge_customizer_close_the_gap']) && is_array($_POST['refuge_customizer_close_the_gap'])) {
+            $raw = wp_unslash($_POST['refuge_customizer_close_the_gap']);
+        }
+        update_option('refuge_customizer_close_the_gap', refuge_customizer_sanitize_content($raw));
+    } elseif ($slug === 'hero-title') {
+        $hero_raw = array();
+        if (isset($_POST['refuge_customizer_hero_title']) && is_array($_POST['refuge_customizer_hero_title'])) {
+            $hero_raw = wp_unslash($_POST['refuge_customizer_hero_title']);
+        }
+        update_option('refuge_customizer_hero_title', refuge_customizer_sanitize_hero_title($hero_raw));
     }
-    update_option('refuge_customizer_hero_title', refuge_customizer_sanitize_hero_title($hero_raw));
 
-    $preview_raw = array();
+    $preview = get_option('refuge_customizer_admin_preview', array());
+    if (!is_array($preview)) {
+        $preview = array();
+    }
+    $posted = array();
     if (isset($_POST['refuge_customizer_preview']) && is_array($_POST['refuge_customizer_preview'])) {
-        $preview_raw = wp_unslash($_POST['refuge_customizer_preview']);
+        $posted = wp_unslash($_POST['refuge_customizer_preview']);
     }
-    update_option('refuge_customizer_admin_preview', refuge_customizer_sanitize_preview($preview_raw));
+    $preview[$slug] = !empty($posted[$slug]) ? '1' : '0';
+    update_option('refuge_customizer_admin_preview', $preview);
 
-    wp_safe_redirect(admin_url('admin.php?page=refuge-customizer&updated=1'));
+    wp_safe_redirect(admin_url('admin.php?page=' . refuge_customizer_admin_page($slug) . '&updated=1'));
     exit;
 }
 add_action('admin_post_refuge_customizer_save', 'refuge_customizer_handle_save');
 
 function refuge_customizer_admin_notice() {
-    if (!isset($_GET['page']) || $_GET['page'] !== 'refuge-customizer' || empty($_GET['updated'])) {
+    if (empty($_GET['updated'])) {
         return;
     }
-    echo '<div class="notice notice-success is-dismissible"><p>Refuge Customizer saved.</p></div>';
+    $page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+    if (strpos($page, 'refuge-customizer') !== 0) {
+        return;
+    }
+    $slug = refuge_customizer_requested_extension();
+    $extension = $slug !== '' ? refuge_customizer_extension($slug) : null;
+    $label = $extension ? $extension['label'] : 'Refuge Customizer';
+    echo '<div class="notice notice-success is-dismissible"><p>' . esc_html($label) . ' saved.</p></div>';
 }
 add_action('admin_notices', 'refuge_customizer_admin_notice');

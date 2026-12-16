@@ -2,7 +2,8 @@
 /**
  * Registered Refuge Customizer extensions.
  *
- * Add a future piece here. The admin preview switch is created from this list.
+ * Add a future piece here. It gets a submenu page and a preview switch.
+ * Point render_settings at a function that prints that piece’s fields.
  *
  * @package Refuge_Customizer
  */
@@ -12,7 +13,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * @return array<string, array{label: string, shortcode: string, show_in_admin_preview: bool}>
+ * @return array<string, array{label: string, shortcode: string, show_in_admin_preview: bool, render_settings?: string}>
  */
 function refuge_customizer_extensions() {
     return array(
@@ -20,18 +21,20 @@ function refuge_customizer_extensions() {
             'label' => 'Close the Gap Animation',
             'shortcode' => 'close_the_gap_animation',
             'show_in_admin_preview' => false,
+            'render_settings' => 'refuge_customizer_render_close_the_gap_fields',
         ),
         'hero-title' => array(
             'label' => 'Hero Title',
             'shortcode' => 'refuge_hero_title',
             'show_in_admin_preview' => true,
+            'render_settings' => 'refuge_customizer_render_hero_title_fields',
         ),
     );
 }
 
 /**
  * @param string $slug Extension slug.
- * @return array{label: string, shortcode: string, show_in_admin_preview: bool}|null
+ * @return array{label: string, shortcode: string, show_in_admin_preview: bool, render_settings?: string}|null
  */
 function refuge_customizer_extension($slug) {
     $extensions = refuge_customizer_extensions();
@@ -104,16 +107,10 @@ function refuge_customizer_placeholder($slug) {
 }
 
 /**
- * Store an explicit on/off value for every registered extension.
+ * Admin page slug for one extension.
  *
- * @param mixed $raw Posted preview values.
- * @return array<string, string>
+ * @param string $slug Extension slug.
  */
-function refuge_customizer_sanitize_preview($raw) {
-    $clean = array();
-    $raw = is_array($raw) ? $raw : array();
-    foreach (refuge_customizer_extensions() as $slug => $extension) {
-        $clean[$slug] = !empty($raw[$slug]) ? '1' : '0';
-    }
-    return $clean;
+function refuge_customizer_admin_page($slug) {
+    return 'refuge-customizer-' . $slug;
 }
