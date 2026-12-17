@@ -49,23 +49,29 @@
 .refuge-section-title__marked {
   position: relative;
   display: inline-block;
-  padding-bottom: 0.28em;
+  padding-bottom: 0.32em;
   white-space: nowrap;
 }
 
+/* Single tapered brushstroke under marked words (Erik brushstroke ref). */
 .refuge-section-title__underline {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.02em;
-  width: 100%;
-  height: 0.38em;
+  left: -6%;
+  right: -6%;
+  bottom: 0.04em;
+  width: 112%;
+  height: 0.36em;
   overflow: visible;
   pointer-events: none;
-}
-
-.refuge-section-title__brush--short {
-  opacity: 0.95;
+  background-color: var(--refuge-st-underline, #d4a84b);
+  -webkit-mask-image: url("../img/section-title-underline.png");
+  mask-image: url("../img/section-title-underline.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
 .refuge-section-title__stars,
@@ -114,19 +120,11 @@
     animation: refuge-st-shine 2.4s ease-in-out infinite;
   }
 
-  .refuge-section-title__brush--long,
-  .refuge-section-title__brush--short {
-    stroke-dasharray: 120;
-    stroke-dashoffset: 120;
-    animation: refuge-st-draw 0.75s ease forwards;
-  }
-
-  .refuge-section-title__brush--long {
-    animation-delay: 0.1s;
-  }
-
-  .refuge-section-title__brush--short {
-    animation-delay: 0.28s;
+  .refuge-section-title__underline {
+    transform-origin: 20% 50%;
+    transform: scaleX(0.2);
+    opacity: 0;
+    animation: refuge-st-brush 0.75s cubic-bezier(0.22, 0.8, 0.3, 1) forwards 0.12s;
   }
 }
 
@@ -140,9 +138,10 @@
   50% { opacity: 1; transform: translateY(-0.12em) translateX(2px); }
 }
 
-@keyframes refuge-st-draw {
+@keyframes refuge-st-brush {
   to {
-    stroke-dashoffset: 0;
+    transform: scaleX(1);
+    opacity: 1;
   }
 }
 

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Refuge Customizer
  * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title], Close the Gap with [close_the_gap_animation], Our Programs with [refuge_our_programs], section titles with [refuge_section_title_{slug}], and the join path with [refuge_join_path].
- * Version:           2.9.10
+ * Version:           2.9.11
  * Author:            Refuge Outreach Services
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('REFUGE_CUSTOMIZER_VERSION', '2.9.10');
+define('REFUGE_CUSTOMIZER_VERSION', '2.9.11');
 define('REFUGE_CUSTOMIZER_FILE', __FILE__);
 define('REFUGE_CUSTOMIZER_URL', plugin_dir_url(__FILE__));
 define('REFUGE_CUSTOMIZER_PATH', plugin_dir_path(__FILE__));
@@ -93,6 +93,16 @@ function refuge_customizer_register_assets() {
             REFUGE_CUSTOMIZER_VERSION
         );
     }
+
+    if (!wp_script_is('refuge-customizer-join-path', 'registered')) {
+        wp_register_script(
+            'refuge-customizer-join-path',
+            REFUGE_CUSTOMIZER_URL . 'assets/js/join-path.js',
+            array(),
+            REFUGE_CUSTOMIZER_VERSION,
+            true
+        );
+    }
 }
 
 function refuge_customizer_enqueue_close_the_gap_assets() {
@@ -119,6 +129,7 @@ function refuge_customizer_enqueue_section_title_assets() {
 function refuge_customizer_enqueue_join_path_assets() {
     refuge_customizer_register_assets();
     wp_enqueue_style('refuge-customizer-join-path');
+    wp_enqueue_script('refuge-customizer-join-path');
 }
 
 /**

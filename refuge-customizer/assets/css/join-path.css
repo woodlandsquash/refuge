@@ -451,14 +451,24 @@
     transform: translate(-50%, -50%);
   }
 
-  .refuge-join-path__step--1 .refuge-join-path__flower,
-  .refuge-join-path__step--3 .refuge-join-path__flower {
-    left: 36.67%; /* path x=44 / 120 */
+  /*
+   * Fallback left% near title-height on the S-curve (JS join-path.js
+   * overrides with exact path sampling so top flowers stay on the dash).
+   */
+  .refuge-join-path__step--1 .refuge-join-path__flower {
+    left: 46%;
   }
 
-  .refuge-join-path__step--2 .refuge-join-path__flower,
+  .refuge-join-path__step--2 .refuge-join-path__flower {
+    left: 58.5%;
+  }
+
+  .refuge-join-path__step--3 .refuge-join-path__flower {
+    left: 41%;
+  }
+
   .refuge-join-path__step--4 .refuge-join-path__flower {
-    left: 63.33%; /* path x=76 / 120 */
+    left: 61.5%;
   }
 
   .refuge-join-path__petal {
