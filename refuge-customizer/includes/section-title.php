@@ -291,8 +291,15 @@ function refuge_customizer_section_title_html($text, $underline_color = '#d4a84b
     }
 
     $html = '';
-    // Soft/painterly double brush (PNG mask) — not a thin SVG squiggle.
-    $underline = '<span class="refuge-section-title__underline" style="background-color:' . esc_attr($underline_color) . '" aria-hidden="true"></span>';
+    // Sharp vector double brush — vertically condensed, thinner than the word.
+    $underline = '<svg class="refuge-section-title__underline" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+        . '<g class="refuge-section-title__brush refuge-section-title__brush--long">'
+        . '<path fill="' . esc_attr($underline_color) . '" d="M1.8 3.4 C 12 1.6, 26 1.1, 40 2.2 C 54 3.3, 68 1.5, 82 2.1 C 90 2.5, 96 3.1, 98.4 3.8 C 96.6 4.7, 90.5 5.3, 81 4.7 C 67 3.9, 53 5.6, 39 4.5 C 25 3.4, 13 4.9, 3.6 4.2 C 2.2 4, 1.4 3.7, 1.8 3.4 Z"/>'
+        . '</g>'
+        . '<g class="refuge-section-title__brush refuge-section-title__brush--short">'
+        . '<path fill="' . esc_attr($underline_color) . '" d="M54 5.5 C 64 4.5, 76 4.3, 88 5.1 C 93.5 5.5, 97 5.9, 98.2 6.4 C 96.6 7.2, 91.5 7.6, 82 7 C 72 6.4, 62 7.3, 54.6 6.3 C 53.6 6.1, 53.5 5.7, 54 5.5 Z"/>'
+        . '</g>'
+        . '</svg>';
 
     foreach ($parts as $index => $part) {
         if ($part === '') {

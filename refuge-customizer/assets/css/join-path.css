@@ -169,13 +169,13 @@
 }
 
 /*
- * Leaves — stem attachment at left:50% (the dashed path).
- * transform-origin: 0 50% keeps the stem rooted on the line; blade grows outward.
+ * Leaves — blade base sits ON the dashed path (no separate stem;
+ * the path is the stem). transform-origin: 0 50% = path attachment.
  */
 .refuge-join-path__rail-leaf {
   position: absolute;
   left: 50%;
-  width: 30px;
+  width: 20px;
   height: 16px;
   margin: 0;
   padding: 0;
@@ -190,30 +190,30 @@
 
 .refuge-join-path__leaf-svg {
   display: block;
-  width: 30px;
+  width: 20px;
   height: 16px;
   overflow: visible;
 }
 
-/* Odd leaves grow left of the path; even grow right (scaleX flip). */
+/* Alternate left / right of the path. */
 .refuge-join-path__rail-leaf--a {
   top: 28%;
-  transform: translate(0, -50%) scaleX(-1) rotate(28deg);
+  transform: translate(0, -50%) scaleX(-1) rotate(26deg);
 }
 
 .refuge-join-path__rail-leaf--b {
   top: 48%;
-  transform: translate(0, -50%) rotate(-30deg);
+  transform: translate(0, -50%) rotate(-28deg);
 }
 
 .refuge-join-path__rail-leaf--c {
   top: 66%;
-  transform: translate(0, -50%) scaleX(-1) rotate(20deg);
+  transform: translate(0, -50%) scaleX(-1) rotate(18deg);
 }
 
 .refuge-join-path__rail-leaf--d {
   top: 84%;
-  transform: translate(0, -50%) rotate(-24deg);
+  transform: translate(0, -50%) rotate(-22deg);
 }
 
 .refuge-join-path__panel {

@@ -2,8 +2,9 @@
 /**
  * Join Path markup — winding how-you-can-help steps (no step numbers).
  *
- * Mobile: in-flow left rail with continuous dash, flowers, and stem-attached leaves.
+ * Mobile: in-flow left rail with continuous dash, flowers, and leaves on the line.
  * Desktop: S-curve SVG dash + SVG leaves on the path; HTML flowers at curve extrema.
+ * Leaves have no separate stems — the dashed path is the stem.
  * No end map-pin.
  *
  * @package Refuge_Customizer
@@ -20,78 +21,61 @@ if (!defined('ABSPATH')) {
 $step_count = is_array($refuge_join_path['steps']) ? count($refuge_join_path['steps']) : 0;
 
 /**
- * Inline leaf SVG — (0, 8) is the stem attachment on the path; blade grows +x.
+ * Inline leaf SVG — base at (0, 8) sits ON the path; blade grows +x. No stem.
  *
  * @param string $extra_class Modifier classes.
  */
 $refuge_join_leaf = static function ($extra_class = '') {
     $class = 'refuge-join-path__rail-leaf' . ($extra_class !== '' ? ' ' . $extra_class : '');
     return '<span class="' . esc_attr($class) . '" aria-hidden="true">'
-        . '<svg class="refuge-join-path__leaf-svg" viewBox="0 0 30 16" width="30" height="16" focusable="false" aria-hidden="true">'
-        . '<path class="refuge-join-path__leaf-stem" d="M0 8 L8 8" fill="none" stroke="#5f7a45" stroke-width="1.5" stroke-linecap="round"/>'
-        . '<path class="refuge-join-path__leaf-blade" d="M8 8 C 12 1.5, 20 0.5, 28 4.5 C 24 7, 18 11, 8 8 Z" fill="#7a9a5c"/>'
-        . '<path class="refuge-join-path__leaf-vein" d="M10 8 Q 17 5.5, 24 5" fill="none" stroke="#5f7a45" stroke-width="0.7" opacity="0.4"/>'
+        . '<svg class="refuge-join-path__leaf-svg" viewBox="0 0 20 16" width="20" height="16" focusable="false" aria-hidden="true">'
+        . '<path class="refuge-join-path__leaf-blade" d="M0 8 C 5 2, 12 1, 19 5 C 14 8, 8 11, 0 8 Z" fill="#7a9a5c"/>'
+        . '<path class="refuge-join-path__leaf-vein" d="M1.5 8 Q 8 5.5, 15 5.2" fill="none" stroke="#5f7a45" stroke-width="0.55" opacity="0.35"/>'
         . '</svg></span>';
 };
+
+/** Shared leaf blade path — origin on the dash, grows +x. */
+$leaf_blade = 'M0 0 C 5 -5.5, 12 -6.5, 18 -2.5 C 13 0.5, 6 3.5, 0 0 Z';
 ?>
 <section id="<?php echo esc_attr($refuge_join_path_id); ?>" class="refuge-join-path" aria-label="<?php echo esc_attr__('How you can help', 'refuge-customizer'); ?>">
 	<div class="refuge-join-path__inner">
 		<svg class="refuge-join-path__trail refuge-join-path__trail--desktop" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-			<!-- Restored S-curve (extrema x=44 / x=76). HTML flowers offset to match. -->
+			<!-- S-curve (extrema x=44 / x=76). HTML flowers offset to match. -->
 			<path class="refuge-join-path__dash" d="M60 16 C 60 70, 44 120, 44 180 S 76 280, 76 340 S 44 440, 44 500 S 76 600, 76 660 S 60 760, 60 920" fill="none"/>
 
-			<!-- Leaves growing from the dash — transform origin = stem attachment on path -->
-			<g class="refuge-join-path__svg-leaf" transform="translate(48 95) rotate(-34)">
-				<path d="M0 0 L7 0" fill="none" stroke="#5f7a45" stroke-width="1.4" stroke-linecap="round"/>
-				<path d="M7 0 C 11 -6, 18 -7, 25 -3 C 21 -1, 15 3, 7 0 Z" fill="#7a9a5c"/>
+			<!--
+				Leaves ON the path (bezier-sampled). No stem lines —
+				the dashed path is the stem; blade base sits on the dash.
+			-->
+			<g class="refuge-join-path__svg-leaf" transform="translate(55.5 72) rotate(-172)">
+				<path d="<?php echo esc_attr($leaf_blade); ?>" fill="#7a9a5c"/>
 			</g>
-			<g class="refuge-join-path__svg-leaf" transform="translate(44 155) rotate(148)">
-				<path d="M0 0 L7 0" fill="none" stroke="#5f7a45" stroke-width="1.4" stroke-linecap="round"/>
-				<path d="M7 0 C 11 -6, 18 -7, 25 -3 C 21 -1, 15 3, 7 0 Z" fill="#6f9154"/>
+			<g class="refuge-join-path__svg-leaf" transform="translate(47.5 128) rotate(7)">
+				<path d="<?php echo esc_attr($leaf_blade); ?>" fill="#6f9154"/>
 			</g>
-			<g class="refuge-join-path__svg-leaf" transform="translate(50 230) rotate(-22)">
-				<path d="M0 0 L6.5 0" fill="none" stroke="#5f7a45" stroke-width="1.3" stroke-linecap="round"/>
-				<path d="M6.5 0 C 10 -5.5, 17 -6, 23 -2.5 C 19 -0.5, 13 2.5, 6.5 0 Z" fill="#7a9a5c"/>
+			<g class="refuge-join-path__svg-leaf" transform="translate(53 237) rotate(164)">
+				<path d="<?php echo esc_attr($leaf_blade); ?>" fill="#7a9a5c"/>
 			</g>
-			<g class="refuge-join-path__svg-leaf" transform="translate(68 285) rotate(28)">
-				<path d="M0 0 L7 0" fill="none" stroke="#5f7a45" stroke-width="1.4" stroke-linecap="round"/>
-				<path d="M7 0 C 11 -6, 18 -7, 25 -3 C 21 -1, 15 3, 7 0 Z" fill="#7a9a5c"/>
+			<g class="refuge-join-path__svg-leaf" transform="translate(69.1 290) rotate(-15)">
+				<path d="<?php echo esc_attr($leaf_blade); ?>" fill="#6f9154"/>
 			</g>
-			<g class="refuge-join-path__svg-leaf" transform="translate(76 330) rotate(155)">
-				<path d="M0 0 L7 0" fill="none" stroke="#5f7a45" stroke-width="1.4" stroke-linecap="round"/>
-				<path d="M7 0 C 11 -6, 18 -7, 25 -3 C 21 -1, 15 3, 7 0 Z" fill="#6f9154"/>
+			<g class="refuge-join-path__svg-leaf" transform="translate(67 397) rotate(-164)">
+				<path d="<?php echo esc_attr($leaf_blade); ?>" fill="#7a9a5c"/>
 			</g>
-			<g class="refuge-join-path__svg-leaf" transform="translate(70 395) rotate(20)">
-				<path d="M0 0 L6.5 0" fill="none" stroke="#5f7a45" stroke-width="1.3" stroke-linecap="round"/>
-				<path d="M6.5 0 C 10 -5.5, 17 -6, 23 -2.5 C 19 -0.5, 13 2.5, 6.5 0 Z" fill="#7a9a5c"/>
+			<g class="refuge-join-path__svg-leaf" transform="translate(50.9 450) rotate(15)">
+				<path d="<?php echo esc_attr($leaf_blade); ?>" fill="#6f9154"/>
 			</g>
-			<g class="refuge-join-path__svg-leaf" transform="translate(50 455) rotate(-30)">
-				<path d="M0 0 L7 0" fill="none" stroke="#5f7a45" stroke-width="1.4" stroke-linecap="round"/>
-				<path d="M7 0 C 11 -6, 18 -7, 25 -3 C 21 -1, 15 3, 7 0 Z" fill="#7a9a5c"/>
+			<g class="refuge-join-path__svg-leaf" transform="translate(53 557) rotate(164)">
+				<path d="<?php echo esc_attr($leaf_blade); ?>" fill="#7a9a5c"/>
 			</g>
-			<g class="refuge-join-path__svg-leaf" transform="translate(44 510) rotate(150)">
-				<path d="M0 0 L7 0" fill="none" stroke="#5f7a45" stroke-width="1.4" stroke-linecap="round"/>
-				<path d="M7 0 C 11 -6, 18 -7, 25 -3 C 21 -1, 15 3, 7 0 Z" fill="#6f9154"/>
+			<g class="refuge-join-path__svg-leaf" transform="translate(69.1 610) rotate(-15)">
+				<path d="<?php echo esc_attr($leaf_blade); ?>" fill="#6f9154"/>
 			</g>
-			<g class="refuge-join-path__svg-leaf" transform="translate(52 575) rotate(-18)">
-				<path d="M0 0 L6.5 0" fill="none" stroke="#5f7a45" stroke-width="1.3" stroke-linecap="round"/>
-				<path d="M6.5 0 C 10 -5.5, 17 -6, 23 -2.5 C 19 -0.5, 13 2.5, 6.5 0 Z" fill="#7a9a5c"/>
+			<g class="refuge-join-path__svg-leaf" transform="translate(71.5 722) rotate(-173)">
+				<path d="<?php echo esc_attr($leaf_blade); ?>" fill="#7a9a5c"/>
 			</g>
-			<g class="refuge-join-path__svg-leaf" transform="translate(70 625) rotate(32)">
-				<path d="M0 0 L7 0" fill="none" stroke="#5f7a45" stroke-width="1.4" stroke-linecap="round"/>
-				<path d="M7 0 C 11 -6, 18 -7, 25 -3 C 21 -1, 15 3, 7 0 Z" fill="#7a9a5c"/>
-			</g>
-			<g class="refuge-join-path__svg-leaf" transform="translate(76 680) rotate(158)">
-				<path d="M0 0 L7 0" fill="none" stroke="#5f7a45" stroke-width="1.4" stroke-linecap="round"/>
-				<path d="M7 0 C 11 -6, 18 -7, 25 -3 C 21 -1, 15 3, 7 0 Z" fill="#6f9154"/>
-			</g>
-			<g class="refuge-join-path__svg-leaf" transform="translate(64 760) rotate(-26)">
-				<path d="M0 0 L6.5 0" fill="none" stroke="#5f7a45" stroke-width="1.3" stroke-linecap="round"/>
-				<path d="M6.5 0 C 10 -5.5, 17 -6, 23 -2.5 C 19 -0.5, 13 2.5, 6.5 0 Z" fill="#7a9a5c"/>
-			</g>
-			<g class="refuge-join-path__svg-leaf" transform="translate(60 840) rotate(145)">
-				<path d="M0 0 L6.5 0" fill="none" stroke="#5f7a45" stroke-width="1.3" stroke-linecap="round"/>
-				<path d="M6.5 0 C 10 -5.5, 17 -6, 23 -2.5 C 19 -0.5, 13 2.5, 6.5 0 Z" fill="#6f9154"/>
+			<g class="refuge-join-path__svg-leaf" transform="translate(63.5 805) rotate(4)">
+				<path d="<?php echo esc_attr($leaf_blade); ?>" fill="#6f9154"/>
 			</g>
 		</svg>
 
