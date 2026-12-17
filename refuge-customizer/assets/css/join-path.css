@@ -3,19 +3,20 @@
 @import url("https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&display=swap");
 
 .refuge-join-path {
-  --rjp-cream: var(--refuge-join-cream, #f7f1e6);
   --rjp-ink: var(--refuge-navy, #214463);
   --rjp-path: #c4a574;
   --rjp-body: var(--refuge-gray, #3a4654);
   --rjp-link: var(--refuge-navy, #214463);
+  --rjp-rail: 28px;
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
   margin: 0;
-  padding: clamp(28px, 4vw, 56px) clamp(16px, 4vw, 40px) clamp(40px, 5vw, 72px);
-  background: var(--rjp-cream);
+  padding: clamp(12px, 2vw, 28px) 0 clamp(28px, 4vw, 48px);
+  background: transparent;
   color: var(--rjp-ink);
   font-family: var(--refuge-heading-font);
+  overflow: visible;
 }
 
 .refuge-join-path *,
@@ -29,6 +30,8 @@
   width: 100%;
   max-width: 1080px;
   margin: 0 auto;
+  padding: 0 clamp(12px, 3vw, 24px);
+  overflow: visible;
 }
 
 .refuge-join-path__trail {
@@ -42,17 +45,9 @@
   display: none;
   top: 0;
   left: 50%;
-  width: 200px;
+  width: 120px;
   height: 100%;
   transform: translateX(-50%);
-}
-
-.refuge-join-path__trail--mobile {
-  display: block;
-  top: 8px;
-  left: 10px;
-  width: 40px;
-  height: calc(100% - 16px);
 }
 
 .refuge-join-path__dash {
@@ -66,34 +61,111 @@
 .refuge-join-path__steps {
   position: relative;
   z-index: 1;
-  list-style: none;
-  margin: 0;
-  padding: 0 0 28px 56px;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
   display: flex;
   flex-direction: column;
-  gap: clamp(36px, 6vw, 64px);
+  gap: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .refuge-join-path__step {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px 20px;
-  align-items: center;
-  margin: 0;
-  padding: 0;
+  grid-template-columns: var(--rjp-rail) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  margin: 0 !important;
+  padding: 0 0 clamp(28px, 7vh, 48px);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  list-style: none !important;
+}
+
+.refuge-join-path__step::before,
+.refuge-join-path__step::after {
+  content: none !important;
+  display: none !important;
+}
+
+.refuge-join-path__rail {
+  position: relative;
+  width: var(--rjp-rail);
+  min-height: 100%;
+  justify-self: center;
+}
+
+.refuge-join-path__rail-line {
+  position: absolute;
+  top: 1.35rem;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  border-left: 2px dashed var(--rjp-path);
+  transform: translateX(-50%);
+}
+
+/* Bridge the step padding so the dashed path stays continuous */
+.refuge-join-path__step:not(.is-last) .refuge-join-path__rail-line {
+  bottom: calc(-1 * clamp(28px, 7vh, 48px));
+}
+
+.refuge-join-path__step.is-last .refuge-join-path__rail-line {
+  bottom: 1.75rem;
 }
 
 .refuge-join-path__dot {
   position: absolute;
-  left: -46px;
-  top: 1.1rem;
-  width: 16px;
-  height: 16px;
+  top: 1.05rem;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border: 3px solid transparent;
   border-radius: 50%;
   background: var(--refuge-join-dot, #d4a84b);
-  box-shadow: 0 0 0 4px var(--rjp-cream);
+  background-clip: padding-box;
+  box-shadow: 0 0 0 2px var(--refuge-join-dot, #d4a84b);
+  transform: translateX(-50%);
   z-index: 2;
+}
+
+.refuge-join-path__rail-leaf {
+  position: absolute;
+  top: 42%;
+  left: 58%;
+  width: 14px;
+  height: 10px;
+  background: #7a9a5c;
+  border-radius: 0 70% 40% 70%;
+  transform: rotate(-18deg);
+  opacity: 0.95;
+  z-index: 1;
+}
+
+.refuge-join-path__rail-pin {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 16px;
+  height: 22px;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(circle at 50% 38%, #fff 0 28%, transparent 29%),
+    radial-gradient(ellipse at 50% 35%, #d87a3a 0 55%, transparent 56%);
+  clip-path: polygon(50% 100%, 0 35%, 0 18%, 22% 0, 78% 0, 100% 18%, 100% 35%);
+  z-index: 2;
+}
+
+.refuge-join-path__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+  width: 100%;
 }
 
 .refuge-join-path__copy {
@@ -102,6 +174,7 @@
   align-items: flex-start;
   gap: 10px;
   min-width: 0;
+  width: 100%;
 }
 
 .refuge-join-path__heading {
@@ -182,7 +255,8 @@
 }
 
 .refuge-join-path__visual {
-  width: min(100%, 280px);
+  width: min(100%, 320px);
+  max-width: 100%;
   margin: 0;
 }
 
@@ -190,64 +264,104 @@
   display: block;
   width: 100%;
   height: auto;
+  max-width: 100%;
   border-radius: 8px;
   object-fit: cover;
   background: transparent;
 }
 
-/* Mobile: one step at a time along a continuous left-rail path */
+/*
+ * Mobile / tablet: one step at a time along an in-flow left rail.
+ * The rail is document-flow (not absolute SVG) so Divi overflow cannot clip it.
+ */
 @media (max-width: 899px) {
+  .refuge-join-path__trail--desktop {
+    display: none !important;
+  }
+
   .refuge-join-path__step {
-    min-height: min(72vh, 560px);
-    padding-bottom: 8px;
+    /*
+     * One-at-a-time along the path: each step is a discrete scroll beat
+     * with copy then art beside a continuous left rail (not a flat stack).
+     * Extra height sits below the art so the next step arrives as you scroll.
+     */
+    min-height: min(86svh, 640px);
+    min-height: min(86vh, 640px);
+    padding-top: 8px;
+    padding-bottom: clamp(48px, 10vh, 80px);
+    align-content: start;
+    scroll-margin-top: 12px;
+  }
+
+  .refuge-join-path__step:not(.is-last) .refuge-join-path__rail-line {
+    bottom: calc(-1 * clamp(48px, 10vh, 80px));
+  }
+
+  .refuge-join-path__panel {
+    padding-top: 0.1rem;
+    gap: 14px;
+    /* Copy always above art so the path dot sits by the heading */
   }
 
   .refuge-join-path__visual {
-    width: min(100%, 320px);
-    justify-self: start;
+    width: min(100%, 340px);
   }
 
-  .refuge-join-path__step--2 .refuge-join-path__visual,
-  .refuge-join-path__step--4 .refuge-join-path__visual {
-    order: -1;
+  .refuge-join-path__step.is-last {
+    min-height: 0;
+    padding-bottom: 40px;
   }
 }
 
 /* Desktop: winding S path with alternating left/right blocks */
 @media (min-width: 900px) {
   .refuge-join-path {
-    padding-top: clamp(36px, 4vw, 64px);
-    padding-bottom: clamp(64px, 6vw, 96px);
+    padding-top: clamp(20px, 3vw, 40px);
+    padding-bottom: clamp(48px, 5vw, 72px);
   }
 
   .refuge-join-path__trail--desktop {
     display: block;
-    width: 120px;
-  }
-
-  .refuge-join-path__trail--mobile {
-    display: none;
   }
 
   .refuge-join-path__steps {
-    padding: 0 0 56px;
     gap: clamp(56px, 5.5vw, 96px);
+    padding-bottom: 56px !important;
   }
 
   .refuge-join-path__step {
     grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr);
     gap: 0 8px;
     min-height: 0;
+    padding: 0;
     align-items: center;
   }
 
+  /* Hide mobile in-flow rail; desktop uses center SVG + step dots */
+  .refuge-join-path__rail-line,
+  .refuge-join-path__rail-leaf,
+  .refuge-join-path__rail-pin {
+    display: none;
+  }
+
+  .refuge-join-path__rail {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+  }
+
   .refuge-join-path__dot {
-    left: 50%;
     top: 50%;
+    left: 50%;
     width: 18px;
     height: 18px;
     transform: translate(-50%, -50%);
-    box-shadow: 0 0 0 6px var(--rjp-cream);
+  }
+
+  .refuge-join-path__panel {
+    display: contents;
   }
 
   .refuge-join-path__step--text-left .refuge-join-path__copy {
@@ -282,7 +396,6 @@
     justify-self: end;
     width: min(100%, 320px);
     padding-right: 20px;
-    order: 0;
   }
 
   .refuge-join-path__step--1 {
@@ -330,4 +443,11 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Divi Code modules sometimes clip absolute children — keep path visible */
+.et_pb_code_inner:has(.refuge-join-path),
+.et_pb_module:has(.refuge-join-path),
+.et_pb_column:has(.refuge-join-path) {
+  overflow: visible !important;
 }
