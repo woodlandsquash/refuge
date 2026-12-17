@@ -404,13 +404,12 @@ function refuge_customizer_section_title_html($text, $underline_color = '#d4a84b
 
     $html = '';
     /*
-     * Sharp vector double brush under marked words:
-     * long upper stroke + shorter accent under the right half.
-     * Stroke-based (not filled blobs / PNG) so edges stay crisp when scaled.
+     * Match Erik’s YOU ref: two distinct thin wavy gold lines,
+     * top longer, bottom shorter (under the right half), not parallel.
      */
-    $underline = '<svg class="refuge-section-title__underline" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
-        . '<path class="refuge-section-title__brush refuge-section-title__brush--long" fill="none" stroke="' . esc_attr($underline_color) . '" stroke-width="2.15" stroke-linecap="round" d="M2.5 4.2 C 18 2.2, 34 6.8, 50 3.8 S 78 1.8, 97.5 4.4"/>'
-        . '<path class="refuge-section-title__brush refuge-section-title__brush--short" fill="none" stroke="' . esc_attr($underline_color) . '" stroke-width="1.55" stroke-linecap="round" d="M54 8.6 C 68 6.8, 84 7.2, 96.5 8.9"/>'
+    $underline = '<svg class="refuge-section-title__underline" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+        . '<path class="refuge-section-title__brush refuge-section-title__brush--long" fill="none" stroke="' . esc_attr($underline_color) . '" stroke-width="1.7" stroke-linecap="round" d="M3 5 C 14 2.8, 24 7.2, 36 4.6 C 48 2, 58 7.5, 70 5 C 82 2.6, 90 6.4, 97 4.4"/>'
+        . '<path class="refuge-section-title__brush refuge-section-title__brush--short" fill="none" stroke="' . esc_attr($underline_color) . '" stroke-width="1.45" stroke-linecap="round" d="M30 11.2 C 42 8.6, 54 13.2, 66 10.4 C 78 7.6, 88 12, 96 10.2"/>'
         . '</svg>';
 
     foreach ($parts as $index => $part) {

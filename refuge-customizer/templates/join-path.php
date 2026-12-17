@@ -3,7 +3,7 @@
  * Join Path markup — winding how-you-can-help steps (no step numbers).
  *
  * Mobile: in-flow left rail with continuous dash, flowers, and leaves on the line.
- * Desktop: S-curve SVG dash + SVG leaves on the path; HTML flowers at curve extrema.
+ * Desktop: S-curve SVG dash + SVG leaves; HTML flowers (round) on path, title-aligned.
  * Leaves have no separate stems — the dashed path is the stem.
  * No end map-pin.
  *
@@ -40,42 +40,8 @@ $leaf_blade = 'M0 0 C 5 -5.5, 12 -6.5, 18 -2.5 C 13 0.5, 6 3.5, 0 0 Z';
 <section id="<?php echo esc_attr($refuge_join_path_id); ?>" class="refuge-join-path" aria-label="<?php echo esc_attr__('How you can help', 'refuge-customizer'); ?>">
 	<div class="refuge-join-path__inner">
 		<svg class="refuge-join-path__trail refuge-join-path__trail--desktop" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-			<!-- S-curve (extrema x=44 / x=76). -->
+			<!-- S-curve (extrema x=44 / x=76). Leaves only here — flowers are HTML so they stay round (SVG stretch would squash circles). -->
 			<path class="refuge-join-path__dash" d="M60 16 C 60 70, 44 120, 44 180 S 76 280, 76 340 S 44 440, 44 500 S 76 600, 76 660 S 60 760, 60 920" fill="none"/>
-
-			<!-- Flowers centered ON the dash at curve hold points (desktop). -->
-			<g class="refuge-join-path__svg-flower" transform="translate(44 180)">
-				<circle cx="0" cy="-5.2" r="3.1" fill="#d4a84b"/>
-				<circle cx="4.95" cy="-1.61" r="3.1" fill="#d4a84b"/>
-				<circle cx="3.06" cy="4.21" r="3.1" fill="#d4a84b"/>
-				<circle cx="-3.06" cy="4.21" r="3.1" fill="#d4a84b"/>
-				<circle cx="-4.95" cy="-1.61" r="3.1" fill="#d4a84b"/>
-				<circle cx="0" cy="0" r="2.3" fill="#f7f3e8"/>
-			</g>
-			<g class="refuge-join-path__svg-flower" transform="translate(76 340)">
-				<circle cx="0" cy="-5.2" r="3.1" fill="#c45c4a"/>
-				<circle cx="4.95" cy="-1.61" r="3.1" fill="#c45c4a"/>
-				<circle cx="3.06" cy="4.21" r="3.1" fill="#c45c4a"/>
-				<circle cx="-3.06" cy="4.21" r="3.1" fill="#c45c4a"/>
-				<circle cx="-4.95" cy="-1.61" r="3.1" fill="#c45c4a"/>
-				<circle cx="0" cy="0" r="2.3" fill="#f7f3e8"/>
-			</g>
-			<g class="refuge-join-path__svg-flower" transform="translate(44 500)">
-				<circle cx="0" cy="-5.2" r="3.1" fill="#e0a85a"/>
-				<circle cx="4.95" cy="-1.61" r="3.1" fill="#e0a85a"/>
-				<circle cx="3.06" cy="4.21" r="3.1" fill="#e0a85a"/>
-				<circle cx="-3.06" cy="4.21" r="3.1" fill="#e0a85a"/>
-				<circle cx="-4.95" cy="-1.61" r="3.1" fill="#e0a85a"/>
-				<circle cx="0" cy="0" r="2.3" fill="#f7f3e8"/>
-			</g>
-			<g class="refuge-join-path__svg-flower" transform="translate(76 660)">
-				<circle cx="0" cy="-5.2" r="3.1" fill="#d4874a"/>
-				<circle cx="4.95" cy="-1.61" r="3.1" fill="#d4874a"/>
-				<circle cx="3.06" cy="4.21" r="3.1" fill="#d4874a"/>
-				<circle cx="-3.06" cy="4.21" r="3.1" fill="#d4874a"/>
-				<circle cx="-4.95" cy="-1.61" r="3.1" fill="#d4874a"/>
-				<circle cx="0" cy="0" r="2.3" fill="#f7f3e8"/>
-			</g>
 
 			<!--
 				Leaves ON the path (bezier-sampled). No stem lines —

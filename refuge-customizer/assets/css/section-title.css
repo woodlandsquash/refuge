@@ -49,17 +49,17 @@
 .refuge-section-title__marked {
   position: relative;
   display: inline-block;
-  padding-bottom: 0.2em;
+  padding-bottom: 0.28em;
   white-space: nowrap;
 }
 
 .refuge-section-title__underline {
   position: absolute;
-  left: -2%;
-  right: -1%;
-  bottom: 0;
-  width: 103%;
-  height: 0.32em;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  width: 100%;
+  height: 0.38em;
   overflow: visible;
   pointer-events: none;
 }
