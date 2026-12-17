@@ -49,18 +49,18 @@
 .refuge-section-title__marked {
   position: relative;
   display: inline-block;
-  padding-bottom: 0.32em;
+  padding-bottom: 0.26em;
   white-space: nowrap;
 }
 
-/* Single tapered brushstroke under marked words (Erik brushstroke ref). */
+/* Single tapered brushstroke — sharper + thinner than 2.9.11. */
 .refuge-section-title__underline {
   position: absolute;
-  left: -6%;
-  right: -6%;
-  bottom: 0.04em;
-  width: 112%;
-  height: 0.36em;
+  left: -5%;
+  right: -5%;
+  bottom: 0.05em;
+  width: 110%;
+  height: 0.22em;
   overflow: visible;
   pointer-events: none;
   background-color: var(--refuge-st-underline, #d4a84b);
@@ -72,6 +72,8 @@
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
   mask-position: center;
+  /* Prefer crisp mask edges when the browser can */
+  image-rendering: -webkit-optimize-contrast;
 }
 
 .refuge-section-title__stars,
