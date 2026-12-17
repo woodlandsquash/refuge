@@ -24,9 +24,9 @@ Replace any old `[harvest_story]` shortcode with:
 [close_the_gap_animation]
 ```
 
-6. Save the page. If cache is on, purge it and reload the live page. If Refuge Customizer is already active, you do not need to activate it again. The new title is available as soon as the files are on the site.
+6. Save the page. If cache is on, purge it and reload the live page. If Refuge Customizer is already active, you do not need to activate it again. The new title is available as soon as the files are on the site. Leave Divi’s sticky option off on the Code module that holds this shortcode. Divi sticky fights the plugin’s own sticky scroll.
 
-On the last Close the Gap beat the circle keeps its size, the gaps above it and above the stats bar ease to 40px, and the section ends at the stats bar. The page below stays flush with that bar. Scrolling does not replay the animation. To turn that off, set `LOCK_FINAL_FRAME` to `false` at the top of `assets/js/close-the-gap.js`, deploy that file, purge cache, and refresh.
+On the last Close the Gap beat the circle keeps its aside size. On a wide screen the gaps above the circle and above the stats bar are 40px, and the brown bar stays at the bottom of the screen so the next section does not jump into view. On a phone the circle, the closing text, and the stats bar stack with a small gap, and the page scrolls normally. Scrolling does not replay the animation. To turn that off, set `LOCK_FINAL_FRAME` to `false` at the top of `assets/js/close-the-gap.js`, deploy that file, purge cache, and refresh.
 
 ## If the plugin is not in the list yet
 

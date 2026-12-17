@@ -493,11 +493,92 @@
     }
   }
 
+  @media (max-width: 860px) {
+    .ros-scroll-story.is-final-locked .ros-scroll-track {
+      height: auto;
+    }
+
+    .ros-scroll-story.is-final-locked .ros-sticky-viewport {
+      position: relative;
+      top: auto;
+      height: auto;
+    }
+
+    .ros-scroll-story.is-final-locked .ros-story-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: auto;
+      gap: 18px;
+      padding: 20px 0 0;
+    }
+
+    .ros-scroll-story.is-final-locked .ros-stage-title {
+      display: none;
+    }
+
+    .ros-scroll-story.is-final-locked .ros-scroll-rail,
+    .ros-scroll-story.is-final-locked .ros-story-stage.is-split .ros-scroll-rail {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      transition: none;
+    }
+
+    .ros-scroll-story.is-final-locked .ros-ring-wrap,
+    .ros-scroll-story.is-final-locked .ros-story-stage.is-split .ros-ring-wrap {
+      width: min(46vw, 220px);
+      transition: none;
+    }
+
+    .ros-scroll-story.is-final-locked .ros-narrative,
+    .ros-scroll-story.is-final-locked .ros-story-stage.is-split .ros-narrative {
+      position: relative;
+      top: auto;
+      right: auto;
+      bottom: auto;
+      left: auto;
+      width: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0 20px;
+      transform: none;
+      opacity: 1;
+      justify-content: flex-start;
+      transition: none;
+    }
+
+    .ros-scroll-story.is-final-locked .ros-bottom-stats-bar {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      right: auto;
+      width: 100%;
+    }
+  }
+
   @media (min-width: 861px) {
+    .ros-scroll-story.is-final-locked .ros-scroll-track {
+      height: calc(var(--ros-locked-top, 40px) + var(--ros-locked-size, 400px) + var(--ros-locked-gap, 40px) + var(--ros-locked-bar, 120px));
+    }
+
+    .ros-scroll-story.is-final-locked .ros-sticky-viewport {
+      position: relative;
+      top: auto;
+      height: 100%;
+    }
+
+    .ros-scroll-story.is-final-locked .ros-ring-wrap {
+      transition: none;
+    }
+
     .ros-scroll-story.is-final-locked .ros-scroll-rail,
     .ros-scroll-story.is-final-locked .ros-story-stage.is-split .ros-scroll-rail {
       top: var(--ros-locked-top, 40px);
       transform: translate(-50%, 0);
+      transition: none;
     }
 
     .ros-scroll-story.is-final-locked .ros-story-stage.is-split .ros-narrative {
