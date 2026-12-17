@@ -291,9 +291,8 @@ function refuge_customizer_section_title_html($text, $underline_color = '#d4a84b
     }
 
     $html = '';
-    $underline = '<svg class="refuge-section-title__underline" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
-        . '<path d="M2 8 C 18 2, 38 11, 52 6 S 82 2, 98 8" fill="none" stroke="' . esc_attr($underline_color) . '" stroke-width="3.5" stroke-linecap="round"/>'
-        . '</svg>';
+    // Soft/painterly double brush (PNG mask) — not a thin SVG squiggle.
+    $underline = '<span class="refuge-section-title__underline" style="background-color:' . esc_attr($underline_color) . '" aria-hidden="true"></span>';
 
     foreach ($parts as $index => $part) {
         if ($part === '') {

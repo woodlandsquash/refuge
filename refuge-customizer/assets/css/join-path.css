@@ -59,6 +59,10 @@
   fill: none;
 }
 
+.refuge-join-path__svg-leaf {
+  pointer-events: none;
+}
+
 .refuge-join-path__steps {
   position: relative;
   z-index: 1;
@@ -122,7 +126,7 @@
   bottom: 0.75rem;
 }
 
-/* Flower — always centered on the dashed path */
+/* Flower — center on the dashed path (mobile: rail center; desktop: curve extrema) */
 .refuge-join-path__flower {
   --refuge-join-flower: var(--rjp-flower);
   position: absolute;
@@ -165,46 +169,51 @@
 }
 
 /*
- * Leaves — centered on the same dashed path as flowers.
- * translate(-50%) keeps the leaf body on the line; rotate for organic tilt.
+ * Leaves — stem attachment at left:50% (the dashed path).
+ * transform-origin: 0 50% keeps the stem rooted on the line; blade grows outward.
  */
 .refuge-join-path__rail-leaf {
   position: absolute;
   left: 50%;
-  width: 18px;
-  height: 11px;
-  background: #7a9a5c;
-  border-radius: 60% 40% 60% 40%;
-  opacity: 0.95;
-  z-index: 1;
-  transform-origin: 50% 50%;
+  width: 30px;
+  height: 16px;
   margin: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  opacity: 1;
+  z-index: 1;
+  transform-origin: 0 50%;
+  line-height: 0;
+  overflow: visible;
 }
 
+.refuge-join-path__leaf-svg {
+  display: block;
+  width: 30px;
+  height: 16px;
+  overflow: visible;
+}
+
+/* Odd leaves grow left of the path; even grow right (scaleX flip). */
 .refuge-join-path__rail-leaf--a {
   top: 28%;
-  transform: translate(-50%, -50%) rotate(-28deg);
+  transform: translate(0, -50%) scaleX(-1) rotate(28deg);
 }
 
 .refuge-join-path__rail-leaf--b {
   top: 48%;
-  width: 16px;
-  height: 10px;
-  transform: translate(-50%, -50%) rotate(32deg);
+  transform: translate(0, -50%) rotate(-30deg);
 }
 
 .refuge-join-path__rail-leaf--c {
   top: 66%;
-  width: 17px;
-  height: 10px;
-  transform: translate(-50%, -50%) rotate(-20deg);
+  transform: translate(0, -50%) scaleX(-1) rotate(20deg);
 }
 
 .refuge-join-path__rail-leaf--d {
   top: 84%;
-  width: 15px;
-  height: 9px;
-  transform: translate(-50%, -50%) rotate(24deg);
+  transform: translate(0, -50%) rotate(-24deg);
 }
 
 .refuge-join-path__panel {
@@ -363,29 +372,10 @@
     margin: -4px 0 0 -4px;
   }
 
-  .refuge-join-path__rail-leaf--a {
-    top: 26%;
-    width: 18px;
-    height: 11px;
-  }
-
-  .refuge-join-path__rail-leaf--b {
-    top: 44%;
-    width: 16px;
-    height: 10px;
-  }
-
-  .refuge-join-path__rail-leaf--c {
-    top: 62%;
-    width: 17px;
-    height: 10px;
-  }
-
-  .refuge-join-path__rail-leaf--d {
-    top: 80%;
-    width: 15px;
-    height: 9px;
-  }
+  .refuge-join-path__rail-leaf--a { top: 26%; }
+  .refuge-join-path__rail-leaf--b { top: 44%; }
+  .refuge-join-path__rail-leaf--c { top: 62%; }
+  .refuge-join-path__rail-leaf--d { top: 80%; }
 
   .refuge-join-path__visual {
     width: min(100%, 340px);
@@ -401,8 +391,9 @@
 }
 
 /*
- * Desktop: nearly-center dashed path so HTML flowers + leaves (left:50%)
- * stay locked on the line. Subtle wave only — extrema stay near center.
+ * Desktop: restored S-curve (viewBox x 44 / 76 of 120).
+ * Flowers lock to those extrema; SVG leaves sit on the dash.
+ * HTML rail leaves hidden — desktop trail owns foliage.
  */
 @media (min-width: 900px) {
   .refuge-join-path {
@@ -439,7 +430,12 @@
     height: 100%;
   }
 
-  /* All accents stay at gutter center (= path center) */
+  /* Hide HTML leaves on desktop — SVG trail leaves are on the curve */
+  .refuge-join-path__rail-leaf {
+    display: none;
+  }
+
+  /* Flowers on S-curve extrema (path x=44 left / x=76 right) */
   .refuge-join-path__flower {
     display: block;
     top: 50%;
@@ -447,6 +443,16 @@
     width: 28px;
     height: 28px;
     transform: translate(-50%, -50%);
+  }
+
+  .refuge-join-path__step--1 .refuge-join-path__flower,
+  .refuge-join-path__step--3 .refuge-join-path__flower {
+    left: 36.67%; /* path x=44 / 120 */
+  }
+
+  .refuge-join-path__step--2 .refuge-join-path__flower,
+  .refuge-join-path__step--4 .refuge-join-path__flower {
+    left: 63.33%; /* path x=76 / 120 */
   }
 
   .refuge-join-path__petal {
@@ -465,39 +471,6 @@
     width: 8px;
     height: 8px;
     margin: -4px 0 0 -4px;
-  }
-
-  .refuge-join-path__rail-leaf {
-    display: block;
-    left: 50%;
-  }
-
-  .refuge-join-path__rail-leaf--a {
-    top: 18%;
-    width: 20px;
-    height: 12px;
-    transform: translate(-50%, -50%) rotate(-28deg);
-  }
-
-  .refuge-join-path__rail-leaf--b {
-    top: 36%;
-    width: 18px;
-    height: 11px;
-    transform: translate(-50%, -50%) rotate(30deg);
-  }
-
-  .refuge-join-path__rail-leaf--c {
-    top: 64%;
-    width: 20px;
-    height: 12px;
-    transform: translate(-50%, -50%) rotate(-18deg);
-  }
-
-  .refuge-join-path__rail-leaf--d {
-    top: 82%;
-    width: 17px;
-    height: 10px;
-    transform: translate(-50%, -50%) rotate(26deg);
   }
 
   .refuge-join-path__panel {
