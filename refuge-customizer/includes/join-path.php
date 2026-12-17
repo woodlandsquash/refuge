@@ -177,7 +177,8 @@ function refuge_customizer_join_path_art_files() {
  * @return array<int, string>
  */
 function refuge_customizer_join_path_dot_colors() {
-    return array('#d4a84b', '#c45c4a', '#6a8f5a', '#6b7db5');
+    // Gold / terracotta only — never green (leaves stay green separately).
+    return array('#d4a84b', '#c45c4a', '#e0a85a', '#d4874a');
 }
 
 /**

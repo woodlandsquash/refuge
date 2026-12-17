@@ -36,10 +36,11 @@ $style = '--refuge-st-color:' . esc_attr($font_color) . ';'
 	<div class="refuge-section-title__row">
 		<?php if ($show_stars) : ?>
 			<span class="refuge-section-title__stars" aria-hidden="true">
-				<svg viewBox="0 0 64 48" width="64" height="48" focusable="false">
-					<path d="M18 22 L20.2 27.2 L26 28 L20.2 28.8 L18 34 L15.8 28.8 L10 28 L15.8 27.2 Z" fill="var(--refuge-st-underline, #d4a84b)"/>
-					<path d="M40 8 L41.6 12.2 L46 13 L41.6 13.8 L40 18 L38.4 13.8 L34 13 L38.4 12.2 Z" fill="var(--refuge-st-underline, #d4a84b)"/>
-					<path d="M48 28 L49.1 30.8 L52 31.4 L49.1 32 L48 34.8 L46.9 32 L44 31.4 L46.9 30.8 Z" fill="var(--refuge-st-underline, #d4a84b)"/>
+				<svg viewBox="0 0 72 56" width="58" height="45" focusable="false">
+					<!-- Hand-drawn 4-point sparkles matching the mock cluster -->
+					<path d="M22 30 C 24 24, 26 22, 28 20 C 30 22, 32 24, 34 30 C 32 32, 30 34, 28 40 C 26 34, 24 32, 22 30 Z" fill="<?php echo esc_attr($underline_color); ?>"/>
+					<path d="M44 10 C 46 5, 48 3, 50 2 C 52 3, 54 5, 56 10 C 54 12, 52 14, 50 18 C 48 14, 46 12, 44 10 Z" fill="<?php echo esc_attr($underline_color); ?>"/>
+					<path d="M52 34 C 53 31, 54 30, 55 29 C 56 30, 57 31, 58 34 C 57 35, 56 36, 55 38 C 54 36, 53 35, 52 34 Z" fill="<?php echo esc_attr($underline_color); ?>"/>
 				</svg>
 			</span>
 		<?php endif; ?>
@@ -50,10 +51,11 @@ $style = '--refuge-st-color:' . esc_attr($font_color) . ';'
 
 		<?php if ($show_shine) : ?>
 			<span class="refuge-section-title__shine" aria-hidden="true">
-				<svg viewBox="0 0 48 40" width="48" height="40" focusable="false">
-					<path d="M8 10 L22 6" stroke="#e08a3a" stroke-width="2.4" stroke-linecap="round"/>
-					<path d="M10 18 L26 16" stroke="#e08a3a" stroke-width="2.4" stroke-linecap="round"/>
-					<path d="M12 26 L24 28" stroke="#e08a3a" stroke-width="2.4" stroke-linecap="round"/>
+				<svg viewBox="0 0 52 44" width="48" height="40" focusable="false">
+					<!-- Hand-drawn shine marks radiating upper-right -->
+					<path d="M6 16 C 14 12, 22 8, 30 4" fill="none" stroke="<?php echo esc_attr($underline_color); ?>" stroke-width="2.8" stroke-linecap="round"/>
+					<path d="M8 24 C 18 22, 28 18, 36 14" fill="none" stroke="<?php echo esc_attr($underline_color); ?>" stroke-width="2.8" stroke-linecap="round"/>
+					<path d="M10 32 C 18 32, 26 30, 32 28" fill="none" stroke="<?php echo esc_attr($underline_color); ?>" stroke-width="2.8" stroke-linecap="round"/>
 				</svg>
 			</span>
 		<?php endif; ?>

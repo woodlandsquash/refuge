@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Refuge Customizer
  * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title], Close the Gap with [close_the_gap_animation], Our Programs with [refuge_our_programs], section titles with [refuge_section_title_{slug}], and the join path with [refuge_join_path].
- * Version:           2.9.3
+ * Version:           2.9.4
  * Author:            Refuge Outreach Services
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('REFUGE_CUSTOMIZER_VERSION', '2.9.3');
+define('REFUGE_CUSTOMIZER_VERSION', '2.9.4');
 define('REFUGE_CUSTOMIZER_FILE', __FILE__);
 define('REFUGE_CUSTOMIZER_URL', plugin_dir_url(__FILE__));
 define('REFUGE_CUSTOMIZER_PATH', plugin_dir_path(__FILE__));
@@ -342,6 +342,15 @@ function refuge_customizer_seed_options() {
             $changed = true;
         }
     }
+
+    // 2.9.4: Section Titles + Join Path do not render correctly in admin — force preview off once.
+    if (get_option('refuge_customizer_preview_off_new_widgets', null) === null) {
+        $preview['section-title'] = '0';
+        $preview['join-path'] = '0';
+        $changed = true;
+        add_option('refuge_customizer_preview_off_new_widgets', '1');
+    }
+
     if ($changed) {
         update_option('refuge_customizer_admin_preview', $preview);
     }

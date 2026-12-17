@@ -38,13 +38,13 @@ function refuge_customizer_extensions() {
         'section-title' => array(
             'label' => 'Section Titles',
             'shortcode' => 'refuge_section_title_{slug}',
-            'show_in_admin_preview' => true,
+            'show_in_admin_preview' => false,
             'render_settings' => 'refuge_customizer_render_section_title_fields',
         ),
         'join-path' => array(
             'label' => 'Join Path',
             'shortcode' => 'refuge_join_path',
-            'show_in_admin_preview' => true,
+            'show_in_admin_preview' => false,
             'render_settings' => 'refuge_customizer_render_join_path_fields',
         ),
     );

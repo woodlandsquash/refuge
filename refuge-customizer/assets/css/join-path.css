@@ -115,7 +115,6 @@
 }
 
 .refuge-join-path__step:not(.is-last) .refuge-join-path__rail-line {
-  /* Overlap into the next step so the dash never breaks */
   bottom: -1.6rem;
 }
 
@@ -123,7 +122,7 @@
   bottom: 0.75rem;
 }
 
-/* Simple 5-petal flower (mobile rail + desktop SVG sibling style) */
+/* Flower — always centered on the dashed path */
 .refuge-join-path__flower {
   --refuge-join-flower: var(--rjp-flower);
   position: absolute;
@@ -165,45 +164,47 @@
   z-index: 1;
 }
 
+/*
+ * Leaves — centered on the same dashed path as flowers.
+ * translate(-50%) keeps the leaf body on the line; rotate for organic tilt.
+ */
 .refuge-join-path__rail-leaf {
   position: absolute;
   left: 50%;
-  width: 20px;
-  height: 12px;
+  width: 18px;
+  height: 11px;
   background: #7a9a5c;
-  border-radius: 0 70% 35% 70%;
+  border-radius: 60% 40% 60% 40%;
   opacity: 0.95;
   z-index: 1;
-  transform-origin: 0 50%;
-  margin-left: -1px;
+  transform-origin: 50% 50%;
+  margin: 0;
 }
 
 .refuge-join-path__rail-leaf--a {
   top: 28%;
-  transform: rotate(-24deg);
+  transform: translate(-50%, -50%) rotate(-28deg);
 }
 
 .refuge-join-path__rail-leaf--b {
   top: 48%;
-  width: 18px;
-  height: 11px;
-  transform: rotate(30deg) scaleX(-1);
-  margin-left: 1px;
+  width: 16px;
+  height: 10px;
+  transform: translate(-50%, -50%) rotate(32deg);
 }
 
 .refuge-join-path__rail-leaf--c {
   top: 66%;
-  width: 19px;
-  height: 11px;
-  transform: rotate(-18deg);
+  width: 17px;
+  height: 10px;
+  transform: translate(-50%, -50%) rotate(-20deg);
 }
 
 .refuge-join-path__rail-leaf--d {
   top: 84%;
-  width: 17px;
-  height: 10px;
-  transform: rotate(26deg) scaleX(-1);
-  margin-left: 1px;
+  width: 15px;
+  height: 9px;
+  transform: translate(-50%, -50%) rotate(24deg);
 }
 
 .refuge-join-path__panel {
@@ -319,10 +320,6 @@
   background: transparent;
 }
 
-/*
- * Mobile / tablet: one step at a time along an in-flow left rail.
- * Rail stretches with the full step min-height so the dash never gaps.
- */
 @media (max-width: 899px) {
   .refuge-join-path__trail--desktop {
     display: none !important;
@@ -368,26 +365,26 @@
 
   .refuge-join-path__rail-leaf--a {
     top: 26%;
-    width: 20px;
-    height: 12px;
-  }
-
-  .refuge-join-path__rail-leaf--b {
-    top: 44%;
     width: 18px;
     height: 11px;
   }
 
+  .refuge-join-path__rail-leaf--b {
+    top: 44%;
+    width: 16px;
+    height: 10px;
+  }
+
   .refuge-join-path__rail-leaf--c {
     top: 62%;
-    width: 20px;
-    height: 12px;
+    width: 17px;
+    height: 10px;
   }
 
   .refuge-join-path__rail-leaf--d {
     top: 80%;
-    width: 17px;
-    height: 10px;
+    width: 15px;
+    height: 9px;
   }
 
   .refuge-join-path__visual {
@@ -403,7 +400,10 @@
   }
 }
 
-/* Desktop: center-gutter wave; HTML flowers + leaves sit on the dash */
+/*
+ * Desktop: nearly-center dashed path so HTML flowers + leaves (left:50%)
+ * stay locked on the line. Subtle wave only — extrema stay near center.
+ */
 @media (min-width: 900px) {
   .refuge-join-path {
     padding-top: clamp(20px, 3vw, 40px);
@@ -427,7 +427,6 @@
     align-items: center;
   }
 
-  /* Mobile rail dash hidden — desktop SVG draws the path */
   .refuge-join-path__rail-line {
     display: none;
   }
@@ -440,81 +439,65 @@
     height: 100%;
   }
 
-  /* Flowers on desktop — offset to S-curve extrema (viewBox x 44 / 76 of 120) */
+  /* All accents stay at gutter center (= path center) */
   .refuge-join-path__flower {
     display: block;
     top: 50%;
     left: 50%;
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     transform: translate(-50%, -50%);
   }
 
-  .refuge-join-path__step--1 .refuge-join-path__flower,
-  .refuge-join-path__step--3 .refuge-join-path__flower {
-    left: 36.67%; /* path x=44 */
-  }
-
-  .refuge-join-path__step--2 .refuge-join-path__flower,
-  .refuge-join-path__step--4 .refuge-join-path__flower {
-    left: 63.33%; /* path x=76 */
-  }
-
   .refuge-join-path__petal {
-    width: 12px;
-    height: 12px;
-    margin: -6px 0 0 -6px;
+    width: 11px;
+    height: 11px;
+    margin: -5.5px 0 0 -5.5px;
   }
 
-  .refuge-join-path__petal:nth-child(1) { transform: translate(0, -8.5px); }
-  .refuge-join-path__petal:nth-child(2) { transform: rotate(72deg) translate(0, -8.5px); }
-  .refuge-join-path__petal:nth-child(3) { transform: rotate(144deg) translate(0, -8.5px); }
-  .refuge-join-path__petal:nth-child(4) { transform: rotate(216deg) translate(0, -8.5px); }
-  .refuge-join-path__petal:nth-child(5) { transform: rotate(288deg) translate(0, -8.5px); }
+  .refuge-join-path__petal:nth-child(1) { transform: translate(0, -8px); }
+  .refuge-join-path__petal:nth-child(2) { transform: rotate(72deg) translate(0, -8px); }
+  .refuge-join-path__petal:nth-child(3) { transform: rotate(144deg) translate(0, -8px); }
+  .refuge-join-path__petal:nth-child(4) { transform: rotate(216deg) translate(0, -8px); }
+  .refuge-join-path__petal:nth-child(5) { transform: rotate(288deg) translate(0, -8px); }
 
   .refuge-join-path__flower-center {
-    width: 9px;
-    height: 9px;
-    margin: -4.5px 0 0 -4.5px;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
   }
 
-  /* Leaves on the curve (doubled); follow same left/right extrema */
   .refuge-join-path__rail-leaf {
     display: block;
-  }
-
-  .refuge-join-path__step--1 .refuge-join-path__rail-leaf,
-  .refuge-join-path__step--3 .refuge-join-path__rail-leaf {
-    left: 36.67%;
-  }
-
-  .refuge-join-path__step--2 .refuge-join-path__rail-leaf,
-  .refuge-join-path__step--4 .refuge-join-path__rail-leaf {
-    left: 63.33%;
+    left: 50%;
   }
 
   .refuge-join-path__rail-leaf--a {
     top: 18%;
-    width: 22px;
-    height: 13px;
+    width: 20px;
+    height: 12px;
+    transform: translate(-50%, -50%) rotate(-28deg);
   }
 
   .refuge-join-path__rail-leaf--b {
     top: 36%;
-    width: 20px;
-    height: 12px;
+    width: 18px;
+    height: 11px;
+    transform: translate(-50%, -50%) rotate(30deg);
   }
 
   .refuge-join-path__rail-leaf--c {
     top: 64%;
-    width: 22px;
-    height: 13px;
+    width: 20px;
+    height: 12px;
+    transform: translate(-50%, -50%) rotate(-18deg);
   }
 
   .refuge-join-path__rail-leaf--d {
     top: 82%;
-    width: 19px;
-    height: 11px;
+    width: 17px;
+    height: 10px;
+    transform: translate(-50%, -50%) rotate(26deg);
   }
 
   .refuge-join-path__panel {
@@ -603,7 +586,6 @@
   }
 }
 
-/* Divi Code modules sometimes clip absolute children — keep path visible */
 .et_pb_code_inner:has(.refuge-join-path),
 .et_pb_module:has(.refuge-join-path),
 .et_pb_column:has(.refuge-join-path) {

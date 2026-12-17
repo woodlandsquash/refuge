@@ -22,8 +22,8 @@ $step_count = is_array($refuge_join_path['steps']) ? count($refuge_join_path['st
 <section id="<?php echo esc_attr($refuge_join_path_id); ?>" class="refuge-join-path" aria-label="<?php echo esc_attr__('How you can help', 'refuge-customizer'); ?>">
 	<div class="refuge-join-path__inner">
 		<svg class="refuge-join-path__trail refuge-join-path__trail--desktop" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-			<!-- S-curve; HTML flowers offset to left/right extrema so they sit on the dash -->
-			<path class="refuge-join-path__dash" d="M60 16 C 60 70, 44 120, 44 180 S 76 280, 76 340 S 44 440, 44 500 S 76 600, 76 660 S 60 760, 60 920" fill="none"/>
+			<!-- Near-center path so HTML flowers + leaves (left:50%) stay on the dash -->
+			<path class="refuge-join-path__dash" d="M60 16 C 60 90, 56 160, 56 230 S 64 360, 64 430 S 56 560, 56 630 S 60 760, 60 920" fill="none"/>
 		</svg>
 
 		<ol class="refuge-join-path__steps">
