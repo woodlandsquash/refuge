@@ -172,7 +172,7 @@ function refuge_customizer_join_path_art_files() {
 }
 
 /**
- * Dot colors along the path (visual only — no step numbers).
+ * Flower colors along the path (visual only — no step numbers).
  *
  * @return array<int, string>
  */

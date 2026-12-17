@@ -2,11 +2,15 @@
 /**
  * Join Path markup — winding how-you-can-help steps (no step numbers).
  *
+ * Mobile: in-flow left rail with continuous dash, flowers, and leaves.
+ * Desktop: center SVG dash + HTML flowers/leaves in the gutter (on the line).
+ * No end map-pin.
+ *
  * @package Refuge_Customizer
  *
  * @var string               $refuge_join_path_id   Unique section id.
  * @var array<string, mixed> $refuge_join_path      Sanitized step content.
- * @var array<int, string>   $refuge_join_path_dots Dot fill colors.
+ * @var array<int, string>   $refuge_join_path_dots Flower fill colors.
  */
 
 if (!defined('ABSPATH')) {
@@ -18,23 +22,8 @@ $step_count = is_array($refuge_join_path['steps']) ? count($refuge_join_path['st
 <section id="<?php echo esc_attr($refuge_join_path_id); ?>" class="refuge-join-path" aria-label="<?php echo esc_attr__('How you can help', 'refuge-customizer'); ?>">
 	<div class="refuge-join-path__inner">
 		<svg class="refuge-join-path__trail refuge-join-path__trail--desktop" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-			<path class="refuge-join-path__dash" d="M60 20 C 60 90, 38 140, 38 200 S 82 280, 82 360 S 38 440, 38 520 S 82 600, 82 680 S 60 760, 60 860" fill="none"/>
-			<g class="refuge-join-path__leaf" transform="translate(44 110) rotate(-18)">
-				<path d="M0 10 C 6 2, 14 0, 18 8 C 12 10, 6 12, 0 10 Z" fill="#7a9a5c"/>
-			</g>
-			<g class="refuge-join-path__leaf" transform="translate(68 290) rotate(22)">
-				<path d="M0 10 C 6 2, 14 0, 18 8 C 12 10, 6 12, 0 10 Z" fill="#7a9a5c"/>
-			</g>
-			<g class="refuge-join-path__leaf" transform="translate(40 470) rotate(-12)">
-				<path d="M0 10 C 6 2, 14 0, 18 8 C 12 10, 6 12, 0 10 Z" fill="#7a9a5c"/>
-			</g>
-			<g class="refuge-join-path__leaf" transform="translate(70 650) rotate(16)">
-				<path d="M0 10 C 6 2, 14 0, 18 8 C 12 10, 6 12, 0 10 Z" fill="#7a9a5c"/>
-			</g>
-			<g class="refuge-join-path__pin" transform="translate(60 920)">
-				<path d="M0 -18 C 10 -18, 14 -8, 0 10 C -14 -8, -10 -18, 0 -18 Z" fill="#d87a3a"/>
-				<circle cx="0" cy="-10" r="4.5" fill="#fff"/>
-			</g>
+			<!-- S-curve; HTML flowers offset to left/right extrema so they sit on the dash -->
+			<path class="refuge-join-path__dash" d="M60 16 C 60 70, 44 120, 44 180 S 76 280, 76 340 S 44 440, 44 500 S 76 600, 76 660 S 60 760, 60 920" fill="none"/>
 		</svg>
 
 		<ol class="refuge-join-path__steps">
@@ -51,20 +40,27 @@ $step_count = is_array($refuge_join_path['steps']) ? count($refuge_join_path['st
                 }
                 $art = isset($step['art']) ? $step['art'] : 'time';
                 $tag_theme = isset($step['tag_theme']) ? $step['tag_theme'] : 'slate';
-                $dot = isset($refuge_join_path_dots[$index]) ? $refuge_join_path_dots[$index] : '#d4a84b';
+                $flower = isset($refuge_join_path_dots[$index]) ? $refuge_join_path_dots[$index] : '#d4a84b';
                 $side = ($index % 2 === 0) ? 'text-left' : 'text-right';
                 $n = $index + 1;
                 $is_last = ($index === $step_count - 1);
                 ?>
 				<li class="refuge-join-path__step refuge-join-path__step--<?php echo esc_attr($side); ?> refuge-join-path__step--<?php echo esc_attr((string) $n); ?><?php echo $is_last ? ' is-last' : ''; ?>">
 					<div class="refuge-join-path__rail" aria-hidden="true">
-						<span class="refuge-join-path__dot" style="--refuge-join-dot: <?php echo esc_attr($dot); ?>"></span>
+						<span class="refuge-join-path__flower" style="--refuge-join-flower: <?php echo esc_attr($flower); ?>">
+							<span class="refuge-join-path__petal"></span>
+							<span class="refuge-join-path__petal"></span>
+							<span class="refuge-join-path__petal"></span>
+							<span class="refuge-join-path__petal"></span>
+							<span class="refuge-join-path__petal"></span>
+							<span class="refuge-join-path__flower-center"></span>
+						</span>
 						<span class="refuge-join-path__rail-line"></span>
-						<?php if ($index % 2 === 0) : ?>
-							<span class="refuge-join-path__rail-leaf"></span>
-						<?php endif; ?>
-						<?php if ($is_last) : ?>
-							<span class="refuge-join-path__rail-pin"></span>
+						<span class="refuge-join-path__rail-leaf refuge-join-path__rail-leaf--a"></span>
+						<span class="refuge-join-path__rail-leaf refuge-join-path__rail-leaf--b"></span>
+						<?php if (!$is_last) : ?>
+							<span class="refuge-join-path__rail-leaf refuge-join-path__rail-leaf--c"></span>
+							<span class="refuge-join-path__rail-leaf refuge-join-path__rail-leaf--d"></span>
 						<?php endif; ?>
 					</div>
 
