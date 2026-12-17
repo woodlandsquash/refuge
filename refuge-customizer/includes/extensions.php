@@ -36,8 +36,8 @@ function refuge_customizer_extensions() {
             'render_settings' => 'refuge_customizer_render_our_programs_fields',
         ),
         'section-title' => array(
-            'label' => 'Section Title',
-            'shortcode' => 'refuge_section_title',
+            'label' => 'Section Titles',
+            'shortcode' => 'refuge_section_title_{slug}',
             'show_in_admin_preview' => true,
             'render_settings' => 'refuge_customizer_render_section_title_fields',
         ),

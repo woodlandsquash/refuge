@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Refuge Customizer
- * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title], Close the Gap with [close_the_gap_animation], Our Programs with [refuge_our_programs], section titles with [refuge_section_title], and the join path with [refuge_join_path].
- * Version:           2.9.2
+ * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title], Close the Gap with [close_the_gap_animation], Our Programs with [refuge_our_programs], section titles with [refuge_section_title_{slug}], and the join path with [refuge_join_path].
+ * Version:           2.9.3
  * Author:            Refuge Outreach Services
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('REFUGE_CUSTOMIZER_VERSION', '2.9.2');
+define('REFUGE_CUSTOMIZER_VERSION', '2.9.3');
 define('REFUGE_CUSTOMIZER_FILE', __FILE__);
 define('REFUGE_CUSTOMIZER_URL', plugin_dir_url(__FILE__));
 define('REFUGE_CUSTOMIZER_PATH', plugin_dir_path(__FILE__));
@@ -160,7 +160,11 @@ function refuge_customizer_enqueue_for_main_query() {
     if (refuge_customizer_content_has_tag($post->post_content, 'refuge_our_programs')) {
         refuge_customizer_enqueue_our_programs_assets();
     }
-    if (refuge_customizer_content_has_tag($post->post_content, 'refuge_section_title')) {
+    if (
+        refuge_customizer_content_has_tag($post->post_content, 'refuge_section_title')
+        || false !== strpos($post->post_content, '[refuge_section_title_')
+        || false !== strpos($post->post_content, '&#91;refuge_section_title_')
+    ) {
         refuge_customizer_enqueue_section_title_assets();
     }
     if (refuge_customizer_content_has_tag($post->post_content, 'refuge_join_path')) {
@@ -235,18 +239,12 @@ function refuge_customizer_our_programs_shortcode() {
 add_shortcode('refuge_our_programs', 'refuge_customizer_our_programs_shortcode');
 
 /**
- * [refuge_section_title]
+ * [refuge_section_title] / [refuge_section_title id="slug"]
  *
- * Reusable admin-configurable section headline with optional decorations.
+ * Prefer per-title shortcodes registered from admin slugs, e.g.
+ * [refuge_section_title_join_our_work]. The bare tag still works and
+ * renders the first title (or the id/slug attribute when set).
  */
-function refuge_customizer_section_title_shortcode() {
-    if (refuge_customizer_use_placeholder('section-title')) {
-        return refuge_customizer_section_title_placeholder();
-    }
-
-    refuge_customizer_enqueue_section_title_assets();
-    return refuge_customizer_render_section_title();
-}
 add_shortcode('refuge_section_title', 'refuge_customizer_section_title_shortcode');
 
 /**
@@ -279,7 +277,7 @@ function refuge_customizer_render_builder_shortcodes($output, $render_slug = '')
     }
 
     $decoded = preg_replace(
-        '/(?:&#0?91;|\[)\s*(refuge_hero_title|close_the_gap_animation|refuge_our_programs|refuge_section_title|refuge_join_path)\b([^\[\]]*?)(?:&#0?93;|\])/',
+        '/(?:&#0?91;|\[)\s*(refuge_hero_title|close_the_gap_animation|refuge_our_programs|refuge_section_title(?:_[a-z0-9_]+)?|refuge_join_path)\b([^\[\]]*?)(?:&#0?93;|\])/',
         '[$1$2]',
         $output
     );

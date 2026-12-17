@@ -219,49 +219,106 @@ function refuge_customizer_render_section_title_fields() {
         'serif' => 'System serif',
     );
 
-    echo '<p class="description">Reusable headline with optional hand-drawn underline, side decorations, and a supporting sentence. Wrap any words to underline in double braces, for example: How can {{YOU}} join our work?</p>';
+    echo '<p class="description">Create as many section titles as you need. Each title gets its own shortcode from the <strong>slug</strong>: <code>[refuge_section_title_your_slug]</code>. Wrap underlined words in double braces, for example: How can {{YOU}} join our work?</p>';
 
-    refuge_customizer_text_field(
-        'Title text',
-        'refuge-section-title-text',
-        'refuge_customizer_section_title[text]',
-        $content['text']
-    );
-    echo '<p class="description">Use {{WORD}} around any word or phrase that should get the gold underline.</p>';
-
-    refuge_customizer_textarea_field(
-        'Supporting sentence (optional)',
-        'refuge-section-title-subtitle',
-        'refuge_customizer_section_title[subtitle]',
-        $content['subtitle']
-    );
-    echo '<p class="description">Leave empty to hide. Intro copy can also live in Divi under the shortcode.</p>';
-
-    echo '<p style="margin:12px 0 0"><label for="refuge-section-title-font"><strong>Font</strong></label><br>';
-    echo '<select id="refuge-section-title-font" name="refuge_customizer_section_title[font_family]">';
-    foreach ($fonts as $key => $label) {
-        echo '<option value="' . esc_attr($key) . '"' . selected($content['font_family'], $key, false) . '>' . esc_html($label) . '</option>';
+    echo '<table class="widefat striped" style="max-width:860px;margin:12px 0 20px"><thead><tr><th>Label</th><th>Shortcode</th></tr></thead><tbody>';
+    foreach ($content['titles'] as $title) {
+        $tag = refuge_customizer_section_title_shortcode_tag($title['slug']);
+        echo '<tr><td>' . esc_html($title['label']) . '</td><td><code>[' . esc_html($tag) . ']</code></td></tr>';
     }
-    echo '</select></p>';
+    echo '</tbody></table>';
 
-    echo '<p style="margin:12px 0 0"><label for="refuge-section-title-color"><strong>Font color</strong></label><br>';
-    echo '<input type="text" class="regular-text" id="refuge-section-title-color" name="refuge_customizer_section_title[font_color]" value="' . esc_attr($content['font_color']) . '" placeholder="#1f2a44"></p>';
+    $titles = $content['titles'];
+    // Empty slot for adding another title on save.
+    $titles[] = array(
+        'slug' => '',
+        'label' => '',
+        'text' => '',
+        'subtitle' => '',
+        'font_family' => 'zilla',
+        'font_color' => '#1f2a44',
+        'font_size' => '48',
+        'show_stars' => true,
+        'show_shine' => true,
+        'underline_color' => '#d4a84b',
+    );
 
-    echo '<p style="margin:12px 0 0"><label for="refuge-section-title-size"><strong>Font size (px)</strong></label><br>';
-    echo '<input type="number" min="18" max="96" step="1" id="refuge-section-title-size" name="refuge_customizer_section_title[font_size]" value="' . esc_attr($content['font_size']) . '"></p>';
+    foreach ($titles as $i => $title) {
+        $is_new = ($i === count($titles) - 1);
+        $n = $i + 1;
+        $heading = $is_new ? 'Add another title' : ('Title ' . $n . ' — ' . $title['label']);
+        echo '<h2>' . esc_html($heading) . '</h2>';
+        if ($is_new) {
+            echo '<p class="description">Fill these fields and save to create a new title. Leave blank to skip.</p>';
+        } else {
+            $tag = refuge_customizer_section_title_shortcode_tag($title['slug']);
+            echo '<p class="description">Shortcode: <code>[' . esc_html($tag) . ']</code></p>';
+        }
 
-    echo '<p style="margin:12px 0 0"><label for="refuge-section-title-underline"><strong>Underline color</strong></label><br>';
-    echo '<input type="text" class="regular-text" id="refuge-section-title-underline" name="refuge_customizer_section_title[underline_color]" value="' . esc_attr($content['underline_color']) . '" placeholder="#d4a84b"></p>';
+        $base = 'refuge_customizer_section_title[titles][' . $i . ']';
 
-    $stars_id = 'refuge-section-title-stars';
-    echo '<p><label for="' . esc_attr($stars_id) . '">';
-    echo '<input type="checkbox" id="' . esc_attr($stars_id) . '" name="refuge_customizer_section_title[show_stars]" value="1"' . checked(!empty($content['show_stars']), true, false) . '> ';
-    echo '<strong>Show gold stars (left)</strong></label></p>';
+        refuge_customizer_text_field(
+            'Admin label',
+            'refuge-section-title-' . $i . '-label',
+            $base . '[label]',
+            $title['label']
+        );
+        refuge_customizer_text_field(
+            'Slug (shortcode suffix)',
+            'refuge-section-title-' . $i . '-slug',
+            $base . '[slug]',
+            $title['slug']
+        );
+        echo '<p class="description">Letters, numbers, and underscores only. Shortcode becomes <code>[refuge_section_title_slug]</code>.</p>';
 
-    $shine_id = 'refuge-section-title-shine';
-    echo '<p><label for="' . esc_attr($shine_id) . '">';
-    echo '<input type="checkbox" id="' . esc_attr($shine_id) . '" name="refuge_customizer_section_title[show_shine]" value="1"' . checked(!empty($content['show_shine']), true, false) . '> ';
-    echo '<strong>Show shine marks (right)</strong></label></p>';
+        refuge_customizer_text_field(
+            'Title text',
+            'refuge-section-title-' . $i . '-text',
+            $base . '[text]',
+            $title['text']
+        );
+        echo '<p class="description">Use {{WORD}} around any word or phrase that should get the gold underline.</p>';
+
+        refuge_customizer_textarea_field(
+            'Supporting sentence (optional)',
+            'refuge-section-title-' . $i . '-subtitle',
+            $base . '[subtitle]',
+            $title['subtitle']
+        );
+
+        echo '<p style="margin:12px 0 0"><label for="refuge-section-title-' . esc_attr((string) $i) . '-font"><strong>Font</strong></label><br>';
+        echo '<select id="refuge-section-title-' . esc_attr((string) $i) . '-font" name="' . esc_attr($base . '[font_family]') . '">';
+        foreach ($fonts as $key => $label) {
+            echo '<option value="' . esc_attr($key) . '"' . selected($title['font_family'], $key, false) . '>' . esc_html($label) . '</option>';
+        }
+        echo '</select></p>';
+
+        echo '<p style="margin:12px 0 0"><label for="refuge-section-title-' . esc_attr((string) $i) . '-color"><strong>Font color</strong></label><br>';
+        echo '<input type="text" class="regular-text" id="refuge-section-title-' . esc_attr((string) $i) . '-color" name="' . esc_attr($base . '[font_color]') . '" value="' . esc_attr($title['font_color']) . '" placeholder="#1f2a44"></p>';
+
+        echo '<p style="margin:12px 0 0"><label for="refuge-section-title-' . esc_attr((string) $i) . '-size"><strong>Font size (px)</strong></label><br>';
+        echo '<input type="number" min="18" max="96" step="1" id="refuge-section-title-' . esc_attr((string) $i) . '-size" name="' . esc_attr($base . '[font_size]') . '" value="' . esc_attr($title['font_size']) . '"></p>';
+
+        echo '<p style="margin:12px 0 0"><label for="refuge-section-title-' . esc_attr((string) $i) . '-underline"><strong>Underline color</strong></label><br>';
+        echo '<input type="text" class="regular-text" id="refuge-section-title-' . esc_attr((string) $i) . '-underline" name="' . esc_attr($base . '[underline_color]') . '" value="' . esc_attr($title['underline_color']) . '" placeholder="#d4a84b"></p>';
+
+        $stars_id = 'refuge-section-title-' . $i . '-stars';
+        echo '<p><label for="' . esc_attr($stars_id) . '">';
+        echo '<input type="checkbox" id="' . esc_attr($stars_id) . '" name="' . esc_attr($base . '[show_stars]') . '" value="1"' . checked(!empty($title['show_stars']), true, false) . '> ';
+        echo '<strong>Show gold stars (left)</strong></label></p>';
+
+        $shine_id = 'refuge-section-title-' . $i . '-shine';
+        echo '<p><label for="' . esc_attr($shine_id) . '">';
+        echo '<input type="checkbox" id="' . esc_attr($shine_id) . '" name="' . esc_attr($base . '[show_shine]') . '" value="1"' . checked(!empty($title['show_shine']), true, false) . '> ';
+        echo '<strong>Show shine marks (right)</strong></label></p>';
+
+        if (!$is_new) {
+            $remove_id = 'refuge-section-title-' . $i . '-remove';
+            echo '<p><label for="' . esc_attr($remove_id) . '">';
+            echo '<input type="checkbox" id="' . esc_attr($remove_id) . '" name="' . esc_attr($base . '[remove]') . '" value="1"> ';
+            echo '<strong>Remove this title</strong></label></p>';
+        }
+    }
 }
 
 function refuge_customizer_render_join_path_fields() {
