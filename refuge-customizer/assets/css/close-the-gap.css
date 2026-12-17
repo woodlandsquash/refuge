@@ -63,15 +63,8 @@
     height: 100dvh;
   }
 
-  .ros-scroll-story.is-settling .ros-scroll-rail,
-  .ros-scroll-story.is-settling .ros-story-stage.is-split .ros-scroll-rail,
-  .ros-scroll-story.is-settling .ros-ring-wrap,
-  .ros-scroll-story.is-settling .ros-story-stage.is-split .ros-ring-wrap,
-  .ros-scroll-story.is-settling .ros-stage-title,
-  .ros-scroll-story.is-settling .ros-story-stage.is-split .ros-stage-title,
-  .ros-scroll-story.is-settling .ros-narrative,
-  .ros-scroll-story.is-settling .ros-story-stage.is-split .ros-narrative,
-  .ros-scroll-story.is-settling .ros-bottom-stats-bar {
+  .ros-scroll-story:is(.is-settling, .is-held) :is(.ros-scroll-rail, .ros-ring-wrap, .ros-stage-title, .ros-narrative, .ros-bottom-stats-bar),
+  .ros-scroll-story:is(.is-settling, .is-held) .ros-story-stage.is-split :is(.ros-scroll-rail, .ros-ring-wrap, .ros-stage-title, .ros-narrative) {
     transition: none;
   }
 

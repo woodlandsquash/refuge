@@ -135,26 +135,18 @@
       return width;
     }
 
-    function scrollInstant(target) {
+    function scrollOnce(target) {
       var html = document.documentElement;
-      var body = document.body;
+      var previous = html.style.scrollBehavior;
+      var prevOverflow = html.style.overflow;
+      html.style.scrollBehavior = "auto";
+      html.style.overflow = "hidden";
       var max = Math.max(0, html.scrollHeight - window.innerHeight);
       if (target > max) target = max;
       if (target < 0) target = 0;
-      var prevHtml = html.style.overflow;
-      var prevBody = body ? body.style.overflow : "";
-      html.style.overflow = "hidden";
-      if (body) body.style.overflow = "hidden";
-      var previous = html.style.scrollBehavior;
-      html.style.scrollBehavior = "auto";
       window.scrollTo(0, target);
-      html.style.overflow = prevHtml;
-      if (body) body.style.overflow = prevBody;
+      html.style.overflow = prevOverflow;
       html.style.scrollBehavior = previous;
-      window.scrollTo(0, target);
-      window.requestAnimationFrame(function () {
-        window.scrollTo(0, target);
-      });
     }
 
     function captureSizes() {
@@ -299,28 +291,24 @@
 
     function releaseSettle() {
       if (finalLocked) return;
-      var bar = root.querySelector(".ros-bottom-stats-bar");
+      var sticky = root.querySelector(".ros-sticky-viewport");
       var track = root.querySelector(".ros-scroll-track");
-      var viewH = window.innerHeight;
-      var barRect = bar.getBoundingClientRect();
-      var heldBottom = barRect.bottom;
-      var barOnScreen = barRect.bottom > 8 && barRect.top < viewH - 8;
-      document.documentElement.style.overflowAnchor = "none";
-      clearSettleStyles();
-      if (track) track.style.height = "";
-      root.classList.remove("is-settling");
-      root.classList.add("is-final-locked");
+      if (!sticky) return;
+      // Freeze the last painted settle frame. Swapping to the locked flex
+      // layout, then scrolling again on the next frame, is the end hitch.
       finalLocked = true;
-      var y = scrollY();
-      var docTop = root.getBoundingClientRect().top + y;
-      var height = root.getBoundingClientRect().height;
-      var target = docTop;
-      if (barOnScreen) target = docTop + height - heldBottom;
-      // The old tall-track scroll is past the shortened page. Clamping that
-      // number would land at the bottom of the page, which is the mobile jump.
-      var lowest = docTop + Math.max(0, height - viewH);
-      if (target > lowest) target = docTop;
-      scrollInstant(target);
+      var heldTop = sticky.getBoundingClientRect().top;
+      var boxH = sticky.getBoundingClientRect().height;
+      document.documentElement.style.overflowAnchor = "none";
+      sticky.style.position = "relative";
+      sticky.style.top = "0px";
+      sticky.style.height = boxH + "px";
+      sticky.style.transition = "none";
+      if (track) track.style.height = boxH + "px";
+      root.classList.add("is-held");
+      root.classList.remove("is-settling");
+      var nowTop = sticky.getBoundingClientRect().top;
+      scrollOnce(scrollY() + (nowTop - heldTop));
       root.setAttribute("data-ros-settled", "1");
     }
 
