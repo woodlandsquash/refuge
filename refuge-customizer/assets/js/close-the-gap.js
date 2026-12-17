@@ -42,8 +42,15 @@
     var scheduled = false;
     var needsMeasure = true;
     var finalLocked = false;
+    var SETTLE = 0.76;
+    var largeSize = 0;
+    var splitSize = 0;
+    var restH = 0;
+    var barH = 0;
+    var startRingTop = -1;
 
     function measure() {
+      if (root.classList.contains("is-settling") || finalLocked) return;
       var rect = root.getBoundingClientRect();
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
       cache.top = rect.top + y;
@@ -111,6 +118,14 @@
       }
     }
 
+    function scrollY() {
+      return window.pageYOffset || document.documentElement.scrollTop || 0;
+    }
+
+    function desktopMode() {
+      return window.matchMedia("(min-width: 861px)").matches;
+    }
+
     function targetSplitWidth() {
       var probe = document.createElement("div");
       probe.style.cssText = "position:absolute;left:0;top:0;width:min(32vw,42dvh,400px);height:0;visibility:hidden;pointer-events:none;";
@@ -128,41 +143,169 @@
       style.scrollBehavior = previous;
     }
 
-    function lockFinalFrame() {
-      if (!LOCK_FINAL_FRAME || finalLocked || reduce) return;
+    function captureSizes() {
       var ring = root.querySelector(".ros-ring-wrap");
       var bar = root.querySelector(".ros-bottom-stats-bar");
-      var sticky = root.querySelector(".ros-sticky-viewport");
-      if (!ring || !bar || !sticky) return;
-
-      var desktop = window.matchMedia("(min-width: 861px)").matches;
-      var barBottom = bar.getBoundingClientRect().bottom;
-      var visualTop = sticky.getBoundingClientRect().top;
-      var barH = bar.getBoundingClientRect().height;
-      var size = desktop ? targetSplitWidth() : ring.getBoundingClientRect().width;
-      if (desktop && size < 40) return;
-
+      if (!ring || !bar) return;
+      if (!root.classList.contains("is-settling") && !stage.classList.contains("is-split")) {
+        var ringBox = ring.getBoundingClientRect();
+        if (largeSize < 40 && ringBox.width > 40) largeSize = ringBox.width;
+        if (startRingTop < 0 && ringBox.top >= 0 && ringBox.bottom <= window.innerHeight + 1 && ringBox.width > 40) {
+          startRingTop = ringBox.top;
+        }
+      }
+      if (barH < 20) barH = bar.getBoundingClientRect().height;
+      if (splitSize < 40) splitSize = desktopMode() ? targetSplitWidth() : ring.getBoundingClientRect().width;
+      restH = 40 + splitSize + 40 + barH;
       root.style.setProperty("--ros-locked-top", "40px");
       root.style.setProperty("--ros-locked-gap", "40px");
       root.style.setProperty("--ros-locked-bar", Math.round(barH) + "px");
-      root.style.setProperty("--ros-locked-size", Math.round(size) + "px");
+      root.style.setProperty("--ros-locked-size", Math.round(splitSize) + "px");
+    }
+
+    function clearSettleStyles() {
+      var nodes = [
+        root.querySelector(".ros-sticky-viewport"),
+        root.querySelector(".ros-story-stage"),
+        root.querySelector(".ros-scroll-rail"),
+        root.querySelector(".ros-ring-wrap"),
+        root.querySelector(".ros-bottom-stats-bar"),
+        title,
+        narrative
+      ];
+      var i;
+      for (i = 0; i < nodes.length; i++) {
+        if (!nodes[i]) continue;
+        nodes[i].style.position = "";
+        nodes[i].style.left = "";
+        nodes[i].style.right = "";
+        nodes[i].style.top = "";
+        nodes[i].style.bottom = "";
+        nodes[i].style.width = "";
+        nodes[i].style.height = "";
+        nodes[i].style.transform = "";
+        nodes[i].style.transition = "";
+        nodes[i].style.opacity = "";
+        nodes[i].style.maxHeight = "";
+      }
+    }
+
+    function raiseBar(rest, u) {
+      var sticky = root.querySelector(".ros-sticky-viewport");
+      var track = root.querySelector(".ros-scroll-track");
+      var V = window.innerHeight;
+      var C = rest < V ? rest : V;
+      var y = scrollY();
+      var barScreen = V + (C - V) * u;
+      document.documentElement.style.overflowAnchor = "none";
+      if (track) {
+        var nextH = Math.max(V, y + barScreen - cache.top);
+        if (Math.abs(track.getBoundingClientRect().height - nextH) > 0.5) track.style.height = nextH + "px";
+      }
+      sticky.style.top = "0px";
+      sticky.style.height = barScreen + "px";
+      sticky.style.background = "var(--ros-cream, #f7f3ec)";
+      sticky.style.transition = "none";
+      stage.style.height = "100%";
+      return barScreen;
+    }
+
+    function layoutDesktop(u) {
+      var rail = root.querySelector(".ros-scroll-rail");
+      var ring = root.querySelector(".ros-ring-wrap");
+      raiseBar(restH, u);
+      var size = largeSize + (splitSize - largeSize) * u;
+      var startTop = startRingTop >= 0 ? startRingTop : (window.innerHeight * 0.5 + 10 - largeSize / 2);
+      var top = startTop + (40 - startTop) * u;
+      ring.style.width = size + "px";
+      ring.style.transition = "none";
+      rail.style.left = (50 - 26 * u) + "%";
+      rail.style.top = (top + size / 2) + "px";
+      rail.style.transform = "translate(-50%, -50%)";
+      rail.style.transition = "none";
+      title.style.opacity = String(Math.max(0, 1 - u / 0.4));
+      title.style.transform = "none";
+      title.style.transition = "none";
+      narrative.style.opacity = String(u < 0.12 ? 0 : Math.min(1, (u - 0.12) / 0.38));
+      narrative.style.transition = "none";
+      narrative.style.transform = "none";
+      narrative.style.top = "40px";
+      narrative.style.bottom = (barH + 40) + "px";
+      narrative.style.left = "50%";
+      narrative.style.right = "56px";
+      narrative.style.width = "auto";
+      narrative.style.maxHeight = "none";
+    }
+
+    function layoutMobile(u) {
+      var rail = root.querySelector(".ros-scroll-rail");
+      var ring = root.querySelector(".ros-ring-wrap");
+      var bar = root.querySelector(".ros-bottom-stats-bar");
+      narrative.style.left = "20px";
+      narrative.style.right = "20px";
+      narrative.style.width = "auto";
+      narrative.style.maxHeight = "none";
+      var endRing = Math.min(window.innerWidth * 0.46, 220);
+      var size = (largeSize > 40 ? largeSize : endRing) + ((endRing - (largeSize > 40 ? largeSize : endRing)) * u);
+      var narrH = narrative.scrollHeight || narrative.offsetHeight || 160;
+      var bH = bar.getBoundingClientRect().height || barH || 72;
+      var rest = 20 + endRing + 18 + narrH + 18 + bH;
+      var barScreen = raiseBar(rest, u);
+      ring.style.width = size + "px";
+      ring.style.transition = "none";
+      var startTop = startRingTop >= 0 ? startRingTop : Math.round(window.innerHeight * 0.44 - size / 2);
+      var top = startTop + (20 - startTop) * u;
+      if (top < 12) top = 12;
+      rail.style.left = "50%";
+      rail.style.top = (top + size / 2) + "px";
+      rail.style.transform = "translate(-50%, -50%)";
+      rail.style.transition = "none";
+      var narrTop = top + size + 18;
+      var needed = narrTop + narrH + 18 + bH;
+      if (needed > barScreen) {
+        var sticky = root.querySelector(".ros-sticky-viewport");
+        var track = root.querySelector(".ros-scroll-track");
+        var y = scrollY();
+        sticky.style.height = needed + "px";
+        if (track) track.style.height = Math.max(window.innerHeight, y + needed - cache.top) + "px";
+      }
+      narrative.style.top = narrTop + "px";
+      narrative.style.bottom = "auto";
+      narrative.style.left = "20px";
+      narrative.style.right = "20px";
+      narrative.style.width = "auto";
+      narrative.style.maxHeight = "none";
+      narrative.style.transform = "none";
+      narrative.style.transition = "none";
+      narrative.style.opacity = String(Math.min(1, u / 0.35));
+      title.style.opacity = String(Math.max(0, 1 - u / 0.4));
+      title.style.transform = "none";
+      title.style.transition = "none";
+    }
+
+    function releaseSettle() {
+      if (finalLocked) return;
+      var bar = root.querySelector(".ros-bottom-stats-bar");
+      var track = root.querySelector(".ros-scroll-track");
+      var heldBottom = bar.getBoundingClientRect().bottom;
+      var heldTop = root.getBoundingClientRect().top;
+      clearSettleStyles();
+      if (track) track.style.height = "";
+      root.classList.remove("is-settling");
       root.classList.add("is-final-locked");
       finalLocked = true;
-
-      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var y = scrollY();
       var docTop = root.getBoundingClientRect().top + y;
       var height = root.getBoundingClientRect().height;
-      var target = docTop - visualTop;
-      if (desktop && height + 1 < window.innerHeight) {
-        target = docTop + height - barBottom;
-      }
+      var target = docTop - heldTop;
+      if (height + 1 < window.innerHeight) target = docTop + height - heldBottom;
       scrollInstant(target);
       root.setAttribute("data-ros-settled", "1");
     }
 
     function syncLockedGaps() {
       if (!finalLocked || !root.hasAttribute("data-ros-settled")) return;
-      if (!window.matchMedia("(min-width: 861px)").matches) return;
+      if (!desktopMode()) return;
       var ring = root.querySelector(".ros-ring-wrap");
       var bar = root.querySelector(".ros-bottom-stats-bar");
       if (!ring || !bar) return;
@@ -196,9 +339,26 @@
         needsMeasure = false;
         measure();
       }
-      var beat = beatFor(progress());
+      captureSizes();
+      var p = progress();
+      var u = 0;
+      if (p > SETTLE) u = (p - SETTLE) / (1 - SETTLE);
+      if (u < 0) u = 0;
+      if (u > 1) u = 1;
+      var beat = u > 0 ? 6 : beatFor(p);
       apply(beat);
-      if (beat >= 6) lockFinalFrame();
+      if (u > 0) {
+        root.classList.add("is-settling");
+        root.style.setProperty("--ros-u", String(Math.round(u * 1000) / 1000));
+        if (desktopMode()) layoutDesktop(u);
+        else layoutMobile(u);
+      } else if (root.classList.contains("is-settling")) {
+        root.classList.remove("is-settling");
+        var track = root.querySelector(".ros-scroll-track");
+        if (track) track.style.height = "";
+        clearSettleStyles();
+      }
+      if (LOCK_FINAL_FRAME && u >= 0.998) releaseSettle();
     }
 
     function schedule() {
@@ -208,8 +368,12 @@
     }
 
     function requestMeasure() {
+      if (finalLocked) {
+        syncLockedGaps();
+        return;
+      }
+      if (root.classList.contains("is-settling")) return;
       needsMeasure = true;
-      syncLockedGaps();
       schedule();
     }
 

@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&display=swap");
 
   .ros-scroll-story {
+    overflow-anchor: none;
     --ros-brown: #854d47;
     --ros-gold: var(--refuge-yellow);
     --ros-green: var(--refuge-green);
@@ -52,6 +53,7 @@
 
   .ros-scroll-story .ros-scroll-track {
     height: 460vh;
+    overflow-anchor: none;
   }
 
   .ros-scroll-story .ros-sticky-viewport {
@@ -59,6 +61,18 @@
     top: 0;
     height: 100vh;
     height: 100dvh;
+  }
+
+  .ros-scroll-story.is-settling .ros-scroll-rail,
+  .ros-scroll-story.is-settling .ros-story-stage.is-split .ros-scroll-rail,
+  .ros-scroll-story.is-settling .ros-ring-wrap,
+  .ros-scroll-story.is-settling .ros-story-stage.is-split .ros-ring-wrap,
+  .ros-scroll-story.is-settling .ros-stage-title,
+  .ros-scroll-story.is-settling .ros-story-stage.is-split .ros-stage-title,
+  .ros-scroll-story.is-settling .ros-narrative,
+  .ros-scroll-story.is-settling .ros-story-stage.is-split .ros-narrative,
+  .ros-scroll-story.is-settling .ros-bottom-stats-bar {
+    transition: none;
   }
 
   .ros-scroll-story .ros-story-stage {
