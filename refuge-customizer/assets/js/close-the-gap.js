@@ -136,11 +136,25 @@
     }
 
     function scrollInstant(target) {
-      var style = document.documentElement.style;
-      var previous = style.scrollBehavior;
-      style.scrollBehavior = "auto";
-      window.scrollTo(0, target < 0 ? 0 : target);
-      style.scrollBehavior = previous;
+      var html = document.documentElement;
+      var body = document.body;
+      var max = Math.max(0, html.scrollHeight - window.innerHeight);
+      if (target > max) target = max;
+      if (target < 0) target = 0;
+      var prevHtml = html.style.overflow;
+      var prevBody = body ? body.style.overflow : "";
+      html.style.overflow = "hidden";
+      if (body) body.style.overflow = "hidden";
+      var previous = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+      window.scrollTo(0, target);
+      html.style.overflow = prevHtml;
+      if (body) body.style.overflow = prevBody;
+      html.style.scrollBehavior = previous;
+      window.scrollTo(0, target);
+      window.requestAnimationFrame(function () {
+        window.scrollTo(0, target);
+      });
     }
 
     function captureSizes() {
@@ -287,8 +301,11 @@
       if (finalLocked) return;
       var bar = root.querySelector(".ros-bottom-stats-bar");
       var track = root.querySelector(".ros-scroll-track");
-      var heldBottom = bar.getBoundingClientRect().bottom;
-      var heldTop = root.getBoundingClientRect().top;
+      var viewH = window.innerHeight;
+      var barRect = bar.getBoundingClientRect();
+      var heldBottom = barRect.bottom;
+      var barOnScreen = barRect.bottom > 8 && barRect.top < viewH - 8;
+      document.documentElement.style.overflowAnchor = "none";
       clearSettleStyles();
       if (track) track.style.height = "";
       root.classList.remove("is-settling");
@@ -297,8 +314,12 @@
       var y = scrollY();
       var docTop = root.getBoundingClientRect().top + y;
       var height = root.getBoundingClientRect().height;
-      var target = docTop - heldTop;
-      if (height + 1 < window.innerHeight) target = docTop + height - heldBottom;
+      var target = docTop;
+      if (barOnScreen) target = docTop + height - heldBottom;
+      // The old tall-track scroll is past the shortened page. Clamping that
+      // number would land at the bottom of the page, which is the mobile jump.
+      var lowest = docTop + Math.max(0, height - viewH);
+      if (target > lowest) target = docTop;
       scrollInstant(target);
       root.setAttribute("data-ros-settled", "1");
     }
