@@ -430,47 +430,14 @@
     height: 100%;
   }
 
-  /* Hide HTML leaves on desktop — SVG trail leaves are on the curve */
-  .refuge-join-path__rail-leaf {
+  /* Hide HTML leaves + flowers on desktop — SVG trail owns both on the curve */
+  .refuge-join-path__rail-leaf,
+  .refuge-join-path__flower {
     display: none;
   }
 
-  /* Flowers on S-curve extrema (path x=44 left / x=76 right) */
-  .refuge-join-path__flower {
-    display: block;
-    top: 50%;
-    left: 50%;
-    width: 28px;
-    height: 28px;
-    transform: translate(-50%, -50%);
-  }
-
-  .refuge-join-path__step--1 .refuge-join-path__flower,
-  .refuge-join-path__step--3 .refuge-join-path__flower {
-    left: 36.67%; /* path x=44 / 120 */
-  }
-
-  .refuge-join-path__step--2 .refuge-join-path__flower,
-  .refuge-join-path__step--4 .refuge-join-path__flower {
-    left: 63.33%; /* path x=76 / 120 */
-  }
-
-  .refuge-join-path__petal {
-    width: 11px;
-    height: 11px;
-    margin: -5.5px 0 0 -5.5px;
-  }
-
-  .refuge-join-path__petal:nth-child(1) { transform: translate(0, -8px); }
-  .refuge-join-path__petal:nth-child(2) { transform: rotate(72deg) translate(0, -8px); }
-  .refuge-join-path__petal:nth-child(3) { transform: rotate(144deg) translate(0, -8px); }
-  .refuge-join-path__petal:nth-child(4) { transform: rotate(216deg) translate(0, -8px); }
-  .refuge-join-path__petal:nth-child(5) { transform: rotate(288deg) translate(0, -8px); }
-
-  .refuge-join-path__flower-center {
-    width: 8px;
-    height: 8px;
-    margin: -4px 0 0 -4px;
+  .refuge-join-path__svg-flower {
+    pointer-events: none;
   }
 
   .refuge-join-path__panel {

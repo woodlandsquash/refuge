@@ -49,27 +49,23 @@
 .refuge-section-title__marked {
   position: relative;
   display: inline-block;
-  padding-bottom: 0.22em;
+  padding-bottom: 0.2em;
   white-space: nowrap;
 }
 
 .refuge-section-title__underline {
   position: absolute;
-  left: -3%;
-  right: -2%;
-  bottom: 0.02em;
-  width: 105%;
-  height: 0.28em;
+  left: -2%;
+  right: -1%;
+  bottom: 0;
+  width: 103%;
+  height: 0.32em;
   overflow: visible;
   pointer-events: none;
 }
 
-.refuge-section-title__brush {
-  transform-box: fill-box;
-}
-
 .refuge-section-title__brush--short {
-  opacity: 0.94;
+  opacity: 0.95;
 }
 
 .refuge-section-title__stars,
@@ -118,18 +114,19 @@
     animation: refuge-st-shine 2.4s ease-in-out infinite;
   }
 
+  .refuge-section-title__brush--long,
+  .refuge-section-title__brush--short {
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+    animation: refuge-st-draw 0.75s ease forwards;
+  }
+
   .refuge-section-title__brush--long {
-    transform-origin: 12% 50%;
-    transform: scaleX(0.18);
-    opacity: 0;
-    animation: refuge-st-brush 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) forwards 0.1s;
+    animation-delay: 0.1s;
   }
 
   .refuge-section-title__brush--short {
-    transform-origin: 70% 50%;
-    transform: scaleX(0.18);
-    opacity: 0;
-    animation: refuge-st-brush 0.55s cubic-bezier(0.22, 0.8, 0.3, 1) forwards 0.28s;
+    animation-delay: 0.28s;
   }
 }
 
@@ -143,10 +140,9 @@
   50% { opacity: 1; transform: translateY(-0.12em) translateX(2px); }
 }
 
-@keyframes refuge-st-brush {
+@keyframes refuge-st-draw {
   to {
-    transform: scaleX(1);
-    opacity: 1;
+    stroke-dashoffset: 0;
   }
 }
 
