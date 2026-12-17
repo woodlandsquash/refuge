@@ -26,7 +26,7 @@ Replace any old `[harvest_story]` shortcode with:
 
 6. Save the page. If cache is on, purge it and reload the live page. If Refuge Customizer is already active, you do not need to activate it again. The new title is available as soon as the files are on the site.
 
-On the last Close the Gap beat the circle keeps its size, the gaps above it and above the stats bar ease to 40px, and that end state stays until a full refresh. Scrolling does not replay it. To turn that off, set `LOCK_FINAL_FRAME` to `false` at the top of `assets/js/close-the-gap.js`, deploy that file, purge cache, and refresh.
+On the last Close the Gap beat the circle keeps its size, the gaps above it and above the stats bar ease to 40px, and the section ends at the stats bar. The page below stays flush with that bar. Scrolling does not replay the animation. To turn that off, set `LOCK_FINAL_FRAME` to `false` at the top of `assets/js/close-the-gap.js`, deploy that file, purge cache, and refresh.
 
 ## If the plugin is not in the list yet
 

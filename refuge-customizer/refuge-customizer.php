@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Refuge Customizer
  * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title] and Close the Gap with [close_the_gap_animation].
- * Version:           2.4.0
+ * Version:           2.5.0
  * Author:            Refuge Outreach Services
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('REFUGE_CUSTOMIZER_VERSION', '2.4.0');
+define('REFUGE_CUSTOMIZER_VERSION', '2.5.0');
 define('REFUGE_CUSTOMIZER_FILE', __FILE__);
 define('REFUGE_CUSTOMIZER_URL', plugin_dir_url(__FILE__));
 define('REFUGE_CUSTOMIZER_PATH', plugin_dir_path(__FILE__));

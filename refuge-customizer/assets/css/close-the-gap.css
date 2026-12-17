@@ -59,7 +59,6 @@
     top: 0;
     height: 100vh;
     height: 100dvh;
-    transition: height 0.55s ease;
   }
 
   .ros-scroll-story .ros-story-stage {
@@ -115,6 +114,7 @@
     width: var(--ros-ring-size);
     aspect-ratio: 1;
     container-type: inline-size;
+    transition: width 0.55s ease;
   }
 
   .ros-scroll-story .ros-story-stage.is-split .ros-ring-wrap {
@@ -494,10 +494,6 @@
   }
 
   @media (min-width: 861px) {
-    .ros-scroll-story.is-final-locked .ros-sticky-viewport {
-      height: calc(var(--ros-locked-top, 40px) + var(--ros-locked-size, 400px) + var(--ros-locked-gap, 40px) + var(--ros-locked-bar, 120px));
-    }
-
     .ros-scroll-story.is-final-locked .ros-scroll-rail,
     .ros-scroll-story.is-final-locked .ros-story-stage.is-split .ros-scroll-rail {
       top: var(--ros-locked-top, 40px);
@@ -563,6 +559,7 @@
 
     .ros-scroll-story .ros-ring-wrap {
       width: min(70vw, 280px);
+      transition: none;
     }
 
     .ros-scroll-story .ros-circle-slide {

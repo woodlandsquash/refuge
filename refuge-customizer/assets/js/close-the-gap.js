@@ -42,6 +42,7 @@
     var scheduled = false;
     var needsMeasure = true;
     var finalLocked = false;
+    var settling = false;
 
     function measure() {
       var rect = root.getBoundingClientRect();
@@ -111,31 +112,115 @@
       }
     }
 
+    function targetSplitWidth() {
+      var probe = document.createElement("div");
+      probe.style.cssText = "position:absolute;left:0;top:0;width:min(32vw,42dvh,400px);height:0;visibility:hidden;pointer-events:none;";
+      root.appendChild(probe);
+      var width = probe.getBoundingClientRect().width;
+      root.removeChild(probe);
+      return width;
+    }
+
+    function pinStoryTop(visualTop) {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var top = root.getBoundingClientRect().top;
+      var target = y + top - visualTop;
+      if (Math.abs(target - y) <= 1) return;
+      var rootStyle = document.documentElement.style;
+      var previous = rootStyle.scrollBehavior;
+      rootStyle.scrollBehavior = "auto";
+      window.scrollTo(0, target);
+      rootStyle.scrollBehavior = previous;
+    }
+
+    function setTrackHeight(track, height) {
+      var px = Math.round(height) + "px";
+      track.style.height = px;
+      root.style.setProperty("--ros-locked-height", px);
+    }
+
     function lockFinalFrame() {
       if (!LOCK_FINAL_FRAME || finalLocked || reduce) return;
       var ring = root.querySelector(".ros-ring-wrap");
       var bar = root.querySelector(".ros-bottom-stats-bar");
-      if (!ring) return;
-      var size = ring.getBoundingClientRect().width;
-      var barH = bar ? bar.getBoundingClientRect().height : 0;
+      var sticky = root.querySelector(".ros-sticky-viewport");
+      var track = root.querySelector(".ros-scroll-track");
+      if (!ring || !bar || !sticky || !track) return;
+      var barH = bar.getBoundingClientRect().height;
+      var size = targetSplitWidth();
       if (size < 40) return;
+
       root.style.setProperty("--ros-locked-top", "40px");
       root.style.setProperty("--ros-locked-gap", "40px");
       root.style.setProperty("--ros-locked-bar", barH + "px");
       root.style.setProperty("--ros-locked-size", size + "px");
       root.classList.add("is-final-locked");
       finalLocked = true;
+
+      if (!window.matchMedia("(min-width: 861px)").matches) return;
+
+      var visualTop = sticky.getBoundingClientRect().top;
+      var startH = sticky.getBoundingClientRect().height;
+      var endH = 40 + size + 40 + barH;
+      if (startH < 80 || endH < 80) return;
+
+      root.style.overflowAnchor = "none";
+      document.documentElement.style.overflowAnchor = "none";
+      // Drop the unused scroll track without moving the story on screen.
+      pinStoryTop(visualTop);
+      track.style.transition = "none";
+      sticky.style.position = "relative";
+      sticky.style.top = "auto";
+      sticky.style.height = "100%";
+      setTrackHeight(track, startH);
+      pinStoryTop(visualTop);
+
+      if (endH >= startH - 1) {
+        setTrackHeight(track, endH);
+        root.setAttribute("data-ros-settled", "1");
+        return;
+      }
+
+      settling = true;
+      window.requestAnimationFrame(function () {
+        track.style.transition = "height 0.55s ease";
+        window.requestAnimationFrame(function () {
+          setTrackHeight(track, endH);
+        });
+      });
+
+      function finishSettle() {
+        if (!settling) return;
+        settling = false;
+        track.style.transition = "none";
+        var bottom = bar.getBoundingClientRect().bottom - root.getBoundingClientRect().top;
+        if (bottom > 80) setTrackHeight(track, bottom);
+        root.setAttribute("data-ros-settled", "1");
+      }
+
+      track.addEventListener("transitionend", function onEnd(event) {
+        if (event.propertyName !== "height") return;
+        track.removeEventListener("transitionend", onEnd);
+        finishSettle();
+      });
+      window.setTimeout(finishSettle, 700);
     }
 
     function syncLockedGaps() {
-      if (!finalLocked) return;
+      if (!finalLocked || settling) return;
+      if (!root.hasAttribute("data-ros-settled")) return;
+      if (!window.matchMedia("(min-width: 861px)").matches) return;
       var ring = root.querySelector(".ros-ring-wrap");
       var bar = root.querySelector(".ros-bottom-stats-bar");
-      if (!ring) return;
+      var track = root.querySelector(".ros-scroll-track");
+      var sticky = root.querySelector(".ros-sticky-viewport");
+      if (!ring || !bar || !track || !sticky) return;
       var size = ring.getBoundingClientRect().width;
       if (size < 40) return;
       root.style.setProperty("--ros-locked-size", size + "px");
-      if (bar) root.style.setProperty("--ros-locked-bar", bar.getBoundingClientRect().height + "px");
+      root.style.setProperty("--ros-locked-bar", bar.getBoundingClientRect().height + "px");
+      var bottom = bar.getBoundingClientRect().bottom - root.getBoundingClientRect().top;
+      if (bottom > 80) setTrackHeight(track, bottom);
     }
 
     function apply(beat) {
