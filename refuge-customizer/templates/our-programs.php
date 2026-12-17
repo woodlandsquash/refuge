@@ -21,7 +21,10 @@ if (!defined('ABSPATH')) {
             $badge = isset($card['badge_text']) ? $card['badge_text'] : '';
             $show_badge = !empty($card['show_badge']) && trim($badge) !== '';
             $cta_label = isset($card['cta_label']) ? $card['cta_label'] : '';
-            $cta_url = isset($card['cta_url']) ? $card['cta_url'] : '';
+            $cta_url = isset($card['cta_url']) ? trim($card['cta_url']) : '';
+            if ($cta_url === '') {
+                $cta_url = '#';
+            }
             $title_tag = ($theme === 'cream') ? 'serif' : 'sans';
             ?>
 			<article class="refuge-programs__card refuge-programs__card--<?php echo esc_attr($theme); ?>">
@@ -35,15 +38,11 @@ if (!defined('ABSPATH')) {
 					<h3 class="refuge-programs__title refuge-programs__title--<?php echo esc_attr($title_tag); ?>"><?php echo esc_html($title); ?></h3>
 
 					<?php if (trim($cta_label) !== '') : ?>
-						<?php if (trim($cta_url) !== '') : ?>
-							<a class="refuge-programs__cta" href="<?php echo esc_url($cta_url); ?>"><?php echo esc_html($cta_label); ?></a>
-						<?php else : ?>
-							<span class="refuge-programs__cta"><?php echo esc_html($cta_label); ?></span>
-						<?php endif; ?>
+						<a class="refuge-programs__cta" href="<?php echo esc_url($cta_url); ?>"><?php echo esc_html($cta_label); ?></a>
 					<?php endif; ?>
 				</div>
 				<div class="refuge-programs__visual" aria-hidden="true">
-					<?php echo refuge_customizer_our_programs_illustration($theme); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted inline SVG ?>
+					<?php echo refuge_customizer_our_programs_illustration($theme); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper ?>
 				</div>
 			</article>
 		<?php endforeach; ?>
