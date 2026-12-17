@@ -1,0 +1,235 @@
+/* Our Programs — graphical cards */
+
+.refuge-programs {
+  --rp-cream: var(--refuge-programs-cream, #fcf1c4);
+  --rp-terracotta: var(--refuge-programs-terracotta, #d8704c);
+  --rp-forest: var(--refuge-programs-forest, #52734a);
+  --rp-navy: var(--refuge-navy, #214463);
+  --rp-badge-cream: #f6ebd4;
+  --rp-badge-yellow: #e6b95d;
+  --rp-cta: #1d3953;
+  --rp-radius: 22px;
+  --rp-gap: clamp(14px, 2vw, 22px);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: var(--rp-navy);
+  font-family: var(--refuge-heading-font);
+}
+
+.refuge-programs *,
+.refuge-programs *::before,
+.refuge-programs *::after {
+  box-sizing: border-box;
+}
+
+.refuge-programs__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--rp-gap);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  align-items: stretch;
+}
+
+.refuge-programs__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  aspect-ratio: 1.12 / 1;
+  min-height: 220px;
+  padding: 18px 18px 20px;
+  border-radius: var(--rp-radius);
+  overflow: hidden;
+  box-shadow: 0 8px 24px -10px rgba(40, 40, 40, 0.18);
+}
+
+.refuge-programs__card--cream {
+  background: var(--rp-cream);
+  color: var(--rp-navy);
+}
+
+.refuge-programs__card--terracotta {
+  background: var(--rp-terracotta);
+  color: #fff;
+}
+
+.refuge-programs__card--forest {
+  background: var(--rp-forest);
+  color: #fff;
+}
+
+.refuge-programs__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+}
+
+.refuge-programs__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.refuge-programs__badge--spacer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.refuge-programs__card--cream .refuge-programs__badge:not(.refuge-programs__badge--spacer) {
+  background: var(--rp-navy);
+  color: #fff;
+}
+
+.refuge-programs__card--terracotta .refuge-programs__badge:not(.refuge-programs__badge--spacer) {
+  background: var(--rp-badge-cream);
+  color: #5c3a2e;
+}
+
+.refuge-programs__card--forest .refuge-programs__badge:not(.refuge-programs__badge--spacer) {
+  background: var(--rp-badge-yellow);
+  color: #2a2a2a;
+}
+
+.refuge-programs__title {
+  margin: 14px 0 0;
+  padding: 0;
+  max-width: 58%;
+  font-size: clamp(1.25rem, 0.95rem + 0.85vw, 1.65rem);
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+.refuge-programs__title--serif {
+  font-family: var(--refuge-heading-font), Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  color: var(--rp-navy);
+}
+
+.refuge-programs__title--sans {
+  font-family: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  color: #fff;
+}
+
+.refuge-programs__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--rp-cta);
+  color: #fff !important;
+  font-family: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-decoration: none !important;
+  box-shadow: none;
+  transition: background-color 0.18s ease;
+}
+
+a.refuge-programs__cta:hover,
+a.refuge-programs__cta:focus {
+  background: #162c40;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+a.refuge-programs__cta:focus-visible {
+  outline: 2px solid var(--refuge-yellow, #ffd100);
+  outline-offset: 3px;
+}
+
+.refuge-programs__visual {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.refuge-programs__art {
+  position: absolute;
+  display: block;
+}
+
+.refuge-programs__card--cream .refuge-programs__art {
+  top: -10%;
+  right: -18%;
+  width: 78%;
+  max-width: 260px;
+}
+
+.refuge-programs__card--terracotta .refuge-programs__art {
+  top: 2%;
+  right: -14%;
+  width: 58%;
+  max-width: 190px;
+}
+
+.refuge-programs__card--forest .refuge-programs__art {
+  top: -10%;
+  right: -16%;
+  width: 62%;
+  max-width: 210px;
+  height: auto;
+}
+
+@media (max-width: 980px) {
+  .refuge-programs__grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .refuge-programs__card {
+    aspect-ratio: 1.15 / 1;
+    min-height: 240px;
+  }
+
+  .refuge-programs__title {
+    max-width: 58%;
+    font-size: 1.55rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .refuge-programs__grid {
+    max-width: none;
+  }
+
+  .refuge-programs__card {
+    min-height: 210px;
+    padding: 16px 16px 18px;
+    border-radius: 20px;
+  }
+
+  .refuge-programs__title {
+    font-size: 1.35rem;
+    max-width: 60%;
+  }
+
+  .refuge-programs__cta {
+    font-size: 0.8125rem;
+    padding: 11px 16px;
+  }
+}

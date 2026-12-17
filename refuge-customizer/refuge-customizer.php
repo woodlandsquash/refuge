@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Refuge Customizer
- * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title] and Close the Gap with [close_the_gap_animation].
- * Version:           2.7.2
+ * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title], Close the Gap with [close_the_gap_animation], and Our Programs with [refuge_our_programs].
+ * Version:           2.8.0
  * Author:            Refuge Outreach Services
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('REFUGE_CUSTOMIZER_VERSION', '2.7.2');
+define('REFUGE_CUSTOMIZER_VERSION', '2.8.0');
 define('REFUGE_CUSTOMIZER_FILE', __FILE__);
 define('REFUGE_CUSTOMIZER_URL', plugin_dir_url(__FILE__));
 define('REFUGE_CUSTOMIZER_PATH', plugin_dir_path(__FILE__));
@@ -23,6 +23,7 @@ define('REFUGE_CUSTOMIZER_PATH', plugin_dir_path(__FILE__));
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/extensions.php';
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/content.php';
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/hero.php';
+require_once REFUGE_CUSTOMIZER_PATH . 'includes/programs.php';
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/render.php';
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/settings.php';
 
@@ -63,6 +64,15 @@ function refuge_customizer_register_assets() {
             REFUGE_CUSTOMIZER_VERSION
         );
     }
+
+    if (!wp_style_is('refuge-customizer-our-programs', 'registered')) {
+        wp_register_style(
+            'refuge-customizer-our-programs',
+            REFUGE_CUSTOMIZER_URL . 'assets/css/our-programs.css',
+            array('refuge-customizer-tokens'),
+            REFUGE_CUSTOMIZER_VERSION
+        );
+    }
 }
 
 function refuge_customizer_enqueue_close_the_gap_assets() {
@@ -74,6 +84,11 @@ function refuge_customizer_enqueue_close_the_gap_assets() {
 function refuge_customizer_enqueue_hero_assets() {
     refuge_customizer_register_assets();
     wp_enqueue_style('refuge-customizer-hero');
+}
+
+function refuge_customizer_enqueue_our_programs_assets() {
+    refuge_customizer_register_assets();
+    wp_enqueue_style('refuge-customizer-our-programs');
 }
 
 /**
@@ -112,11 +127,19 @@ function refuge_customizer_enqueue_for_main_query() {
     if (refuge_customizer_content_has_tag($post->post_content, 'refuge_hero_title')) {
         refuge_customizer_enqueue_hero_assets();
     }
+    if (refuge_customizer_content_has_tag($post->post_content, 'refuge_our_programs')) {
+        refuge_customizer_enqueue_our_programs_assets();
+    }
 }
 add_action('wp_enqueue_scripts', 'refuge_customizer_enqueue_for_main_query');
 
 function refuge_customizer_print_late_style() {
-    $handles = array('refuge-customizer-tokens', 'refuge-customizer-close-the-gap', 'refuge-customizer-hero');
+    $handles = array(
+        'refuge-customizer-tokens',
+        'refuge-customizer-close-the-gap',
+        'refuge-customizer-hero',
+        'refuge-customizer-our-programs',
+    );
     foreach ($handles as $handle) {
         if (wp_style_is($handle, 'enqueued') && !wp_style_is($handle, 'done')) {
             wp_print_styles($handle);
@@ -158,6 +181,22 @@ function refuge_customizer_hero_title_shortcode() {
 add_shortcode('refuge_hero_title', 'refuge_customizer_hero_title_shortcode');
 
 /**
+ * [refuge_our_programs]
+ *
+ * The published page always renders the graphical cards. WordPress and Divi
+ * previews render a placeholder only when this extension's preview switch is off.
+ */
+function refuge_customizer_our_programs_shortcode() {
+    if (refuge_customizer_use_placeholder('our-programs')) {
+        return refuge_customizer_our_programs_placeholder();
+    }
+
+    refuge_customizer_enqueue_our_programs_assets();
+    return refuge_customizer_render_our_programs();
+}
+add_shortcode('refuge_our_programs', 'refuge_customizer_our_programs_shortcode');
+
+/**
  * Divi Code modules store shortcodes as text and sometimes as &#91; &#93;.
  * Run ours when that markup is still sitting in the module output.
  *
@@ -172,11 +211,18 @@ function refuge_customizer_render_builder_shortcodes($output, $render_slug = '')
     }
 
     $decoded = preg_replace(
-        '/(?:&#0?91;|\[)\s*(refuge_hero_title|close_the_gap_animation)\b([^\[\]]*?)(?:&#0?93;|\])/',
+        '/(?:&#0?91;|\[)\s*(refuge_hero_title|close_the_gap_animation|refuge_our_programs)\b([^\[\]]*?)(?:&#0?93;|\])/',
         '[$1$2]',
         $output
     );
-    if (!is_string($decoded) || (strpos($decoded, '[refuge_hero_title') === false && strpos($decoded, '[close_the_gap_animation') === false)) {
+    if (
+        !is_string($decoded)
+        || (
+            strpos($decoded, '[refuge_hero_title') === false
+            && strpos($decoded, '[close_the_gap_animation') === false
+            && strpos($decoded, '[refuge_our_programs') === false
+        )
+    ) {
         return $output;
     }
 
@@ -200,6 +246,9 @@ function refuge_customizer_seed_options() {
     }
     if (get_option('refuge_customizer_hero_title', null) === null) {
         add_option('refuge_customizer_hero_title', refuge_customizer_hero_title_defaults());
+    }
+    if (get_option('refuge_customizer_our_programs', null) === null) {
+        add_option('refuge_customizer_our_programs', refuge_customizer_our_programs_defaults());
     }
 
     $preview = get_option('refuge_customizer_admin_preview', null);

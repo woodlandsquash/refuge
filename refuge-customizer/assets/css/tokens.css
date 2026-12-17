@@ -2,6 +2,10 @@
   --refuge-yellow: #ffd100;
   --refuge-green: #168a45;
   --refuge-gray: #3a4654;
+  --refuge-navy: #214463;
+  --refuge-programs-cream: #fcf1c4;
+  --refuge-programs-terracotta: #d8704c;
+  --refuge-programs-forest: #52734a;
   --refuge-heading-font: var(--et_global_heading_font, sans-serif), Helvetica, Arial, Lucida, sans-serif;
   --refuge-display-font: "Zilla Slab", Georgia, serif;
 }

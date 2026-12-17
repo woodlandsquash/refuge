@@ -164,6 +164,52 @@ function refuge_customizer_render_hero_title_fields() {
     echo '<p class="description">Optional. An empty field is not shown.</p>';
 }
 
+function refuge_customizer_render_our_programs_fields() {
+    $content = refuge_customizer_our_programs_content();
+    $labels = array(
+        'Weekly Food Distribution (cream)',
+        'Family Support Partnerships (terracotta)',
+        'Harvest Of Hope Market (forest)',
+    );
+
+    echo '<p class="description">Three graphical program cards. Button links and badge visibility are set per card. The two “NOW” badges default off; the “COMING SOON” badge defaults on.</p>';
+
+    foreach ($content['cards'] as $i => $card) {
+        $n = $i + 1;
+        echo '<h2>Card ' . esc_html((string) $n) . ' — ' . esc_html($labels[$i]) . '</h2>';
+        echo '<input type="hidden" name="refuge_customizer_our_programs[cards][' . esc_attr((string) $i) . '][theme]" value="' . esc_attr($card['theme']) . '">';
+        refuge_customizer_text_field(
+            'Title',
+            'refuge-programs-' . $i . '-title',
+            'refuge_customizer_our_programs[cards][' . $i . '][title]',
+            $card['title']
+        );
+        refuge_customizer_text_field(
+            'Badge text',
+            'refuge-programs-' . $i . '-badge',
+            'refuge_customizer_our_programs[cards][' . $i . '][badge_text]',
+            $card['badge_text']
+        );
+        $badge_id = 'refuge-programs-' . $i . '-show-badge';
+        echo '<p><label for="' . esc_attr($badge_id) . '">';
+        echo '<input type="checkbox" id="' . esc_attr($badge_id) . '" name="refuge_customizer_our_programs[cards][' . esc_attr((string) $i) . '][show_badge]" value="1"' . checked(!empty($card['show_badge']), true, false) . '> ';
+        echo '<strong>Show status badge</strong></label></p>';
+        refuge_customizer_text_field(
+            'CTA label',
+            'refuge-programs-' . $i . '-cta-label',
+            'refuge_customizer_our_programs[cards][' . $i . '][cta_label]',
+            $card['cta_label']
+        );
+        refuge_customizer_text_field(
+            'CTA URL',
+            'refuge-programs-' . $i . '-cta-url',
+            'refuge_customizer_our_programs[cards][' . $i . '][cta_url]',
+            $card['cta_url']
+        );
+        echo '<p class="description">Full link or on-page link such as #get-involved. Leave empty to show a non-linked button.</p>';
+    }
+}
+
 /**
  * Extension slug for the submenu page being viewed.
  */
@@ -238,6 +284,12 @@ function refuge_customizer_handle_save() {
             $hero_raw = wp_unslash($_POST['refuge_customizer_hero_title']);
         }
         update_option('refuge_customizer_hero_title', refuge_customizer_sanitize_hero_title($hero_raw));
+    } elseif ($slug === 'our-programs') {
+        $programs_raw = array();
+        if (isset($_POST['refuge_customizer_our_programs']) && is_array($_POST['refuge_customizer_our_programs'])) {
+            $programs_raw = wp_unslash($_POST['refuge_customizer_our_programs']);
+        }
+        update_option('refuge_customizer_our_programs', refuge_customizer_sanitize_our_programs($programs_raw));
     }
 
     $preview = get_option('refuge_customizer_admin_preview', array());

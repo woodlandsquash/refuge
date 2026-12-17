@@ -29,6 +29,12 @@ function refuge_customizer_extensions() {
             'show_in_admin_preview' => true,
             'render_settings' => 'refuge_customizer_render_hero_title_fields',
         ),
+        'our-programs' => array(
+            'label' => 'Our Programs',
+            'shortcode' => 'refuge_our_programs',
+            'show_in_admin_preview' => true,
+            'render_settings' => 'refuge_customizer_render_our_programs_fields',
+        ),
     );
 }
 
