@@ -222,11 +222,20 @@ function refuge_customizer_sanitize_section_title($raw) {
         $raw = array('titles' => array($legacy));
     }
 
-    $clean = array('titles' => array());
-    if (!is_array($raw) || empty($raw['titles']) || !is_array($raw['titles'])) {
+    if (!is_array($raw)) {
         return refuge_customizer_section_title_defaults();
     }
 
+    // Explicit empty list (all titles deleted) is allowed.
+    if (array_key_exists('titles', $raw) && is_array($raw['titles']) && count($raw['titles']) === 0) {
+        return array('titles' => array());
+    }
+
+    if (empty($raw['titles']) || !is_array($raw['titles'])) {
+        return refuge_customizer_section_title_defaults();
+    }
+
+    $clean = array('titles' => array());
     foreach ($raw['titles'] as $item) {
         $sanitized = refuge_customizer_sanitize_section_title_item($item);
         if ($sanitized !== null) {
@@ -235,7 +244,8 @@ function refuge_customizer_sanitize_section_title($raw) {
     }
 
     if (count($clean['titles']) === 0) {
-        return refuge_customizer_section_title_defaults();
+        // Posted form with only blank/removed rows — keep empty rather than resurrecting defaults.
+        return array('titles' => array());
     }
 
     $clean['titles'] = refuge_customizer_section_title_unique_slugs($clean['titles']);
@@ -271,6 +281,108 @@ function refuge_customizer_section_title_by_slug($slug) {
         }
     }
     return null;
+}
+
+/**
+ * Persist the full titles list.
+ *
+ * @param array<int, array<string, mixed>> $titles Titles.
+ */
+function refuge_customizer_section_title_save_all($titles) {
+    $clean = refuge_customizer_sanitize_section_title(array('titles' => $titles));
+    update_option('refuge_customizer_section_title', $clean);
+    return $clean;
+}
+
+/**
+ * Insert or update one title. When $original_slug is set, that row is replaced
+ * (supports slug renames). Returns the saved slug or empty string on failure.
+ *
+ * @param array<string, mixed> $item          Raw/sanitized item fields.
+ * @param string               $original_slug Existing slug when editing.
+ */
+function refuge_customizer_section_title_upsert($item, $original_slug = '') {
+    $sanitized = refuge_customizer_sanitize_section_title_item($item);
+    if ($sanitized === null) {
+        return '';
+    }
+
+    $content = refuge_customizer_section_title_content();
+    $titles = $content['titles'];
+    $original_slug = refuge_customizer_section_title_clean_slug($original_slug);
+    $replaced = false;
+
+    if ($original_slug !== '') {
+        foreach ($titles as $i => $title) {
+            if (isset($title['slug']) && $title['slug'] === $original_slug) {
+                $titles[$i] = $sanitized;
+                $replaced = true;
+                break;
+            }
+        }
+    }
+
+    if (!$replaced) {
+        $titles[] = $sanitized;
+    }
+
+    $clean = refuge_customizer_section_title_save_all($titles);
+    // Re-resolve slug in case uniqueness renamed it.
+    foreach ($clean['titles'] as $title) {
+        if ($title['label'] === $sanitized['label'] && $title['text'] === $sanitized['text']) {
+            // Prefer exact slug match first.
+            if ($title['slug'] === $sanitized['slug']) {
+                return $title['slug'];
+            }
+        }
+    }
+    return isset($clean['titles'][count($clean['titles']) - 1]['slug'])
+        ? $clean['titles'][count($clean['titles']) - 1]['slug']
+        : $sanitized['slug'];
+}
+
+/**
+ * Delete titles by slug.
+ *
+ * @param array<int, string>|string $slugs One slug or list of slugs.
+ * @return int Number removed.
+ */
+function refuge_customizer_section_title_delete($slugs) {
+    if (!is_array($slugs)) {
+        $slugs = array($slugs);
+    }
+    $remove = array();
+    foreach ($slugs as $slug) {
+        $clean = refuge_customizer_section_title_clean_slug($slug);
+        if ($clean !== '') {
+            $remove[$clean] = true;
+        }
+    }
+    if (count($remove) === 0) {
+        return 0;
+    }
+
+    $content = refuge_customizer_section_title_content();
+    $kept = array();
+    $removed = 0;
+    foreach ($content['titles'] as $title) {
+        $slug = isset($title['slug']) ? $title['slug'] : '';
+        if (isset($remove[$slug])) {
+            $removed++;
+            continue;
+        }
+        $kept[] = $title;
+    }
+
+    if ($removed > 0) {
+        // Allow empty list — sanitize falls back to defaults if empty; store empty intentionally via raw update when all deleted.
+        if (count($kept) === 0) {
+            update_option('refuge_customizer_section_title', array('titles' => array()));
+        } else {
+            refuge_customizer_section_title_save_all($kept);
+        }
+    }
+    return $removed;
 }
 
 /**
