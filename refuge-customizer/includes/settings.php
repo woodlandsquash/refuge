@@ -210,6 +210,117 @@ function refuge_customizer_render_our_programs_fields() {
     }
 }
 
+function refuge_customizer_render_section_title_fields() {
+    $content = refuge_customizer_section_title_content();
+    $fonts = array(
+        'zilla' => 'Zilla Slab (display)',
+        'heading' => 'Site heading font',
+        'georgia' => 'Georgia',
+        'serif' => 'System serif',
+    );
+
+    echo '<p class="description">Reusable headline with optional hand-drawn underline, side decorations, and a supporting sentence. Wrap any words to underline in double braces, for example: How can {{YOU}} join our work?</p>';
+
+    refuge_customizer_text_field(
+        'Title text',
+        'refuge-section-title-text',
+        'refuge_customizer_section_title[text]',
+        $content['text']
+    );
+    echo '<p class="description">Use {{WORD}} around any word or phrase that should get the gold underline.</p>';
+
+    refuge_customizer_textarea_field(
+        'Supporting sentence (optional)',
+        'refuge-section-title-subtitle',
+        'refuge_customizer_section_title[subtitle]',
+        $content['subtitle']
+    );
+    echo '<p class="description">Leave empty to hide. Intro copy can also live in Divi under the shortcode.</p>';
+
+    echo '<p style="margin:12px 0 0"><label for="refuge-section-title-font"><strong>Font</strong></label><br>';
+    echo '<select id="refuge-section-title-font" name="refuge_customizer_section_title[font_family]">';
+    foreach ($fonts as $key => $label) {
+        echo '<option value="' . esc_attr($key) . '"' . selected($content['font_family'], $key, false) . '>' . esc_html($label) . '</option>';
+    }
+    echo '</select></p>';
+
+    echo '<p style="margin:12px 0 0"><label for="refuge-section-title-color"><strong>Font color</strong></label><br>';
+    echo '<input type="text" class="regular-text" id="refuge-section-title-color" name="refuge_customizer_section_title[font_color]" value="' . esc_attr($content['font_color']) . '" placeholder="#1f2a44"></p>';
+
+    echo '<p style="margin:12px 0 0"><label for="refuge-section-title-size"><strong>Font size (px)</strong></label><br>';
+    echo '<input type="number" min="18" max="96" step="1" id="refuge-section-title-size" name="refuge_customizer_section_title[font_size]" value="' . esc_attr($content['font_size']) . '"></p>';
+
+    echo '<p style="margin:12px 0 0"><label for="refuge-section-title-underline"><strong>Underline color</strong></label><br>';
+    echo '<input type="text" class="regular-text" id="refuge-section-title-underline" name="refuge_customizer_section_title[underline_color]" value="' . esc_attr($content['underline_color']) . '" placeholder="#d4a84b"></p>';
+
+    $stars_id = 'refuge-section-title-stars';
+    echo '<p><label for="' . esc_attr($stars_id) . '">';
+    echo '<input type="checkbox" id="' . esc_attr($stars_id) . '" name="refuge_customizer_section_title[show_stars]" value="1"' . checked(!empty($content['show_stars']), true, false) . '> ';
+    echo '<strong>Show gold stars (left)</strong></label></p>';
+
+    $shine_id = 'refuge-section-title-shine';
+    echo '<p><label for="' . esc_attr($shine_id) . '">';
+    echo '<input type="checkbox" id="' . esc_attr($shine_id) . '" name="refuge_customizer_section_title[show_shine]" value="1"' . checked(!empty($content['show_shine']), true, false) . '> ';
+    echo '<strong>Show shine marks (right)</strong></label></p>';
+}
+
+function refuge_customizer_render_join_path_fields() {
+    $content = refuge_customizer_join_path_content();
+    $labels = array(
+        'Give Your Time',
+        'Give Your Finances',
+        'Give Food',
+        'Join Our Team',
+    );
+
+    echo '<p class="description">Four path steps with no numbered circles. Each step’s tag text is editable, and the tag can be hidden per step.</p>';
+
+    foreach ($content['steps'] as $i => $step) {
+        $n = $i + 1;
+        echo '<h2>Step ' . esc_html((string) $n) . ' — ' . esc_html($labels[$i]) . '</h2>';
+        echo '<input type="hidden" name="refuge_customizer_join_path[steps][' . esc_attr((string) $i) . '][art]" value="' . esc_attr($step['art']) . '">';
+        echo '<input type="hidden" name="refuge_customizer_join_path[steps][' . esc_attr((string) $i) . '][tag_theme]" value="' . esc_attr($step['tag_theme']) . '">';
+
+        refuge_customizer_text_field(
+            'Heading',
+            'refuge-join-' . $i . '-heading',
+            'refuge_customizer_join_path[steps][' . $i . '][heading]',
+            $step['heading']
+        );
+        refuge_customizer_text_field(
+            'Tag text',
+            'refuge-join-' . $i . '-tag',
+            'refuge_customizer_join_path[steps][' . $i . '][tag]',
+            $step['tag']
+        );
+        $tag_id = 'refuge-join-' . $i . '-show-tag';
+        echo '<p><label for="' . esc_attr($tag_id) . '">';
+        echo '<input type="checkbox" id="' . esc_attr($tag_id) . '" name="refuge_customizer_join_path[steps][' . esc_attr((string) $i) . '][show_tag]" value="1"' . checked(!empty($step['show_tag']), true, false) . '> ';
+        echo '<strong>Show tag</strong></label></p>';
+        echo '<p class="description">Uncheck to hide this step’s tag on the front end. Tag text is still saved for later.</p>';
+
+        refuge_customizer_textarea_field(
+            'Description',
+            'refuge-join-' . $i . '-description',
+            'refuge_customizer_join_path[steps][' . $i . '][description]',
+            $step['description']
+        );
+        refuge_customizer_text_field(
+            'Link label',
+            'refuge-join-' . $i . '-link-label',
+            'refuge_customizer_join_path[steps][' . $i . '][link_label]',
+            $step['link_label']
+        );
+        refuge_customizer_text_field(
+            'Link URL',
+            'refuge-join-' . $i . '-link-url',
+            'refuge_customizer_join_path[steps][' . $i . '][link_url]',
+            $step['link_url']
+        );
+        echo '<p class="description">Full link or on-page link such as #volunteer. Leave the label empty to hide the link.</p>';
+    }
+}
+
 /**
  * Extension slug for the submenu page being viewed.
  */
@@ -290,6 +401,18 @@ function refuge_customizer_handle_save() {
             $programs_raw = wp_unslash($_POST['refuge_customizer_our_programs']);
         }
         update_option('refuge_customizer_our_programs', refuge_customizer_sanitize_our_programs($programs_raw));
+    } elseif ($slug === 'section-title') {
+        $title_raw = array();
+        if (isset($_POST['refuge_customizer_section_title']) && is_array($_POST['refuge_customizer_section_title'])) {
+            $title_raw = wp_unslash($_POST['refuge_customizer_section_title']);
+        }
+        update_option('refuge_customizer_section_title', refuge_customizer_sanitize_section_title($title_raw));
+    } elseif ($slug === 'join-path') {
+        $join_raw = array();
+        if (isset($_POST['refuge_customizer_join_path']) && is_array($_POST['refuge_customizer_join_path'])) {
+            $join_raw = wp_unslash($_POST['refuge_customizer_join_path']);
+        }
+        update_option('refuge_customizer_join_path', refuge_customizer_sanitize_join_path($join_raw));
     }
 
     $preview = get_option('refuge_customizer_admin_preview', array());

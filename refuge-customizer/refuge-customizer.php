@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Refuge Customizer
- * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title], Close the Gap with [close_the_gap_animation], and Our Programs with [refuge_our_programs].
- * Version:           2.8.1
+ * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title], Close the Gap with [close_the_gap_animation], Our Programs with [refuge_our_programs], section titles with [refuge_section_title], and the join path with [refuge_join_path].
+ * Version:           2.9.0
  * Author:            Refuge Outreach Services
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('REFUGE_CUSTOMIZER_VERSION', '2.8.1');
+define('REFUGE_CUSTOMIZER_VERSION', '2.9.0');
 define('REFUGE_CUSTOMIZER_FILE', __FILE__);
 define('REFUGE_CUSTOMIZER_URL', plugin_dir_url(__FILE__));
 define('REFUGE_CUSTOMIZER_PATH', plugin_dir_path(__FILE__));
@@ -24,6 +24,8 @@ require_once REFUGE_CUSTOMIZER_PATH . 'includes/extensions.php';
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/content.php';
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/hero.php';
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/programs.php';
+require_once REFUGE_CUSTOMIZER_PATH . 'includes/section-title.php';
+require_once REFUGE_CUSTOMIZER_PATH . 'includes/join-path.php';
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/render.php';
 require_once REFUGE_CUSTOMIZER_PATH . 'includes/settings.php';
 
@@ -73,6 +75,24 @@ function refuge_customizer_register_assets() {
             REFUGE_CUSTOMIZER_VERSION
         );
     }
+
+    if (!wp_style_is('refuge-customizer-section-title', 'registered')) {
+        wp_register_style(
+            'refuge-customizer-section-title',
+            REFUGE_CUSTOMIZER_URL . 'assets/css/section-title.css',
+            array('refuge-customizer-tokens'),
+            REFUGE_CUSTOMIZER_VERSION
+        );
+    }
+
+    if (!wp_style_is('refuge-customizer-join-path', 'registered')) {
+        wp_register_style(
+            'refuge-customizer-join-path',
+            REFUGE_CUSTOMIZER_URL . 'assets/css/join-path.css',
+            array('refuge-customizer-tokens'),
+            REFUGE_CUSTOMIZER_VERSION
+        );
+    }
 }
 
 function refuge_customizer_enqueue_close_the_gap_assets() {
@@ -89,6 +109,16 @@ function refuge_customizer_enqueue_hero_assets() {
 function refuge_customizer_enqueue_our_programs_assets() {
     refuge_customizer_register_assets();
     wp_enqueue_style('refuge-customizer-our-programs');
+}
+
+function refuge_customizer_enqueue_section_title_assets() {
+    refuge_customizer_register_assets();
+    wp_enqueue_style('refuge-customizer-section-title');
+}
+
+function refuge_customizer_enqueue_join_path_assets() {
+    refuge_customizer_register_assets();
+    wp_enqueue_style('refuge-customizer-join-path');
 }
 
 /**
@@ -130,6 +160,12 @@ function refuge_customizer_enqueue_for_main_query() {
     if (refuge_customizer_content_has_tag($post->post_content, 'refuge_our_programs')) {
         refuge_customizer_enqueue_our_programs_assets();
     }
+    if (refuge_customizer_content_has_tag($post->post_content, 'refuge_section_title')) {
+        refuge_customizer_enqueue_section_title_assets();
+    }
+    if (refuge_customizer_content_has_tag($post->post_content, 'refuge_join_path')) {
+        refuge_customizer_enqueue_join_path_assets();
+    }
 }
 add_action('wp_enqueue_scripts', 'refuge_customizer_enqueue_for_main_query');
 
@@ -139,6 +175,8 @@ function refuge_customizer_print_late_style() {
         'refuge-customizer-close-the-gap',
         'refuge-customizer-hero',
         'refuge-customizer-our-programs',
+        'refuge-customizer-section-title',
+        'refuge-customizer-join-path',
     );
     foreach ($handles as $handle) {
         if (wp_style_is($handle, 'enqueued') && !wp_style_is($handle, 'done')) {
@@ -197,6 +235,36 @@ function refuge_customizer_our_programs_shortcode() {
 add_shortcode('refuge_our_programs', 'refuge_customizer_our_programs_shortcode');
 
 /**
+ * [refuge_section_title]
+ *
+ * Reusable admin-configurable section headline with optional decorations.
+ */
+function refuge_customizer_section_title_shortcode() {
+    if (refuge_customizer_use_placeholder('section-title')) {
+        return refuge_customizer_section_title_placeholder();
+    }
+
+    refuge_customizer_enqueue_section_title_assets();
+    return refuge_customizer_render_section_title();
+}
+add_shortcode('refuge_section_title', 'refuge_customizer_section_title_shortcode');
+
+/**
+ * [refuge_join_path]
+ *
+ * How-you-can-help winding path. No step numbers. Tags are optional per step.
+ */
+function refuge_customizer_join_path_shortcode() {
+    if (refuge_customizer_use_placeholder('join-path')) {
+        return refuge_customizer_join_path_placeholder();
+    }
+
+    refuge_customizer_enqueue_join_path_assets();
+    return refuge_customizer_render_join_path();
+}
+add_shortcode('refuge_join_path', 'refuge_customizer_join_path_shortcode');
+
+/**
  * Divi Code modules store shortcodes as text and sometimes as &#91; &#93;.
  * Run ours when that markup is still sitting in the module output.
  *
@@ -211,7 +279,7 @@ function refuge_customizer_render_builder_shortcodes($output, $render_slug = '')
     }
 
     $decoded = preg_replace(
-        '/(?:&#0?91;|\[)\s*(refuge_hero_title|close_the_gap_animation|refuge_our_programs)\b([^\[\]]*?)(?:&#0?93;|\])/',
+        '/(?:&#0?91;|\[)\s*(refuge_hero_title|close_the_gap_animation|refuge_our_programs|refuge_section_title|refuge_join_path)\b([^\[\]]*?)(?:&#0?93;|\])/',
         '[$1$2]',
         $output
     );
@@ -221,6 +289,8 @@ function refuge_customizer_render_builder_shortcodes($output, $render_slug = '')
             strpos($decoded, '[refuge_hero_title') === false
             && strpos($decoded, '[close_the_gap_animation') === false
             && strpos($decoded, '[refuge_our_programs') === false
+            && strpos($decoded, '[refuge_section_title') === false
+            && strpos($decoded, '[refuge_join_path') === false
         )
     ) {
         return $output;
@@ -249,6 +319,12 @@ function refuge_customizer_seed_options() {
     }
     if (get_option('refuge_customizer_our_programs', null) === null) {
         add_option('refuge_customizer_our_programs', refuge_customizer_our_programs_defaults());
+    }
+    if (get_option('refuge_customizer_section_title', null) === null) {
+        add_option('refuge_customizer_section_title', refuge_customizer_section_title_defaults());
+    }
+    if (get_option('refuge_customizer_join_path', null) === null) {
+        add_option('refuge_customizer_join_path', refuge_customizer_join_path_defaults());
     }
 
     $preview = get_option('refuge_customizer_admin_preview', null);

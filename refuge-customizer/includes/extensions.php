@@ -35,6 +35,18 @@ function refuge_customizer_extensions() {
             'show_in_admin_preview' => true,
             'render_settings' => 'refuge_customizer_render_our_programs_fields',
         ),
+        'section-title' => array(
+            'label' => 'Section Title',
+            'shortcode' => 'refuge_section_title',
+            'show_in_admin_preview' => true,
+            'render_settings' => 'refuge_customizer_render_section_title_fields',
+        ),
+        'join-path' => array(
+            'label' => 'Join Path',
+            'shortcode' => 'refuge_join_path',
+            'show_in_admin_preview' => true,
+            'render_settings' => 'refuge_customizer_render_join_path_fields',
+        ),
     );
 }
 
