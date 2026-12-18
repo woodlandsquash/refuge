@@ -245,12 +245,12 @@
 
   .refuge-programs__title {
     margin-top: 10px;
-    max-width: 68%;
+    max-width: 58%;
     font-size: 1.05rem;
   }
 
   .refuge-programs__desc {
-    max-width: 68%;
+    max-width: 58%;
     font-size: 0.8rem;
     line-height: 1.35;
   }
@@ -266,10 +266,10 @@
   .refuge-programs__card--cream .refuge-programs__art,
   .refuge-programs__card--terracotta .refuge-programs__art,
   .refuge-programs__card--forest .refuge-programs__art {
-    width: 54%;
-    max-width: 132px;
-    top: -8%;
-    right: -10%;
+    width: 92%;
+    max-width: none;
+    top: -6%;
+    right: -8%;
   }
 }
 
@@ -290,11 +290,11 @@
 
   .refuge-programs__title {
     font-size: 1.4rem;
-    max-width: 72%;
+    max-width: 62%;
   }
 
   .refuge-programs__desc {
-    max-width: 72%;
+    max-width: 62%;
     font-size: 0.95rem;
   }
 
@@ -307,7 +307,9 @@
   .refuge-programs__card--cream .refuge-programs__art,
   .refuge-programs__card--terracotta .refuge-programs__art,
   .refuge-programs__card--forest .refuge-programs__art {
-    width: 42%;
-    max-width: 160px;
+    width: 58%;
+    max-width: none;
+    top: -4%;
+    right: -6%;
   }
 }
