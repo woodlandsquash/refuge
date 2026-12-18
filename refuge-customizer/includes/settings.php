@@ -190,6 +190,13 @@ function refuge_customizer_render_our_programs_fields() {
             'refuge_customizer_our_programs[cards][' . $i . '][title]',
             $card['title']
         );
+        refuge_customizer_textarea_field(
+            'Description',
+            'refuge-programs-' . $i . '-description',
+            'refuge_customizer_our_programs[cards][' . $i . '][description]',
+            isset($card['description']) ? $card['description'] : ''
+        );
+        echo '<p class="description">One or two sentences under the title. Leave empty to hide the description.</p>';
         refuge_customizer_text_field(
             'Badge text',
             'refuge-programs-' . $i . '-badge',

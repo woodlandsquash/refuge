@@ -46,8 +46,7 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  aspect-ratio: 1.12 / 1;
-  min-height: 220px;
+  min-height: 0;
   padding: 18px 18px 20px;
   border-radius: var(--rp-radius);
   overflow: hidden;
@@ -137,11 +136,30 @@
   color: #fff;
 }
 
+.refuge-programs__desc {
+  margin: 10px 0 0;
+  padding: 0;
+  max-width: 62%;
+  font-family: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.refuge-programs__card--cream .refuge-programs__desc {
+  color: var(--rp-navy);
+}
+
+.refuge-programs__card--terracotta .refuge-programs__desc,
+.refuge-programs__card--forest .refuge-programs__desc {
+  color: #fff;
+}
+
 .refuge-programs__cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: auto;
+  margin-top: 16px;
   padding: 12px 24px;
   border: 0;
   border-radius: 100px;
@@ -211,7 +229,51 @@
   max-width: 280px;
 }
 
-@media (max-width: 980px) {
+@media (min-width: 768px) and (max-width: 1100px) {
+  .refuge-programs {
+    --rp-gap: 12px;
+    --rp-radius: 18px;
+  }
+
+  .refuge-programs__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .refuge-programs__card {
+    padding: 14px 12px 14px;
+  }
+
+  .refuge-programs__title {
+    margin-top: 10px;
+    max-width: 68%;
+    font-size: 1.05rem;
+  }
+
+  .refuge-programs__desc {
+    max-width: 68%;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .refuge-programs__cta {
+    margin-top: 12px;
+    padding: 8px 14px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .refuge-programs__art,
+  .refuge-programs__card--cream .refuge-programs__art,
+  .refuge-programs__card--terracotta .refuge-programs__art,
+  .refuge-programs__card--forest .refuge-programs__art {
+    width: 54%;
+    max-width: 132px;
+    top: -8%;
+    right: -10%;
+  }
+}
+
+@media (max-width: 767px) {
   .refuge-programs__grid {
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
@@ -222,33 +284,18 @@
   .refuge-programs__card {
     width: 100%;
     max-width: 100%;
-    aspect-ratio: 1.15 / 1;
-    min-height: 240px;
-  }
-
-  .refuge-programs__title {
-    max-width: 58%;
-    font-size: 1.55rem;
-  }
-}
-
-@media (max-width: 520px) {
-  .refuge-programs__grid {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .refuge-programs__card {
-    width: 100%;
-    max-width: 100%;
-    min-height: 210px;
     padding: 16px 16px 18px;
     border-radius: 20px;
   }
 
   .refuge-programs__title {
-    font-size: 1.35rem;
-    max-width: 56%;
+    font-size: 1.4rem;
+    max-width: 72%;
+  }
+
+  .refuge-programs__desc {
+    max-width: 72%;
+    font-size: 0.95rem;
   }
 
   .refuge-programs__cta {
@@ -256,8 +303,11 @@
     padding: 11px 20px;
   }
 
-  .refuge-programs__art {
-    width: 68%;
-    max-width: none;
+  .refuge-programs__art,
+  .refuge-programs__card--cream .refuge-programs__art,
+  .refuge-programs__card--terracotta .refuge-programs__art,
+  .refuge-programs__card--forest .refuge-programs__art {
+    width: 42%;
+    max-width: 160px;
   }
 }

@@ -18,6 +18,7 @@ if (!defined('ABSPATH')) {
 			<?php
             $theme = isset($card['theme']) ? $card['theme'] : 'cream';
             $title = isset($card['title']) ? $card['title'] : '';
+            $description = isset($card['description']) ? $card['description'] : '';
             $badge = isset($card['badge_text']) ? $card['badge_text'] : '';
             $show_badge = !empty($card['show_badge']) && trim($badge) !== '';
             $cta_label = isset($card['cta_label']) ? $card['cta_label'] : '';
@@ -36,6 +37,10 @@ if (!defined('ABSPATH')) {
 					<?php endif; ?>
 
 					<h3 class="refuge-programs__title refuge-programs__title--<?php echo esc_attr($title_tag); ?>"><?php echo esc_html($title); ?></h3>
+
+					<?php if (trim($description) !== '') : ?>
+						<p class="refuge-programs__desc"><?php echo esc_html($description); ?></p>
+					<?php endif; ?>
 
 					<?php if (trim($cta_label) !== '') : ?>
 						<a class="refuge-programs__cta" href="<?php echo esc_url($cta_url); ?>"><?php echo esc_html($cta_label); ?></a>

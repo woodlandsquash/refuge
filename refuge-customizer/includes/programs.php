@@ -17,25 +17,28 @@ function refuge_customizer_our_programs_defaults() {
         'cards' => array(
             array(
                 'title' => 'Weekly Food Distribution',
+                'description' => 'More than 2,000 meals a week: donated fresh produce plus USDA staples, shared with families in Concord’s Monument Corridor.',
                 'badge_text' => 'NOW',
                 'show_badge' => false,
-                'cta_label' => 'Share What You Need',
+                'cta_label' => 'Volunteer',
                 'cta_url' => '#',
                 'theme' => 'cream',
             ),
             array(
                 'title' => 'Family Support Partnerships',
+                'description' => 'We listen to neighbors and connect families with practical support and local partners, so everyday challenges can become stability.',
                 'badge_text' => 'NOW',
                 'show_badge' => false,
-                'cta_label' => 'Explore Support ›',
+                'cta_label' => 'Learn More',
                 'cta_url' => '#',
                 'theme' => 'terracotta',
             ),
             array(
                 'title' => 'Harvest Of Hope Market',
+                'description' => 'A dedicated market for the next chapter of this work, after 15 years of weekly food distributions. We are getting a location ready to keep serving our neighbors.',
                 'badge_text' => 'COMING SOON',
                 'show_badge' => true,
-                'cta_label' => 'Get Connected',
+                'cta_label' => 'Learn More',
                 'cta_url' => '#',
                 'theme' => 'forest',
             ),
@@ -52,6 +55,7 @@ function refuge_customizer_our_programs_empty() {
     for ($i = 0; $i < 3; $i++) {
         $cards[] = array(
             'title' => '',
+            'description' => '',
             'badge_text' => '',
             'show_badge' => false,
             'cta_label' => '',
@@ -104,8 +108,13 @@ function refuge_customizer_sanitize_our_programs($raw) {
             $show = ($card['show_badge'] === true || $card['show_badge'] === 1 || $card['show_badge'] === '1');
         }
 
+        $description = array_key_exists('description', $card)
+            ? refuge_customizer_clean_text($card['description'])
+            : $default['description'];
+
         $clean['cards'][$i] = array(
             'title' => refuge_customizer_clean_line(isset($card['title']) ? $card['title'] : ''),
+            'description' => $description,
             'badge_text' => refuge_customizer_clean_line(isset($card['badge_text']) ? $card['badge_text'] : ''),
             'show_badge' => $show,
             'cta_label' => refuge_customizer_clean_line(isset($card['cta_label']) ? $card['cta_label'] : ''),
