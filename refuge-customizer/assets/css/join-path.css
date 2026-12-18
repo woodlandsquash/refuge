@@ -1,0 +1,584 @@
+/* Join Path — winding how-you-can-help steps */
+
+@import url("https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&display=swap");
+
+.refuge-join-path {
+  --rjp-ink: var(--refuge-navy, #214463);
+  --rjp-path: #c4a574;
+  --rjp-body: var(--refuge-gray, #3a4654);
+  --rjp-link: var(--refuge-navy, #214463);
+  --rjp-rail: 36px;
+  --rjp-flower: #d4a84b;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(12px, 2vw, 28px) 0 clamp(28px, 4vw, 48px);
+  background: transparent;
+  color: var(--rjp-ink);
+  font-family: var(--refuge-heading-font);
+  overflow: visible;
+}
+
+.refuge-join-path *,
+.refuge-join-path *::before,
+.refuge-join-path *::after {
+  box-sizing: border-box;
+}
+
+.refuge-join-path__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 clamp(12px, 3vw, 24px);
+  overflow: visible;
+}
+
+.refuge-join-path__trail {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.refuge-join-path__trail--desktop {
+  display: none;
+  top: 0;
+  left: 50%;
+  width: 120px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.refuge-join-path__dash {
+  stroke: var(--rjp-path);
+  stroke-width: 2.4;
+  stroke-dasharray: 7 9;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.refuge-join-path__svg-leaf {
+  pointer-events: none;
+}
+
+.refuge-join-path__steps {
+  position: relative;
+  z-index: 1;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.refuge-join-path__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rjp-rail) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  align-content: stretch;
+  margin: 0 !important;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  list-style: none !important;
+}
+
+.refuge-join-path__step::before,
+.refuge-join-path__step::after {
+  content: none !important;
+  display: none !important;
+}
+
+.refuge-join-path__rail {
+  position: relative;
+  width: var(--rjp-rail);
+  min-height: 100%;
+  height: 100%;
+  justify-self: center;
+  align-self: stretch;
+}
+
+/* Continuous dashed rail — full step height, then bridges into the next flower */
+.refuge-join-path__rail-line {
+  position: absolute;
+  top: 1.35rem;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  border-left: 2px dashed var(--rjp-path);
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.refuge-join-path__step:not(.is-last) .refuge-join-path__rail-line {
+  bottom: -1.6rem;
+}
+
+.refuge-join-path__step.is-last .refuge-join-path__rail-line {
+  bottom: 0.75rem;
+}
+
+/*
+ * Flower — always round (1:1). HTML petals, not in the stretched SVG trail.
+ * Mobile: centered on the rail. Desktop: on path extrema, vertically with the title.
+ */
+.refuge-join-path__flower {
+  --refuge-join-flower: var(--rjp-flower);
+  position: absolute;
+  top: 0.85rem;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.refuge-join-path__petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: var(--refuge-join-flower, #d4a84b);
+  flex-shrink: 0;
+}
+
+.refuge-join-path__petal:nth-child(1) { transform: translate(0, -7.5px); }
+.refuge-join-path__petal:nth-child(2) { transform: rotate(72deg) translate(0, -7.5px); }
+.refuge-join-path__petal:nth-child(3) { transform: rotate(144deg) translate(0, -7.5px); }
+.refuge-join-path__petal:nth-child(4) { transform: rotate(216deg) translate(0, -7.5px); }
+.refuge-join-path__petal:nth-child(5) { transform: rotate(288deg) translate(0, -7.5px); }
+
+.refuge-join-path__flower-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: #f7f3e8;
+  box-shadow: 0 0 0 1px rgba(90, 70, 40, 0.12);
+  z-index: 1;
+}
+
+/*
+ * Leaves — blade base sits ON the dashed path (no separate stem;
+ * the path is the stem). transform-origin: 0 50% = path attachment.
+ */
+.refuge-join-path__rail-leaf {
+  position: absolute;
+  left: 50%;
+  width: 20px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  opacity: 1;
+  z-index: 1;
+  transform-origin: 0 50%;
+  line-height: 0;
+  overflow: visible;
+}
+
+.refuge-join-path__leaf-svg {
+  display: block;
+  width: 20px;
+  height: 16px;
+  overflow: visible;
+}
+
+/* Alternate left / right of the path. */
+.refuge-join-path__rail-leaf--a {
+  top: 28%;
+  transform: translate(0, -50%) scaleX(-1) rotate(26deg);
+}
+
+.refuge-join-path__rail-leaf--b {
+  top: 48%;
+  transform: translate(0, -50%) rotate(-28deg);
+}
+
+.refuge-join-path__rail-leaf--c {
+  top: 66%;
+  transform: translate(0, -50%) scaleX(-1) rotate(18deg);
+}
+
+.refuge-join-path__rail-leaf--d {
+  top: 84%;
+  transform: translate(0, -50%) rotate(-22deg);
+}
+
+.refuge-join-path__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  align-content: start;
+  min-width: 0;
+  width: 100%;
+  padding-bottom: clamp(28px, 6vh, 48px);
+}
+
+.refuge-join-path__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+}
+
+.refuge-join-path__heading {
+  margin: 0;
+  padding: 0;
+  color: var(--rjp-ink);
+  font-family: var(--refuge-display-font, "Zilla Slab", Georgia, serif);
+  font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.refuge-join-path__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.refuge-join-path__tag--slate {
+  background: #d9e0e8;
+  color: #4a5568;
+}
+
+.refuge-join-path__tag--coral {
+  background: #f0d4d0;
+  color: #8a4a42;
+}
+
+.refuge-join-path__tag--olive {
+  background: #dde5c8;
+  color: #55633a;
+}
+
+.refuge-join-path__tag--periwinkle {
+  background: #d6dceb;
+  color: #4a5678;
+}
+
+.refuge-join-path__desc {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--rjp-body);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.98rem, 0.92rem + 0.25vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.refuge-join-path__link {
+  margin-top: 2px;
+  color: var(--rjp-link) !important;
+  font-family: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: underline !important;
+  text-underline-offset: 0.18em;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.refuge-join-path__link:hover,
+.refuge-join-path__link:focus {
+  color: #16324a !important;
+  opacity: 0.9;
+}
+
+.refuge-join-path__link:focus-visible {
+  outline: 2px solid var(--refuge-yellow, #ffd100);
+  outline-offset: 3px;
+}
+
+.refuge-join-path__visual {
+  width: min(100%, 320px);
+  max-width: 100%;
+  margin: 0;
+}
+
+.refuge-join-path__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  background: transparent;
+}
+
+@media (max-width: 899px) {
+  .refuge-join-path__trail--desktop {
+    display: none !important;
+  }
+
+  .refuge-join-path__step {
+    min-height: min(86svh, 640px);
+    min-height: min(86vh, 640px);
+    padding-top: 8px;
+    scroll-margin-top: 12px;
+  }
+
+  .refuge-join-path__panel {
+    padding-bottom: clamp(40px, 8vh, 72px);
+  }
+
+  .refuge-join-path__step:not(.is-last) .refuge-join-path__rail-line {
+    bottom: -1.75rem;
+  }
+
+  .refuge-join-path__flower {
+    width: 28px;
+    height: 28px;
+  }
+
+  .refuge-join-path__petal {
+    width: 11.5px;
+    height: 11.5px;
+    margin: -5.75px 0 0 -5.75px;
+  }
+
+  .refuge-join-path__petal:nth-child(1) { transform: translate(0, -8px); }
+  .refuge-join-path__petal:nth-child(2) { transform: rotate(72deg) translate(0, -8px); }
+  .refuge-join-path__petal:nth-child(3) { transform: rotate(144deg) translate(0, -8px); }
+  .refuge-join-path__petal:nth-child(4) { transform: rotate(216deg) translate(0, -8px); }
+  .refuge-join-path__petal:nth-child(5) { transform: rotate(288deg) translate(0, -8px); }
+
+  .refuge-join-path__flower-center {
+    width: 8.5px;
+    height: 8.5px;
+    margin: -4.25px 0 0 -4.25px;
+  }
+
+  .refuge-join-path__rail-leaf--a { top: 26%; }
+  .refuge-join-path__rail-leaf--b { top: 44%; }
+  .refuge-join-path__rail-leaf--c { top: 62%; }
+  .refuge-join-path__rail-leaf--d { top: 80%; }
+
+  .refuge-join-path__visual {
+    width: min(100%, 340px);
+  }
+
+  .refuge-join-path__step.is-last {
+    min-height: 0;
+  }
+
+  .refuge-join-path__step.is-last .refuge-join-path__panel {
+    padding-bottom: 28px;
+  }
+}
+
+/*
+ * Desktop: restored S-curve (viewBox x 44 / 76 of 120).
+ * Flowers lock to those extrema; SVG leaves sit on the dash.
+ * HTML rail leaves hidden — desktop trail owns foliage.
+ */
+@media (min-width: 900px) {
+  .refuge-join-path {
+    padding-top: clamp(20px, 3vw, 40px);
+    padding-bottom: clamp(48px, 5vw, 72px);
+  }
+
+  .refuge-join-path__trail--desktop {
+    display: block;
+  }
+
+  .refuge-join-path__steps {
+    gap: clamp(56px, 5.5vw, 96px);
+    padding-bottom: 40px !important;
+  }
+
+  .refuge-join-path__step {
+    grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr);
+    gap: 0 8px;
+    min-height: 0;
+    padding: 0;
+    /* Top-align so the flower can share the title’s vertical position */
+    align-items: start;
+  }
+
+  .refuge-join-path__rail-line {
+    display: none;
+  }
+
+  .refuge-join-path__rail {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+  }
+
+  /* Leaves stay in the SVG trail; HTML flowers stay round on the path */
+  .refuge-join-path__rail-leaf {
+    display: none;
+  }
+
+  .refuge-join-path__flower {
+    display: block;
+    /* Optical center of the step title (heading line) */
+    top: 0.95rem;
+    width: 34px;
+    height: 34px;
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+  }
+
+  /*
+   * Fallback left% near title-height on the S-curve (JS join-path.js
+   * overrides with exact path sampling so top flowers stay on the dash).
+   */
+  .refuge-join-path__step--1 .refuge-join-path__flower {
+    left: 46%;
+  }
+
+  .refuge-join-path__step--2 .refuge-join-path__flower {
+    left: 58.5%;
+  }
+
+  .refuge-join-path__step--3 .refuge-join-path__flower {
+    left: 41%;
+  }
+
+  .refuge-join-path__step--4 .refuge-join-path__flower {
+    left: 61.5%;
+  }
+
+  .refuge-join-path__petal {
+    width: 13px;
+    height: 13px;
+    margin: -6.5px 0 0 -6.5px;
+  }
+
+  .refuge-join-path__petal:nth-child(1) { transform: translate(0, -9.5px); }
+  .refuge-join-path__petal:nth-child(2) { transform: rotate(72deg) translate(0, -9.5px); }
+  .refuge-join-path__petal:nth-child(3) { transform: rotate(144deg) translate(0, -9.5px); }
+  .refuge-join-path__petal:nth-child(4) { transform: rotate(216deg) translate(0, -9.5px); }
+  .refuge-join-path__petal:nth-child(5) { transform: rotate(288deg) translate(0, -9.5px); }
+
+  .refuge-join-path__flower-center {
+    width: 9px;
+    height: 9px;
+    margin: -4.5px 0 0 -4.5px;
+  }
+
+  .refuge-join-path__panel {
+    display: contents;
+    padding-bottom: 0;
+  }
+
+  .refuge-join-path__step--text-left .refuge-join-path__copy {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    text-align: left;
+    max-width: 22rem;
+    padding-right: 20px;
+    padding-top: 0.15rem;
+  }
+
+  .refuge-join-path__step--text-left .refuge-join-path__visual {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+    width: min(100%, 320px);
+    padding-left: 20px;
+  }
+
+  .refuge-join-path__step--text-right .refuge-join-path__copy {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+    text-align: left;
+    max-width: 22rem;
+    padding-left: 20px;
+    padding-top: 0.15rem;
+  }
+
+  .refuge-join-path__step--text-right .refuge-join-path__visual {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    width: min(100%, 320px);
+    padding-right: 20px;
+  }
+
+  .refuge-join-path__step--1 {
+    padding-top: 8px;
+  }
+
+  .refuge-join-path__step--4 {
+    padding-bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .refuge-join-path__step {
+    animation: refuge-join-fade 0.7s ease both;
+  }
+
+  .refuge-join-path__step--1 { animation-delay: 0.05s; }
+  .refuge-join-path__step--2 { animation-delay: 0.12s; }
+  .refuge-join-path__step--3 { animation-delay: 0.18s; }
+  .refuge-join-path__step--4 { animation-delay: 0.24s; }
+
+  .refuge-join-path__link {
+    transition: color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .refuge-join-path__link:hover {
+    transform: translateX(2px);
+  }
+
+  .refuge-join-path__art {
+    transition: transform 0.35s ease;
+  }
+
+  .refuge-join-path__step:hover .refuge-join-path__art {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes refuge-join-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.et_pb_code_inner:has(.refuge-join-path),
+.et_pb_module:has(.refuge-join-path),
+.et_pb_column:has(.refuge-join-path) {
+  overflow: visible !important;
+}

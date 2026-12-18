@@ -1,0 +1,431 @@
+/* Forminator forms — Refuge Outreach Services
+ *
+ * Scoped to .forminator-custom-form. Forminator also parks an open
+ * select list on <body>, so that portal uses Forminator’s own
+ * .forminator-select-dropdown-container--open class.
+ *
+ * !important beats Forminator’s per-form ID rules
+ * (#forminator-module-N), which otherwise win on color, border, and type.
+ */
+
+.forminator-ui.forminator-custom-form {
+  --rf-navy: var(--refuge-navy, #214463);
+  --rf-yellow: var(--refuge-yellow, #ffd100);
+  --rf-gray: var(--refuge-gray, #3a4654);
+  --rf-gold: #deae64;
+  --rf-blue: #22577a;
+  --rf-blue-hover: #1a4560;
+  --rf-line: #c5ced6;
+  --rf-line-hover: #8aa0b3;
+  --rf-fill: #ffffff;
+  --rf-fill-soft: #f7f4ec;
+  --rf-error: #b42318;
+  --rf-error-bg: #fdf2f0;
+  --rf-success: #168a45;
+  --rf-success-bg: #eef7f1;
+  --rf-radius: 10px;
+  --rf-font: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
+  --rf-heading: var(--et_global_heading_font, "Arvo"), Helvetica, Arial, sans-serif;
+  color: var(--rf-gray);
+  font-family: var(--rf-font);
+}
+
+.forminator-ui.forminator-custom-form,
+.forminator-ui.forminator-custom-form *,
+.forminator-ui.forminator-custom-form *::before,
+.forminator-ui.forminator-custom-form *::after {
+  box-sizing: border-box;
+}
+
+/* Labels */
+.forminator-ui.forminator-custom-form .forminator-label {
+  display: block !important;
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  color: var(--rf-navy) !important;
+  font-family: var(--rf-font) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.01em;
+}
+
+.forminator-ui.forminator-custom-form .forminator-label .forminator-required {
+  color: var(--rf-error) !important;
+  font-weight: 700 !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-description,
+.forminator-ui.forminator-custom-form .forminator-description p,
+.forminator-ui.forminator-custom-form .forminator-description span {
+  color: var(--rf-gray) !important;
+  font-family: var(--rf-font) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-label + .forminator-description {
+  margin: 0 0 8px !important;
+}
+
+/* Shared field chrome */
+.forminator-ui.forminator-custom-form .forminator-input,
+.forminator-ui.forminator-custom-form .forminator-textarea,
+.forminator-ui.forminator-custom-form select.forminator-select--field,
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection--single,
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection--multiple {
+  width: 100% !important;
+  min-height: 48px;
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  border: 1.5px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius) !important;
+  background-color: var(--rf-fill) !important;
+  background-image: none !important;
+  color: var(--rf-navy) !important;
+  font-family: var(--rf-font) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.forminator-ui.forminator-custom-form .forminator-textarea {
+  min-height: var(--forminator-textarea-min-height, 140px) !important;
+  padding: 12px 14px !important;
+  resize: vertical;
+}
+
+.forminator-ui.forminator-custom-form .forminator-input::placeholder,
+.forminator-ui.forminator-custom-form .forminator-textarea::placeholder {
+  color: #7b8794 !important;
+  opacity: 1 !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-input:hover,
+.forminator-ui.forminator-custom-form .forminator-textarea:hover,
+.forminator-ui.forminator-custom-form select.forminator-select--field:hover,
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection--single:hover,
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection--multiple:hover {
+  border-color: var(--rf-line-hover) !important;
+  background-color: var(--rf-fill) !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-input:focus,
+.forminator-ui.forminator-custom-form .forminator-input:focus-visible,
+.forminator-ui.forminator-custom-form .forminator-textarea:focus,
+.forminator-ui.forminator-custom-form .forminator-textarea:focus-visible,
+.forminator-ui.forminator-custom-form select.forminator-select--field:focus,
+.forminator-ui.forminator-custom-form select.forminator-select--field:focus-visible,
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection--single:focus,
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select.select2-container--open .selection .select2-selection--single,
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection--multiple:focus,
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select.select2-container--open .selection .select2-selection--multiple {
+  border-color: var(--rf-navy) !important;
+  background-color: var(--rf-fill) !important;
+  box-shadow: 0 0 0 3px rgba(255, 209, 0, 0.55) !important;
+  outline: 2px solid var(--rf-yellow) !important;
+  outline-offset: 1px !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-input:disabled,
+.forminator-ui.forminator-custom-form .forminator-textarea:disabled,
+.forminator-ui.forminator-custom-form select.forminator-select--field:disabled {
+  border-style: solid !important;
+  background-color: #f3f5f7 !important;
+  color: #6b7785 !important;
+  cursor: not-allowed;
+}
+
+/* Native select chevron */
+.forminator-ui.forminator-custom-form select.forminator-select--field,
+.forminator-ui.forminator-custom-form select.forminator-select2 {
+  padding-right: 40px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6.2L8 10.2L12 6.2' stroke='%23214463' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+  background-size: 16px 16px !important;
+}
+
+/* Select2 closed control */
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select {
+  width: 100% !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection--single,
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection--multiple {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 48px !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection__rendered {
+  color: var(--rf-navy) !important;
+  font-family: var(--rf-font) !important;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  padding: 0 !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection__placeholder {
+  color: #7b8794 !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection__arrow {
+  color: var(--rf-navy) !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection--multiple .select2-selection__choice {
+  background: var(--rf-navy) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+}
+
+/* Open select list lives on body */
+.forminator-select.forminator-select-dropdown-container--open .forminator-select-dropdown {
+  border: 1.5px solid #c5ced6 !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  box-shadow: 0 10px 28px -16px rgba(33, 68, 99, 0.45) !important;
+  overflow: hidden;
+  font-family: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
+}
+
+.forminator-select.forminator-select-dropdown-container--open .forminator-select-dropdown .select2-results__option {
+  color: #214463 !important;
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+  padding: 10px 14px !important;
+}
+
+.forminator-select.forminator-select-dropdown-container--open .forminator-select-dropdown .select2-results__option--highlighted,
+.forminator-select.forminator-select-dropdown-container--open .forminator-select-dropdown .select2-results__option:hover {
+  background: #fff6cc !important;
+  color: #214463 !important;
+}
+
+.forminator-select.forminator-select-dropdown-container--open .forminator-select-dropdown .select2-results__option--selected,
+.forminator-select.forminator-select-dropdown-container--open .forminator-select-dropdown .select2-results__option[aria-selected="true"] {
+  background: #214463 !important;
+  color: #fff !important;
+}
+
+.forminator-select.forminator-select-dropdown-container--open .forminator-select-dropdown .select2-search input {
+  border: 1.5px solid #c5ced6 !important;
+  border-radius: 8px !important;
+  color: #214463 !important;
+  font-size: 15px !important;
+}
+
+/* Phone field */
+.forminator-ui.forminator-custom-form .iti,
+.forminator-ui.forminator-custom-form .forminator-iti-input {
+  width: 100%;
+}
+
+.forminator-ui.forminator-custom-form .iti__selected-flag,
+.forminator-ui.forminator-custom-form .iti__flag-container {
+  border-radius: var(--rf-radius) 0 0 var(--rf-radius);
+}
+
+/* Checkboxes and radios */
+.forminator-ui.forminator-custom-form .forminator-checkbox,
+.forminator-ui.forminator-custom-form .forminator-radio,
+.forminator-ui.forminator-custom-form .forminator-checkbox__label,
+.forminator-ui.forminator-custom-form .forminator-radio__label {
+  color: var(--rf-gray) !important;
+  font-family: var(--rf-font) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-checkbox .forminator-checkbox-box,
+.forminator-ui.forminator-custom-form .forminator-radio .forminator-radio-bullet {
+  border: 1.5px solid var(--rf-line) !important;
+  background-color: #fff !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-checkbox .forminator-checkbox-box:hover,
+.forminator-ui.forminator-custom-form .forminator-radio .forminator-radio-bullet:hover,
+.forminator-ui.forminator-custom-form .forminator-checkbox input:checked + .forminator-checkbox-box,
+.forminator-ui.forminator-custom-form .forminator-radio input:checked + .forminator-radio-bullet {
+  border-color: var(--rf-navy) !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-radio .forminator-radio-bullet:before {
+  background-color: var(--rf-navy) !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-checkbox .forminator-checkbox-box {
+  color: var(--rf-navy) !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-checkbox input:focus-visible + .forminator-checkbox-box,
+.forminator-ui.forminator-custom-form .forminator-radio input:focus-visible + .forminator-radio-bullet {
+  outline: 2px solid var(--rf-yellow) !important;
+  outline-offset: 2px !important;
+}
+
+/* Submit — same pill as the yellow Get Involved button */
+.forminator-ui.forminator-custom-form .forminator-button,
+.forminator-ui.forminator-custom-form .forminator-button-submit {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 48px !important;
+  margin: 4px 0 0 !important;
+  padding: 12px 40px !important;
+  border: 0 !important;
+  border-radius: 100px !important;
+  background: var(--rf-yellow) !important;
+  background-image: none !important;
+  color: var(--rf-blue) !important;
+  font-family: var(--rf-font) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.forminator-ui.forminator-custom-form .forminator-button:hover,
+.forminator-ui.forminator-custom-form .forminator-button-submit:hover {
+  background: #f0c400 !important;
+  color: var(--rf-blue-hover) !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-button:focus,
+.forminator-ui.forminator-custom-form .forminator-button-submit:focus,
+.forminator-ui.forminator-custom-form .forminator-button:focus-visible,
+.forminator-ui.forminator-custom-form .forminator-button-submit:focus-visible {
+  outline: 2px solid var(--rf-navy) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 4px rgba(255, 209, 0, 0.7) !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-button:active,
+.forminator-ui.forminator-custom-form .forminator-button-submit:active {
+  transform: translateY(1px);
+}
+
+.forminator-ui.forminator-custom-form .forminator-button[disabled],
+.forminator-ui.forminator-custom-form .forminator-button-submit[disabled] {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Field errors */
+.forminator-ui.forminator-custom-form .forminator-has_error .forminator-input,
+.forminator-ui.forminator-custom-form .forminator-has_error .forminator-textarea,
+.forminator-ui.forminator-custom-form .forminator-has_error select.forminator-select--field,
+.forminator-ui.forminator-custom-form .forminator-field.forminator-has_error .forminator-select2 + .forminator-select .selection .select2-selection--single,
+.forminator-ui.forminator-custom-form .forminator-field.forminator-has_error .forminator-select2 + .forminator-select .selection .select2-selection--multiple,
+.forminator-ui.forminator-custom-form .forminator-has_error .forminator-checkbox .forminator-checkbox-box,
+.forminator-ui.forminator-custom-form .forminator-has_error .forminator-radio .forminator-radio-bullet {
+  border-color: var(--rf-error) !important;
+  background-color: #fff !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-error-message {
+  margin: 8px 0 0 !important;
+  padding: 8px 12px !important;
+  border: 0 !important;
+  border-left: 3px solid var(--rf-error) !important;
+  border-radius: 0 8px 8px 0 !important;
+  background: var(--rf-error-bg) !important;
+  color: var(--rf-error) !important;
+  font-family: var(--rf-font) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  box-shadow: none !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-has_error .forminator-error-message {
+  display: block !important;
+}
+
+/* Form response: error, loading, success */
+.forminator-ui.forminator-custom-form .forminator-response-message {
+  margin: 0 0 20px !important;
+  padding: 14px 16px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  font-family: var(--rf-font) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  box-shadow: none !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-response-message p {
+  margin: 0 !important;
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-response-message.forminator-error,
+.forminator-ui.forminator-custom-form .forminator-response-message.forminator-error:hover,
+.forminator-ui.forminator-custom-form .forminator-response-message.forminator-error:focus {
+  background: var(--rf-error-bg) !important;
+  color: var(--rf-error) !important;
+  box-shadow: inset 4px 0 0 0 var(--rf-error) !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-response-message.forminator-success,
+.forminator-ui.forminator-custom-form .forminator-response-message.forminator-success:hover,
+.forminator-ui.forminator-custom-form .forminator-response-message.forminator-success:focus {
+  background: var(--rf-success-bg) !important;
+  color: var(--rf-navy) !important;
+  box-shadow: inset 4px 0 0 0 var(--rf-success) !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-response-message.forminator-loading {
+  background: var(--rf-fill-soft) !important;
+  color: var(--rf-navy) !important;
+  box-shadow: inset 4px 0 0 0 var(--rf-gold) !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-response-message[aria-hidden="true"] {
+  display: none !important;
+}
+
+.forminator-ui.forminator-custom-form .forminator-title {
+  color: var(--rf-navy) !important;
+  font-family: var(--rf-heading) !important;
+}
+
+@media (max-width: 767px) {
+  .forminator-ui.forminator-custom-form .forminator-label {
+    font-size: 14px !important;
+  }
+
+  .forminator-ui.forminator-custom-form .forminator-input,
+  .forminator-ui.forminator-custom-form .forminator-textarea,
+  .forminator-ui.forminator-custom-form select.forminator-select--field,
+  .forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection--single,
+  .forminator-ui.forminator-custom-form .forminator-select2 + .forminator-select .selection .select2-selection--multiple {
+    min-height: 46px;
+    padding: 11px 12px !important;
+    font-size: 16px !important;
+  }
+
+  .forminator-ui.forminator-custom-form .forminator-button,
+  .forminator-ui.forminator-custom-form .forminator-button-submit {
+    width: 100% !important;
+    padding: 13px 24px !important;
+  }
+}
