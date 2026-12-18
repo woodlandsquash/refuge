@@ -159,7 +159,8 @@ function refuge_customizer_our_programs_illustration($theme) {
     $src = REFUGE_CUSTOMIZER_URL . 'assets/img/' . $file;
     $alt = '';
 
-    return '<img class="refuge-programs__art" src="' . esc_url($src) . '" alt="' . esc_attr($alt) . '" width="1024" height="1024" loading="lazy" decoding="async">';
+    // Eager: Close the Gap collapses page height on scroll, so lazy images often never fetch.
+    return '<img class="refuge-programs__art" src="' . esc_url($src) . '" alt="' . esc_attr($alt) . '" width="1024" height="1024" loading="eager" decoding="async">';
 }
 
 /**
