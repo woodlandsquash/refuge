@@ -386,6 +386,28 @@ function refuge_customizer_section_title_delete($slugs) {
 }
 
 /**
+ * The shared marker underline: one filled outline that doubles back.
+ *
+ * Width stretches with the word. Height stays fixed, so the stroke does not fatten.
+ *
+ * @param string $class SVG class.
+ * @param string $fill  CSS color for the fill.
+ */
+function refuge_customizer_marker_underline_svg($class, $fill) {
+    return '<svg class="' . esc_attr($class) . '" viewBox="0 0 760 95" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+        . '<path fill="' . esc_attr($fill) . '" d="M0 43'
+        . ' Q3 39 22 35 C261 -2 501 -10 740 13'
+        . ' C754 15 760 17 760 24 Q760 32 744 33'
+        . ' C598 44 451 46 300 69'
+        . ' C398 68 491 71 584 91 Q594 95 583 95'
+        . ' C457 80 335 81 212 88'
+        . ' Q196 88 196 79 Q196 72 210 69'
+        . ' C362 39 513 31 673 23'
+        . ' C451 8 236 17 22 46 Q5 47 0 43Z"/>'
+        . '</svg>';
+}
+
+/**
  * Turn {{WORD}} markers into hand-drawn underline spans.
  *
  * @param string $text            Title with optional {{underline}} markers.
@@ -403,18 +425,7 @@ function refuge_customizer_section_title_html($text, $underline_color = '#deae64
     }
 
     $html = '';
-    // One filled outline keeps the tapered tips and both turns connected at any title width.
-    $underline = '<svg class="refuge-section-title__underline" viewBox="0 0 760 95" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
-        . '<path fill="' . esc_attr($underline_color) . '" d="M0 43'
-        . ' Q3 39 22 35 C261 -2 501 -10 740 13'
-        . ' C754 15 760 17 760 24 Q760 32 744 33'
-        . ' C598 44 451 46 300 69'
-        . ' C398 68 491 71 584 91 Q594 95 583 95'
-        . ' C457 80 335 81 212 88'
-        . ' Q196 88 196 79 Q196 72 210 69'
-        . ' C362 39 513 31 673 23'
-        . ' C451 8 236 17 22 46 Q5 47 0 43Z"/>'
-        . '</svg>';
+    $underline = refuge_customizer_marker_underline_svg('refuge-section-title__underline', $underline_color);
 
     foreach ($parts as $index => $part) {
         if ($part === '') {
