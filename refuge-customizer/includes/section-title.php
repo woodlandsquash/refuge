@@ -403,8 +403,24 @@ function refuge_customizer_section_title_html($text, $underline_color = '#d4a84b
     }
 
     $html = '';
-    // Single organic brushstroke / swash (mask + color) — not double thin waves.
-    $underline = '<span class="refuge-section-title__underline" style="background-color:' . esc_attr($underline_color) . '" aria-hidden="true"></span>';
+    /*
+     * Solid filled brushstroke silhouette (one continuous SVG path):
+     * thick mid, pointed ends, slight lift — no shreds / gaps / blur.
+     */
+    $underline = '<svg class="refuge-section-title__underline" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+        . '<path fill="' . esc_attr($underline_color) . '" d="'
+        . 'M2.8 9.6 '
+        . 'C 14 8.2, 28 5.8, 46 6.4 '
+        . 'C 68 7.1, 88 4.9, 110 5.8 '
+        . 'C 132 6.7, 154 4.8, 176 6.2 '
+        . 'C 186 6.9, 194 7.4, 197.2 8.2 '
+        . 'C 198.4 8.6, 198.2 9.2, 196.8 9.6 '
+        . 'C 186 11.2, 164 12.4, 140 11.2 '
+        . 'C 118 10.1, 96 12.6, 74 11.6 '
+        . 'C 52 10.6, 30 12.4, 14 11.4 '
+        . 'C 8 11.0, 4.2 10.4, 2.8 9.6 Z'
+        . '"/>'
+        . '</svg>';
 
     foreach ($parts as $index => $part) {
         if ($part === '') {

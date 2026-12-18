@@ -49,31 +49,25 @@
 .refuge-section-title__marked {
   position: relative;
   display: inline-block;
-  padding-bottom: 0.26em;
+  padding-bottom: 0.24em;
   white-space: nowrap;
 }
 
-/* Single tapered brushstroke — sharper + thinner than 2.9.11. */
+/* Solid filled brushstroke SVG — thin continuous silhouette, no shredding. */
 .refuge-section-title__underline {
   position: absolute;
-  left: -5%;
-  right: -5%;
-  bottom: 0.05em;
-  width: 110%;
+  left: -4%;
+  right: -4%;
+  bottom: 0.04em;
+  width: 108%;
   height: 0.22em;
   overflow: visible;
   pointer-events: none;
-  background-color: var(--refuge-st-underline, #d4a84b);
-  -webkit-mask-image: url("../img/section-title-underline.png");
-  mask-image: url("../img/section-title-underline.png");
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  /* Prefer crisp mask edges when the browser can */
-  image-rendering: -webkit-optimize-contrast;
+  display: block;
+}
+
+.refuge-section-title__underline path {
+  shape-rendering: geometricPrecision;
 }
 
 .refuge-section-title__stars,
@@ -123,10 +117,10 @@
   }
 
   .refuge-section-title__underline {
-    transform-origin: 20% 50%;
-    transform: scaleX(0.2);
+    transform-origin: 18% 50%;
+    transform: scaleX(0.18);
     opacity: 0;
-    animation: refuge-st-brush 0.75s cubic-bezier(0.22, 0.8, 0.3, 1) forwards 0.12s;
+    animation: refuge-st-brush 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) forwards 0.12s;
   }
 }
 
