@@ -420,7 +420,7 @@ function refuge_customizer_render_section_title_edit_screen($action) {
     echo '<input type="number" min="18" max="96" step="1" id="refuge-st-size" name="' . esc_attr($base . '[font_size]') . '" value="' . esc_attr($title['font_size']) . '"></p>';
 
     echo '<p style="margin:12px 0 0"><label for="refuge-st-underline"><strong>Underline color</strong></label><br>';
-    echo '<input type="text" class="regular-text" id="refuge-st-underline" name="' . esc_attr($base . '[underline_color]') . '" value="' . esc_attr($title['underline_color']) . '" placeholder="#d4a84b"></p>';
+    echo '<input type="text" class="regular-text" id="refuge-st-underline" name="' . esc_attr($base . '[underline_color]') . '" value="' . esc_attr($title['underline_color']) . '" placeholder="#deae64"></p>';
 
     echo '<p><label for="refuge-st-stars">';
     echo '<input type="checkbox" id="refuge-st-stars" name="' . esc_attr($base . '[show_stars]') . '" value="1"' . checked(!empty($title['show_stars']), true, false) . '> ';

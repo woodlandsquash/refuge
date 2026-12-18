@@ -6,7 +6,7 @@
   --refuge-st-color: #1f2a44;
   --refuge-st-size: 48px;
   --refuge-st-font: var(--refuge-display-font, "Zilla Slab", Georgia, serif);
-  --refuge-st-underline: #d4a84b;
+  --refuge-st-underline: #deae64;
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
@@ -53,25 +53,20 @@
   white-space: nowrap;
 }
 
-/* YOU double-wave brush — solid gold strokes, thin organic silhouette. */
+/* Stretch the filled outline only across the word; its thickness follows the type. */
 .refuge-section-title__underline {
   position: absolute;
   left: 0;
-  right: 0;
-  bottom: 0.02em;
+  top: 1.05em;
   width: 100%;
-  height: 0.34em;
+  height: 0.24em;
   overflow: visible;
   pointer-events: none;
   display: block;
 }
 
-.refuge-section-title__brush {
-  shape-rendering: geometricPrecision;
-}
-
-.refuge-section-title__brush--short {
-  opacity: 0.95;
+.refuge-section-title__marked--deep .refuge-section-title__underline {
+  top: 1.24em;
 }
 
 .refuge-section-title__stars,
