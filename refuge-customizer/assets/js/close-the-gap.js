@@ -138,13 +138,16 @@
       return width;
     }
 
-    function scrollByDelta(delta) {
-      if (Math.abs(delta) < 0.5) return;
+    function commitScroll(y) {
       var html = document.documentElement;
-      var previous = html.style.scrollBehavior;
+      var max = Math.max(0, (html.scrollHeight || 0) - window.innerHeight);
+      if (y > max) y = max;
+      if (y < 0) y = 0;
+      var prevBehavior = html.style.scrollBehavior;
       html.style.scrollBehavior = "auto";
-      window.scrollTo(0, scrollY() + delta);
-      html.style.scrollBehavior = previous;
+      window.scrollTo(0, y);
+      if (document.scrollingElement) document.scrollingElement.scrollTop = y;
+      html.style.scrollBehavior = prevBehavior;
     }
 
     function captureSizes() {
@@ -335,12 +338,26 @@
         else layoutMobile(1);
         return;
       }
-      var boxH = Math.ceil(bar.getBoundingClientRect().bottom - origin.top);
+      var boxH = Math.ceil(bar.getBoundingClientRect().bottom - stage.getBoundingClientRect().top);
       if (boxH < 40) return;
       finalLocked = true;
       document.documentElement.style.overflowAnchor = "none";
+      document.body.style.overflowAnchor = "none";
       root.classList.add("is-held");
       root.classList.remove("is-settling");
+      // Park the scroll while the track is still tall. WebKit jumps about
+      // two screens when this track shrinks, then ignores scrollTo and
+      // lands at the top of the page. Moving first keeps the ring put.
+      var ringWithin = ring.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+      var ringTarget = ringBefore - stickyBefore;
+      if (stickyBefore >= -0.2 || stickyBefore <= -window.innerHeight) ringTarget = ringBefore;
+      var sectionDoc = root.getBoundingClientRect().top + scrollY();
+      commitScroll(sectionDoc + ringWithin - ringTarget);
+      var drift = ring.getBoundingClientRect().top - ringTarget;
+      if (Math.abs(drift) > 0.5) commitScroll(scrollY() + drift);
+      if (gutter > 0 && window.innerWidth - document.documentElement.clientWidth < gutter - 0.5) {
+        document.documentElement.style.overflowY = "scroll";
+      }
       sticky.style.position = "relative";
       sticky.style.top = "0px";
       sticky.style.height = boxH + "px";
@@ -351,34 +368,33 @@
         track.style.height = boxH + "px";
         track.style.transition = "none";
       }
-      if (gutter > 0 && window.innerWidth - document.documentElement.clientWidth < gutter - 0.5) {
-        document.documentElement.style.overflowY = "scroll";
-      }
-      var html = document.documentElement;
-      var previous = html.style.scrollBehavior;
-      html.style.scrollBehavior = "auto";
-      var ringTarget = ringBefore;
-      if (stickyBefore < -0.2 && stickyBefore > -window.innerHeight) ringTarget = ringBefore - stickyBefore;
-      var guard;
-      for (guard = 0; guard < 8; guard++) {
-        var drift = ring.getBoundingClientRect().top - ringTarget;
-        if (Math.abs(drift) <= 0.2) break;
-        var y0 = scrollY();
-        window.scrollTo(0, y0 + drift);
-        if (Math.abs(scrollY() - y0) < 0.01) break;
-      }
-      html.style.scrollBehavior = previous;
       root.setAttribute("data-ros-settled", "1");
-      // The browser can round the scroll after paint. Nudge a sub-pixel
-      // residual once, and ignore a real later scroll.
-      window.requestAnimationFrame(function () {
+      // A toolbar show can move content above this section. Nudge the ring
+      // back if that shift is small. A later touch or wheel means the person
+      // is scrolling on purpose.
+      var armed = true;
+      function disarm() { armed = false; }
+      window.addEventListener("touchstart", disarm, { passive: true });
+      window.addEventListener("wheel", disarm, { passive: true });
+      function nudge() {
+        if (!armed) return;
         var left = ring.getBoundingClientRect().top - ringTarget;
-        if (Math.abs(left) <= 0.5 || Math.abs(left) > 3) return;
-        var behavior = html.style.scrollBehavior;
-        html.style.scrollBehavior = "auto";
-        window.scrollTo(0, scrollY() + left);
-        html.style.scrollBehavior = behavior;
-      });
+        if (Math.abs(left) > 0.5 && Math.abs(left) < 220) commitScroll(scrollY() + left);
+      }
+      function nudgeSoon() {
+        nudge();
+        window.requestAnimationFrame(nudge);
+      }
+      window.requestAnimationFrame(nudge);
+      window.addEventListener("resize", nudgeSoon);
+      if (window.visualViewport) window.visualViewport.addEventListener("resize", nudgeSoon);
+      window.setTimeout(function () {
+        armed = false;
+        window.removeEventListener("touchstart", disarm);
+        window.removeEventListener("wheel", disarm);
+        window.removeEventListener("resize", nudgeSoon);
+        if (window.visualViewport) window.visualViewport.removeEventListener("resize", nudgeSoon);
+      }, 800);
     }
 
     function syncLockedGaps() {
