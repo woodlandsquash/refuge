@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Refuge Customizer
- * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title], Close the Gap with [close_the_gap_animation], Our Programs with [refuge_our_programs], section titles with [refuge_section_title_{slug}], and the join path with [refuge_join_path].
- * Version:           2.9.19
+ * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title], Close the Gap with [close_the_gap_animation], Our Programs with [refuge_our_programs], section titles with [refuge_section_title_{slug}], and the join path with [refuge_join_path]. Forminator forms pick up the site styles automatically.
+ * Version:           2.9.20
  * Author:            Refuge Outreach Services
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('REFUGE_CUSTOMIZER_VERSION', '2.9.19');
+define('REFUGE_CUSTOMIZER_VERSION', '2.9.20');
 define('REFUGE_CUSTOMIZER_FILE', __FILE__);
 define('REFUGE_CUSTOMIZER_URL', plugin_dir_url(__FILE__));
 define('REFUGE_CUSTOMIZER_PATH', plugin_dir_path(__FILE__));
@@ -94,6 +94,15 @@ function refuge_customizer_register_assets() {
         );
     }
 
+    if (!wp_style_is('refuge-customizer-forminator', 'registered')) {
+        wp_register_style(
+            'refuge-customizer-forminator',
+            REFUGE_CUSTOMIZER_URL . 'assets/css/forminator.css',
+            array('refuge-customizer-tokens'),
+            REFUGE_CUSTOMIZER_VERSION
+        );
+    }
+
     if (!wp_script_is('refuge-customizer-join-path', 'registered')) {
         wp_register_script(
             'refuge-customizer-join-path',
@@ -131,6 +140,42 @@ function refuge_customizer_enqueue_join_path_assets() {
     wp_enqueue_style('refuge-customizer-join-path');
     wp_enqueue_script('refuge-customizer-join-path');
 }
+
+/**
+ * Forminator is active on this site (plugin loaded or listed as active).
+ */
+function refuge_customizer_forminator_present() {
+    if (defined('FORMINATOR_VERSION') || class_exists('Forminator', false)) {
+        return true;
+    }
+
+    $plugins = (array) get_option('active_plugins', array());
+    if (is_multisite()) {
+        $network = get_site_option('active_sitewide_plugins', array());
+        if (is_array($network)) {
+            $plugins = array_merge($plugins, array_keys($network));
+        }
+    }
+
+    foreach ($plugins as $plugin) {
+        if (is_string($plugin) && false !== strpos($plugin, 'forminator')) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function refuge_customizer_enqueue_forminator_assets() {
+    if (is_admin() || !refuge_customizer_forminator_present()) {
+        return;
+    }
+
+    refuge_customizer_register_assets();
+    wp_enqueue_style('refuge-customizer-tokens');
+    wp_enqueue_style('refuge-customizer-forminator');
+}
+add_action('wp_enqueue_scripts', 'refuge_customizer_enqueue_forminator_assets', 99);
 
 /**
  * @param mixed  $content Post or layout content.
@@ -192,6 +237,7 @@ function refuge_customizer_print_late_style() {
         'refuge-customizer-our-programs',
         'refuge-customizer-section-title',
         'refuge-customizer-join-path',
+        'refuge-customizer-forminator',
     );
     foreach ($handles as $handle) {
         if (wp_style_is($handle, 'enqueued') && !wp_style_is($handle, 'done')) {

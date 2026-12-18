@@ -1,6 +1,6 @@
 # Refuge Customizer
 
-WordPress plugin for Refuge Outreach Services. It holds interactive pieces: Close the Gap Animation, the hero title, Our Programs cards, reusable section titles, and the Join Path how-you-can-help section.
+WordPress plugin for Refuge Outreach Services. It holds interactive pieces: Close the Gap Animation, the hero title, Our Programs cards, reusable section titles, and the Join Path how-you-can-help section. When Forminator is active, its forms use the same navy, yellow, and type as the rest of the site.
 
 The published page always shows each piece. In the WordPress editor and the Divi builder, Close the Gap shows a short placeholder unless you turn its preview on. The hero title, Our Programs, Section Title, and Join Path show in the editor by default.
 
@@ -46,6 +46,7 @@ For the winding how-you-can-help path, use:
 ```
 
 9. Save the page. If cache is on, purge it and hard-refresh the live page. If Refuge Customizer is already active, you do not need to activate it again. Leave Divi’s sticky option off on the Code module that holds the Close the Gap shortcode. Divi sticky fights the plugin’s own sticky scroll.
+10. Forminator forms, including the Contact page form, use the Refuge field and button styles when this plugin and Forminator are both active. No shortcode is required. After a deploy, purge cache and hard-refresh. If a form still looks like the Forminator default, confirm Refuge Customizer is active. The stylesheet is `assets/css/forminator.css`. If a cache or another stylesheet still wins, paste those rules in **Divi → Theme Options → Custom CSS**, or in the form’s Forminator Appearance custom CSS, and keep every selector under `.forminator-custom-form`.
 
 On the last part of the scroll the circle slides left and gets smaller, and the brown stats bar rises toward it. On a wide screen that rest has 40px above the circle and 40px between the circle and the bar. The next section stays flush under the bar. On a phone the circle, the closing text, and the stats bar close into a short stack, and the page keeps scrolling. Finishing that stack keeps the last painted frame in place, so the circle and the bar do not shift and the page does not jump down to the next sections. After that ending has played once, scrolling does not replay it. To turn the lock off, set `LOCK_FINAL_FRAME` to `false` at the top of `assets/js/close-the-gap.js`, deploy that file, purge cache, and refresh.
 
