@@ -201,7 +201,12 @@
     display: block;
     width: 1.75rem;
     height: 1.75rem;
-    color: var(--ros-gold);
+    color: #fff;
+  }
+
+  .ros-scroll-story .ros-circle-slide .ros-slide-icon {
+    width: clamp(4.15rem, 19.5cqi, 6.1rem);
+    height: clamp(4.15rem, 19.5cqi, 6.1rem);
   }
 
   .ros-scroll-story .ros-slide-icon svg {
@@ -326,17 +331,18 @@
     left: 0;
     right: 0;
     bottom: 0;
-    min-height: 108px;
-    padding: 14px clamp(12px, 4vw, 48px) calc(14px + env(safe-area-inset-bottom, 0px));
+    min-height: 0;
+    padding: 14px clamp(12px, 4vw, 48px);
     background: var(--ros-brown);
   }
 
   .ros-scroll-story .ros-bottom-stats-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
     gap: 8px;
     list-style: none;
-    min-height: 76px;
+    min-height: 0;
   }
 
   .ros-scroll-story .ros-stat {
@@ -369,8 +375,9 @@
   }
 
   .ros-scroll-story .ros-stat .ros-slide-icon {
-    width: 1.45rem;
-    height: 1.45rem;
+    width: 1.7rem;
+    height: 1.7rem;
+    color: #fff;
   }
 
   .ros-scroll-story .ros-stat-num {
@@ -412,6 +419,16 @@
       width: min(46vw, 22dvh, 180px);
     }
 
+    .ros-scroll-story .ros-circle-slide .ros-slide-icon {
+      width: clamp(3.35rem, 18.5cqi, 4.55rem);
+      height: clamp(3.35rem, 18.5cqi, 4.55rem);
+    }
+
+    .ros-scroll-story .ros-stat .ros-slide-icon {
+      width: 1.55rem;
+      height: 1.55rem;
+    }
+
     .ros-scroll-story .ros-narrative,
     .ros-scroll-story .ros-story-stage.is-split .ros-narrative {
       top: auto;
@@ -435,6 +452,23 @@
     .ros-scroll-story a.ros-narrative-cta {
       width: 100%;
       max-width: 100%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .ros-scroll-story .ros-circle-slide {
+      gap: 0.18rem;
+      padding: 14%;
+    }
+
+    .ros-scroll-story .ros-circle-slide .ros-slide-icon {
+      width: clamp(2.85rem, 17.5cqi, 3.45rem);
+      height: clamp(2.85rem, 17.5cqi, 3.45rem);
+    }
+
+    .ros-scroll-story .ros-stat .ros-slide-icon {
+      width: 1.35rem;
+      height: 1.35rem;
     }
   }
 
@@ -475,11 +509,16 @@
 
     .ros-scroll-story .ros-bottom-stats-bar {
       min-height: 0;
-      padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+      padding: 6px 10px;
     }
 
     .ros-scroll-story .ros-bottom-stats-list {
-      min-height: 52px;
+      min-height: 0;
+    }
+
+    .ros-scroll-story .ros-circle-slide .ros-slide-icon {
+      width: 2.15rem;
+      height: 2.15rem;
     }
 
     .ros-scroll-story .ros-stat .ros-slide-icon {
@@ -648,6 +687,11 @@
     .ros-scroll-story .ros-ring-wrap {
       width: min(70vw, 280px);
       transition: none;
+    }
+
+    .ros-scroll-story .ros-circle-slide .ros-slide-icon {
+      width: clamp(2.6rem, 16cqi, 3.4rem);
+      height: clamp(2.6rem, 16cqi, 3.4rem);
     }
 
     .ros-scroll-story .ros-circle-slide {

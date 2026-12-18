@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Refuge Customizer
  * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title], Close the Gap with [close_the_gap_animation], Our Programs with [refuge_our_programs], section titles with [refuge_section_title_{slug}], and the join path with [refuge_join_path]. Forminator forms pick up the site styles automatically.
- * Version:           2.9.20
+ * Version:           2.9.21
  * Author:            Refuge Outreach Services
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('REFUGE_CUSTOMIZER_VERSION', '2.9.20');
+define('REFUGE_CUSTOMIZER_VERSION', '2.9.21');
 define('REFUGE_CUSTOMIZER_FILE', __FILE__);
 define('REFUGE_CUSTOMIZER_URL', plugin_dir_url(__FILE__));
 define('REFUGE_CUSTOMIZER_PATH', plugin_dir_path(__FILE__));
@@ -420,6 +420,27 @@ function refuge_customizer_seed_options() {
             update_option('refuge_customizer_close_the_gap', $gap);
         }
         add_option('refuge_customizer_stage_title_2916', '1');
+    }
+
+    // 2.9.21: circle labels use the same title case as the opening slides, with no trailing period.
+    // Only replace the old default wording.
+    if (get_option('refuge_customizer_circle_case_2921', null) === null) {
+        $gap = get_option('refuge_customizer_close_the_gap', null);
+        if (is_array($gap) && isset($gap['beats']) && is_array($gap['beats'])) {
+            $changed_gap = false;
+            if (isset($gap['beats'][3]['label']) && $gap['beats'][3]['label'] === 'of our community supported') {
+                $gap['beats'][3]['label'] = 'Of Our Community Supported';
+                $changed_gap = true;
+            }
+            if (isset($gap['beats'][5]['label']) && $gap['beats'][5]['label'] === 'live below the poverty line.') {
+                $gap['beats'][5]['label'] = 'Live Below The Poverty Line';
+                $changed_gap = true;
+            }
+            if ($changed_gap) {
+                update_option('refuge_customizer_close_the_gap', $gap);
+            }
+        }
+        add_option('refuge_customizer_circle_case_2921', '1');
     }
 }
 

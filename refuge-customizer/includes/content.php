@@ -30,7 +30,7 @@ function refuge_customizer_close_the_gap_defaults() {
             ),
             array(
                 'number' => '4.3%',
-                'label' => 'of our community supported',
+                'label' => 'Of Our Community Supported',
             ),
             array(
                 'number' => 'But...',
@@ -38,7 +38,7 @@ function refuge_customizer_close_the_gap_defaults() {
             ),
             array(
                 'number' => '66%',
-                'label' => 'live below the poverty line.',
+                'label' => 'Live Below The Poverty Line',
             ),
         ),
         'stats' => array(
