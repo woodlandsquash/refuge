@@ -404,22 +404,12 @@ function refuge_customizer_section_title_html($text, $underline_color = '#d4a84b
 
     $html = '';
     /*
-     * Solid filled brushstroke silhouette (one continuous SVG path):
-     * thick mid, pointed ends, slight lift — no shreds / gaps / blur.
+     * YOU double-wave brush — solid filled ribbons along the exact 2.9.10
+     * centerlines (title-underline-ref-you / brushstroke ref). Not a cigar blob.
      */
-    $underline = '<svg class="refuge-section-title__underline" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
-        . '<path fill="' . esc_attr($underline_color) . '" d="'
-        . 'M2.8 9.6 '
-        . 'C 14 8.2, 28 5.8, 46 6.4 '
-        . 'C 68 7.1, 88 4.9, 110 5.8 '
-        . 'C 132 6.7, 154 4.8, 176 6.2 '
-        . 'C 186 6.9, 194 7.4, 197.2 8.2 '
-        . 'C 198.4 8.6, 198.2 9.2, 196.8 9.6 '
-        . 'C 186 11.2, 164 12.4, 140 11.2 '
-        . 'C 118 10.1, 96 12.6, 74 11.6 '
-        . 'C 52 10.6, 30 12.4, 14 11.4 '
-        . 'C 8 11.0, 4.2 10.4, 2.8 9.6 Z'
-        . '"/>'
+    $underline = '<svg class="refuge-section-title__underline" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+        . '<path class="refuge-section-title__brush refuge-section-title__brush--long" fill="' . esc_attr($underline_color) . '" d="M3.02 5.1 L5.75 4.74 L8.44 4.6 L11.1 4.64 L13.76 4.81 L16.41 5.06 L19.09 5.35 L21.79 5.63 L24.53 5.86 L27.33 5.97 L30.18 5.93 L33.12 5.69 L36.13 5.19 L39.03 4.74 L41.87 4.55 L44.66 4.58 L47.42 4.77 L50.17 5.08 L52.91 5.44 L55.67 5.8 L58.46 6.1 L61.28 6.29 L64.16 6.31 L67.11 6.09 L70.12 5.6 L72.99 5.1 L75.71 4.81 L78.3 4.7 L80.76 4.71 L83.1 4.81 L85.34 4.95 L87.48 5.11 L89.53 5.23 L91.51 5.27 L93.41 5.19 L95.25 4.95 L97.03 4.5 L96.97 4.3 L95.2 4.63 L93.39 4.76 L91.52 4.73 L89.58 4.6 L87.54 4.39 L85.41 4.15 L83.17 3.91 L80.8 3.74 L78.29 3.65 L75.65 3.71 L72.84 3.94 L69.88 4.4 L66.97 4.84 L64.13 5.01 L61.34 4.97 L58.58 4.76 L55.84 4.45 L53.09 4.09 L50.33 3.73 L47.54 3.43 L44.71 3.26 L41.83 3.25 L38.89 3.48 L35.87 4.01 L32.96 4.53 L30.12 4.83 L27.33 4.93 L24.58 4.88 L21.86 4.74 L19.16 4.55 L16.48 4.34 L13.8 4.18 L11.12 4.11 L8.42 4.17 L5.71 4.42 L2.98 4.9 Z"/>'
+        . '<path class="refuge-section-title__brush refuge-section-title__brush--short" fill="' . esc_attr($underline_color) . '" d="M30.02 11.3 L33.62 10.8 L37.21 10.64 L40.79 10.73 L44.37 10.98 L47.97 11.3 L51.57 11.61 L55.19 11.82 L58.82 11.84 L62.47 11.57 L66.12 10.94 L69.61 10.3 L72.98 10.01 L76.25 9.97 L79.4 10.11 L82.46 10.35 L85.4 10.62 L88.24 10.82 L90.96 10.9 L93.55 10.75 L96.02 10.3 L95.98 10.1 L93.53 10.39 L90.96 10.39 L88.28 10.19 L85.48 9.87 L82.54 9.5 L79.48 9.17 L76.27 8.96 L72.94 8.95 L69.47 9.22 L65.88 9.86 L62.33 10.49 L58.78 10.78 L55.21 10.81 L51.63 10.67 L48.03 10.45 L44.43 10.23 L40.81 10.09 L37.19 10.13 L33.58 10.44 L29.98 11.1 Z"/>'
         . '</svg>';
 
     foreach ($parts as $index => $part) {
