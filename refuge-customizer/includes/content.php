@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
  */
 function refuge_customizer_close_the_gap_defaults() {
     return array(
-        'stage_title' => 'Why Does Harvest of Hope Exist',
+        'stage_title' => 'What Has Refuge Accomplished?',
         'beats' => array(
             array(
                 'number' => '15+',

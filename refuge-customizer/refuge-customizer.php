@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Refuge Customizer
  * Description:       Interactive extensions for Refuge Outreach Services. Place the hero title with [refuge_hero_title], Close the Gap with [close_the_gap_animation], Our Programs with [refuge_our_programs], section titles with [refuge_section_title_{slug}], and the join path with [refuge_join_path].
- * Version:           2.9.15
+ * Version:           2.9.16
  * Author:            Refuge Outreach Services
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('REFUGE_CUSTOMIZER_VERSION', '2.9.15');
+define('REFUGE_CUSTOMIZER_VERSION', '2.9.16');
 define('REFUGE_CUSTOMIZER_FILE', __FILE__);
 define('REFUGE_CUSTOMIZER_URL', plugin_dir_url(__FILE__));
 define('REFUGE_CUSTOMIZER_PATH', plugin_dir_path(__FILE__));
@@ -364,6 +364,16 @@ function refuge_customizer_seed_options() {
 
     if ($changed) {
         update_option('refuge_customizer_admin_preview', $preview);
+    }
+
+    // 2.9.16: the circle title names Refuge, not Harvest of Hope. Only replace the old default.
+    if (get_option('refuge_customizer_stage_title_2916', null) === null) {
+        $gap = get_option('refuge_customizer_close_the_gap', null);
+        if (is_array($gap) && isset($gap['stage_title']) && $gap['stage_title'] === 'Why Does Harvest of Hope Exist') {
+            $gap['stage_title'] = 'What Has Refuge Accomplished?';
+            update_option('refuge_customizer_close_the_gap', $gap);
+        }
+        add_option('refuge_customizer_stage_title_2916', '1');
     }
 }
 

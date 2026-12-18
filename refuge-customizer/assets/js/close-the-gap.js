@@ -42,12 +42,15 @@
     var scheduled = false;
     var needsMeasure = true;
     var finalLocked = false;
+    var inSettle = false;
     var SETTLE = 0.76;
     var largeSize = 0;
     var splitSize = 0;
     var restH = 0;
     var barH = 0;
     var startRingTop = -1;
+    var barStart = -1;
+    var narrCached = 0;
 
     function measure() {
       if (root.classList.contains("is-settling") || finalLocked) return;
@@ -135,17 +138,12 @@
       return width;
     }
 
-    function scrollOnce(target) {
+    function scrollByDelta(delta) {
+      if (Math.abs(delta) < 0.5) return;
       var html = document.documentElement;
       var previous = html.style.scrollBehavior;
-      var prevOverflow = html.style.overflow;
       html.style.scrollBehavior = "auto";
-      html.style.overflow = "hidden";
-      var max = Math.max(0, html.scrollHeight - window.innerHeight);
-      if (target > max) target = max;
-      if (target < 0) target = 0;
-      window.scrollTo(0, target);
-      html.style.overflow = prevOverflow;
+      window.scrollTo(0, scrollY() + delta);
       html.style.scrollBehavior = previous;
     }
 
@@ -157,7 +155,7 @@
         var ringBox = ring.getBoundingClientRect();
         if (largeSize < 40 && ringBox.width > 40) largeSize = ringBox.width;
         if (startRingTop < 0 && ringBox.top >= 0 && ringBox.bottom <= window.innerHeight + 1 && ringBox.width > 40) {
-          startRingTop = ringBox.top;
+          startRingTop = ringBox.top - stage.getBoundingClientRect().top;
         }
       }
       if (barH < 20) barH = bar.getBoundingClientRect().height;
@@ -189,6 +187,8 @@
         nodes[i].style.bottom = "";
         nodes[i].style.width = "";
         nodes[i].style.height = "";
+        nodes[i].style.margin = "";
+        nodes[i].style.maxWidth = "";
         nodes[i].style.transform = "";
         nodes[i].style.transition = "";
         nodes[i].style.opacity = "";
@@ -196,32 +196,22 @@
       }
     }
 
-    function raiseBar(rest, u) {
-      var sticky = root.querySelector(".ros-sticky-viewport");
-      var track = root.querySelector(".ros-scroll-track");
-      var V = window.innerHeight;
-      var C = rest < V ? rest : V;
-      var y = scrollY();
-      var barScreen = V + (C - V) * u;
-      document.documentElement.style.overflowAnchor = "none";
-      if (track) {
-        var nextH = Math.max(V, y + barScreen - cache.top);
-        if (Math.abs(track.getBoundingClientRect().height - nextH) > 0.5) track.style.height = nextH + "px";
-      }
-      sticky.style.top = "0px";
-      sticky.style.height = barScreen + "px";
-      sticky.style.background = "var(--ros-cream, #f7f3ec)";
-      sticky.style.transition = "none";
-      stage.style.height = "100%";
-      return barScreen;
+    function placeBar(bar, originTop, u, endBarTop) {
+      if (!bar) return;
+      if (barStart < 0) barStart = bar.getBoundingClientRect().top - originTop;
+      var barTop = barStart + (endBarTop - barStart) * u;
+      bar.style.top = barTop + "px";
+      bar.style.bottom = "auto";
+      bar.style.transition = "none";
     }
 
     function layoutDesktop(u) {
       var rail = root.querySelector(".ros-scroll-rail");
       var ring = root.querySelector(".ros-ring-wrap");
-      raiseBar(restH, u);
+      var bar = root.querySelector(".ros-bottom-stats-bar");
+      var origin = stage.getBoundingClientRect();
       var size = largeSize + (splitSize - largeSize) * u;
-      var startTop = startRingTop >= 0 ? startRingTop : (window.innerHeight * 0.5 + 10 - largeSize / 2);
+      var startTop = startRingTop >= 0 ? startRingTop : (origin.height * 0.5 + 10 - largeSize / 2);
       var top = startTop + (40 - startTop) * u;
       ring.style.width = size + "px";
       ring.style.transition = "none";
@@ -236,80 +226,159 @@
       narrative.style.transition = "none";
       narrative.style.transform = "none";
       narrative.style.top = "40px";
-      narrative.style.bottom = (barH + 40) + "px";
+      narrative.style.bottom = "auto";
+      narrative.style.height = splitSize + "px";
       narrative.style.left = "50%";
       narrative.style.right = "56px";
       narrative.style.width = "auto";
       narrative.style.maxHeight = "none";
+      placeBar(bar, origin.top, u, 40 + splitSize + 40);
     }
 
     function layoutMobile(u) {
       var rail = root.querySelector(".ros-scroll-rail");
       var ring = root.querySelector(".ros-ring-wrap");
       var bar = root.querySelector(".ros-bottom-stats-bar");
+      var origin = stage.getBoundingClientRect();
       narrative.style.left = "20px";
       narrative.style.right = "20px";
       narrative.style.width = "auto";
+      narrative.style.bottom = "auto";
       narrative.style.maxHeight = "none";
+      narrative.style.height = "auto";
+      if (!narrCached) narrCached = narrative.scrollHeight || narrative.offsetHeight || 160;
       var endRing = Math.min(window.innerWidth * 0.46, 220);
-      var size = (largeSize > 40 ? largeSize : endRing) + ((endRing - (largeSize > 40 ? largeSize : endRing)) * u);
-      var narrH = narrative.scrollHeight || narrative.offsetHeight || 160;
-      var bH = bar.getBoundingClientRect().height || barH || 72;
-      var rest = 20 + endRing + 18 + narrH + 18 + bH;
-      var barScreen = raiseBar(rest, u);
+      var from = largeSize > 40 ? largeSize : endRing;
+      var size = from + (endRing - from) * u;
       ring.style.width = size + "px";
       ring.style.transition = "none";
-      var startTop = startRingTop >= 0 ? startRingTop : Math.round(window.innerHeight * 0.44 - size / 2);
+      var startTop = startRingTop >= 0 ? startRingTop : Math.round(origin.height * 0.44 - from / 2);
       var top = startTop + (20 - startTop) * u;
       if (top < 12) top = 12;
       rail.style.left = "50%";
       rail.style.top = (top + size / 2) + "px";
       rail.style.transform = "translate(-50%, -50%)";
       rail.style.transition = "none";
-      var narrTop = top + size + 18;
-      var needed = narrTop + narrH + 18 + bH;
-      if (needed > barScreen) {
-        var sticky = root.querySelector(".ros-sticky-viewport");
-        var track = root.querySelector(".ros-scroll-track");
-        var y = scrollY();
-        sticky.style.height = needed + "px";
-        if (track) track.style.height = Math.max(window.innerHeight, y + needed - cache.top) + "px";
-      }
-      narrative.style.top = narrTop + "px";
-      narrative.style.bottom = "auto";
-      narrative.style.left = "20px";
-      narrative.style.right = "20px";
-      narrative.style.width = "auto";
-      narrative.style.maxHeight = "none";
+      narrative.style.top = (top + size + 18) + "px";
+      narrative.style.height = narrCached + "px";
       narrative.style.transform = "none";
       narrative.style.transition = "none";
       narrative.style.opacity = String(Math.min(1, u / 0.35));
       title.style.opacity = String(Math.max(0, 1 - u / 0.4));
       title.style.transform = "none";
       title.style.transition = "none";
+      placeBar(bar, origin.top, u, 20 + endRing + 18 + narrCached + 18);
+    }
+
+    function pinBox(el, origin) {
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      if (r.width < 1 && r.height < 1) return;
+      el.style.position = "absolute";
+      el.style.margin = "0";
+      el.style.transform = "none";
+      el.style.transition = "none";
+      el.style.right = "auto";
+      el.style.bottom = "auto";
+      el.style.maxWidth = "none";
+      el.style.maxHeight = "none";
+      el.style.left = (r.left - origin.left) + "px";
+      el.style.top = (r.top - origin.top) + "px";
+      el.style.width = r.width + "px";
+      el.style.height = r.height + "px";
+    }
+
+    function tighten(el, marker, targetTop, targetLeft) {
+      if (!el || !marker) return;
+      var now = marker.getBoundingClientRect();
+      var top = parseFloat(el.style.top);
+      var left = parseFloat(el.style.left);
+      if (top !== top || left !== left) return;
+      el.style.top = (top + targetTop - now.top) + "px";
+      el.style.left = (left + targetLeft - now.left) + "px";
     }
 
     function releaseSettle() {
       if (finalLocked) return;
       var sticky = root.querySelector(".ros-sticky-viewport");
       var track = root.querySelector(".ros-scroll-track");
-      if (!sticky) return;
-      // Freeze the last painted settle frame. Swapping to the locked flex
-      // layout, then scrolling again on the next frame, is the end hitch.
+      var rail = root.querySelector(".ros-scroll-rail");
+      var bar = root.querySelector(".ros-bottom-stats-bar");
+      var ring = root.querySelector(".ros-ring-wrap");
+      if (!sticky || !ring || !bar) return;
+      var ringBox = ring.getBoundingClientRect();
+      var barBox = bar.getBoundingClientRect();
+      var titleBox = title.getBoundingClientRect();
+      var narrBox = narrative.getBoundingClientRect();
+      var ringBefore = ringBox.top;
+      var barBefore = barBox.top;
+      var titleBefore = titleBox.top;
+      var stickyBefore = sticky.getBoundingClientRect().top;
+      var titleOpacity = title.style.opacity;
+      var origin = stage.getBoundingClientRect();
+      var gutter = window.innerWidth - document.documentElement.clientWidth;
+      pinBox(rail, origin);
+      pinBox(title, origin);
+      pinBox(narrative, origin);
+      pinBox(bar, origin);
+      if (titleOpacity) title.style.opacity = titleOpacity;
+      var pass;
+      for (pass = 0; pass < 3; pass++) {
+        tighten(rail, ring, ringBefore, ringBox.left);
+        tighten(title, title, titleBefore, titleBox.left);
+        tighten(narrative, narrative, narrBox.top, narrBox.left);
+        tighten(bar, bar, barBefore, barBox.left);
+      }
+      var pinRing = ring.getBoundingClientRect().top;
+      if (Math.abs(pinRing - ringBefore) > 0.5 || Math.abs(bar.getBoundingClientRect().top - barBefore) > 0.5) {
+        if (desktopMode()) layoutDesktop(1);
+        else layoutMobile(1);
+        return;
+      }
+      var boxH = Math.ceil(bar.getBoundingClientRect().bottom - origin.top);
+      if (boxH < 40) return;
       finalLocked = true;
-      var heldTop = sticky.getBoundingClientRect().top;
-      var boxH = sticky.getBoundingClientRect().height;
       document.documentElement.style.overflowAnchor = "none";
+      root.classList.add("is-held");
+      root.classList.remove("is-settling");
       sticky.style.position = "relative";
       sticky.style.top = "0px";
       sticky.style.height = boxH + "px";
+      sticky.style.background = "var(--ros-cream, #f7f3ec)";
       sticky.style.transition = "none";
-      if (track) track.style.height = boxH + "px";
-      root.classList.add("is-held");
-      root.classList.remove("is-settling");
-      var nowTop = sticky.getBoundingClientRect().top;
-      scrollOnce(scrollY() + (nowTop - heldTop));
+      stage.style.height = boxH + "px";
+      if (track) {
+        track.style.height = boxH + "px";
+        track.style.transition = "none";
+      }
+      if (gutter > 0 && window.innerWidth - document.documentElement.clientWidth < gutter - 0.5) {
+        document.documentElement.style.overflowY = "scroll";
+      }
+      var html = document.documentElement;
+      var previous = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+      var ringTarget = ringBefore;
+      if (stickyBefore < -0.2 && stickyBefore > -window.innerHeight) ringTarget = ringBefore - stickyBefore;
+      var guard;
+      for (guard = 0; guard < 8; guard++) {
+        var drift = ring.getBoundingClientRect().top - ringTarget;
+        if (Math.abs(drift) <= 0.2) break;
+        var y0 = scrollY();
+        window.scrollTo(0, y0 + drift);
+        if (Math.abs(scrollY() - y0) < 0.01) break;
+      }
+      html.style.scrollBehavior = previous;
       root.setAttribute("data-ros-settled", "1");
+      // The browser can round the scroll after paint. Nudge a sub-pixel
+      // residual once, and ignore a real later scroll.
+      window.requestAnimationFrame(function () {
+        var left = ring.getBoundingClientRect().top - ringTarget;
+        if (Math.abs(left) <= 0.5 || Math.abs(left) > 3) return;
+        var behavior = html.style.scrollBehavior;
+        html.style.scrollBehavior = "auto";
+        window.scrollTo(0, scrollY() + left);
+        html.style.scrollBehavior = behavior;
+      });
     }
 
     function syncLockedGaps() {
@@ -350,24 +419,27 @@
       }
       captureSizes();
       var p = progress();
+      if (p >= SETTLE) inSettle = true;
+      else if (p < SETTLE - 0.02) inSettle = false;
       var u = 0;
-      if (p > SETTLE) u = (p - SETTLE) / (1 - SETTLE);
+      if (inSettle) u = (p - SETTLE) / (1 - SETTLE);
       if (u < 0) u = 0;
       if (u > 1) u = 1;
-      var beat = u > 0 ? 6 : beatFor(p);
-      apply(beat);
-      if (u > 0) {
+      apply(inSettle ? 6 : beatFor(p));
+      if (inSettle) {
         root.classList.add("is-settling");
         root.style.setProperty("--ros-u", String(Math.round(u * 1000) / 1000));
         if (desktopMode()) layoutDesktop(u);
         else layoutMobile(u);
+        if (LOCK_FINAL_FRAME && u >= 0.998) releaseSettle();
       } else if (root.classList.contains("is-settling")) {
         root.classList.remove("is-settling");
+        barStart = -1;
+        narrCached = 0;
         var track = root.querySelector(".ros-scroll-track");
         if (track) track.style.height = "";
         clearSettleStyles();
       }
-      if (LOCK_FINAL_FRAME && u >= 0.998) releaseSettle();
     }
 
     function schedule() {
