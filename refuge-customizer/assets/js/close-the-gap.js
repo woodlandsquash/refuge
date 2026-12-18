@@ -301,7 +301,7 @@
       el.style.left = (left + targetLeft - now.left) + "px";
     }
 
-    function releaseSettle() {
+    function releaseSettle(preserveView) {
       if (finalLocked) return;
       var sticky = root.querySelector(".ros-sticky-viewport");
       var track = root.querySelector(".ros-scroll-track");
@@ -348,15 +348,19 @@
       // Park the scroll while the track is still tall. WebKit jumps about
       // two screens when this track shrinks, then ignores scrollTo and
       // lands at the top of the page. Moving first keeps the ring put.
+      // An in-page jump sets preserveView false so this park does not
+      // pull the page back to the circle.
       var ringWithin = ring.getBoundingClientRect().top - stage.getBoundingClientRect().top;
       var ringTarget = ringBefore - stickyBefore;
       if (stickyBefore >= -0.2 || stickyBefore <= -window.innerHeight) ringTarget = ringBefore;
-      var sectionDoc = root.getBoundingClientRect().top + scrollY();
-      commitScroll(sectionDoc + ringWithin - ringTarget);
-      var drift = ring.getBoundingClientRect().top - ringTarget;
-      if (Math.abs(drift) > 0.5) commitScroll(scrollY() + drift);
-      if (gutter > 0 && window.innerWidth - document.documentElement.clientWidth < gutter - 0.5) {
-        document.documentElement.style.overflowY = "scroll";
+      if (preserveView !== false) {
+        var sectionDoc = root.getBoundingClientRect().top + scrollY();
+        commitScroll(sectionDoc + ringWithin - ringTarget);
+        var drift = ring.getBoundingClientRect().top - ringTarget;
+        if (Math.abs(drift) > 0.5) commitScroll(scrollY() + drift);
+        if (gutter > 0 && window.innerWidth - document.documentElement.clientWidth < gutter - 0.5) {
+          document.documentElement.style.overflowY = "scroll";
+        }
       }
       sticky.style.position = "relative";
       sticky.style.top = "0px";
@@ -369,6 +373,7 @@
         track.style.transition = "none";
       }
       root.setAttribute("data-ros-settled", "1");
+      if (preserveView === false) return;
       // A toolbar show can move content above this section. Nudge the ring
       // back if that shift is small. A later touch or wheel means the person
       // is scrolling on purpose.
@@ -447,7 +452,7 @@
         root.style.setProperty("--ros-u", String(Math.round(u * 1000) / 1000));
         if (desktopMode()) layoutDesktop(u);
         else layoutMobile(u);
-        if (LOCK_FINAL_FRAME && u >= 0.998) releaseSettle();
+        if (LOCK_FINAL_FRAME && u >= 0.998) releaseSettle(true);
       } else if (root.classList.contains("is-settling")) {
         root.classList.remove("is-settling");
         barStart = -1;
@@ -473,6 +478,36 @@
       needsMeasure = true;
       schedule();
     }
+
+    function collapseForAnchor() {
+      if (finalLocked || reduce) return;
+      captureSizes();
+      inSettle = true;
+      apply(6);
+      root.classList.add("is-settling");
+      if (desktopMode()) layoutDesktop(1);
+      else layoutMobile(1);
+      releaseSettle(false);
+      if (!finalLocked) {
+        var track = root.querySelector(".ros-scroll-track");
+        var sticky = root.querySelector(".ros-sticky-viewport");
+        root.classList.add("is-held");
+        root.classList.remove("is-settling");
+        if (sticky) {
+          sticky.style.position = "relative";
+          sticky.style.top = "0px";
+          sticky.style.height = "auto";
+        }
+        if (track) {
+          track.style.height = "auto";
+          track.style.transition = "none";
+        }
+        finalLocked = true;
+        root.setAttribute("data-ros-settled", "1");
+      }
+    }
+
+    root.rosCollapseForAnchor = collapseForAnchor;
 
     if (reduce) {
       setSlide(5);
@@ -504,9 +539,106 @@
     }
   }
 
+  function anchorTarget(hash) {
+    if (!hash || hash === "#") return null;
+    var id = hash.charAt(0) === "#" ? hash.slice(1) : hash;
+    try { id = decodeURIComponent(id); } catch (err) {}
+    if (!id) return null;
+    return document.getElementById(id);
+  }
+
+  function hrefHash(href) {
+    if (!href) return "";
+    if (href.charAt(0) === "#") return href;
+    try {
+      var url = new URL(href, window.location.href);
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return url.hash;
+    } catch (err) {}
+    return "";
+  }
+
+  function storySitsAbove(root, target) {
+    return !!(root.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING);
+  }
+
+  function storyAboveNeedsCollapse(target) {
+    var roots = document.querySelectorAll(".ros-scroll-story");
+    var i;
+    for (i = 0; i < roots.length; i++) {
+      if (!storySitsAbove(roots[i], target)) continue;
+      if (roots[i].getAttribute("data-ros-settled") !== "1" && typeof roots[i].rosCollapseForAnchor === "function") return true;
+    }
+    return false;
+  }
+
+  function collapseStoriesAbove(target) {
+    var roots = document.querySelectorAll(".ros-scroll-story");
+    var collapsed = false;
+    var i;
+    for (i = 0; i < roots.length; i++) {
+      if (!storySitsAbove(roots[i], target)) continue;
+      if (typeof roots[i].rosCollapseForAnchor === "function") {
+        roots[i].rosCollapseForAnchor();
+        collapsed = true;
+      }
+    }
+    return collapsed;
+  }
+
+  function scrollToTarget(target) {
+    var margin = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+    var y = target.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - margin;
+    var html = document.documentElement;
+    var max = Math.max(0, (html.scrollHeight || 0) - window.innerHeight);
+    if (y > max) y = max;
+    if (y < 0) y = 0;
+    var prevBehavior = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    if (document.scrollingElement) document.scrollingElement.scrollTop = y;
+    html.style.scrollBehavior = prevBehavior;
+  }
+
+  function landOnTarget(target, updateHash) {
+    if (!target) return false;
+    var collapsed = collapseStoriesAbove(target);
+    if (!collapsed && !updateHash) return false;
+    if (updateHash && window.history && window.history.pushState) {
+      window.history.pushState(null, "", "#" + target.id);
+    }
+    scrollToTarget(target);
+    window.requestAnimationFrame(function () { scrollToTarget(target); });
+    return true;
+  }
+
+  function onAnchorClick(event) {
+    var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    var target;
+    if (!link || event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    target = anchorTarget(hrefHash(link.getAttribute("href")));
+    if (!target || !storyAboveNeedsCollapse(target)) return;
+    event.preventDefault();
+    collapseStoriesAbove(target);
+    if (window.history && window.history.pushState) window.history.pushState(null, "", "#" + target.id);
+    scrollToTarget(target);
+    window.requestAnimationFrame(function () { scrollToTarget(target); });
+  }
+
+  function onHashLanding() {
+    landOnTarget(anchorTarget(window.location.hash), false);
+  }
+
+  document.addEventListener("click", onAnchorClick, true);
+  window.addEventListener("hashchange", onHashLanding);
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { boot(25); });
+    document.addEventListener("DOMContentLoaded", function () {
+      boot(25);
+      window.setTimeout(onHashLanding, 0);
+    });
   } else {
     boot(25);
+    window.setTimeout(onHashLanding, 0);
   }
 })();
