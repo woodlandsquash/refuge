@@ -75,11 +75,11 @@ h1.ros-hero-header.ros-hero-title::after {
   display: block;
   overflow: visible;
   pointer-events: none;
-  color: var(--refuge-navy, #214463);
+  color: #ffffff;
 }
 
 .ros-hero-header .ros-hero-underline path {
-  fill: var(--refuge-navy, #214463);
+  fill: #ffffff;
 }
 
 .ros-hero-header .ros-hero-below {

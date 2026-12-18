@@ -21,7 +21,7 @@ $hero_below = trim($hero['below']);
 <?php if ($hero_underlined !== '' || $hero_yellow !== '') : ?>
     <span class="ros-hero-highlight">
 <?php if ($hero_underlined !== '') : ?>
-      <span class="ros-hero-accent"><?php echo esc_html($hero_underlined); ?><?php echo refuge_customizer_marker_underline_svg('ros-hero-underline', 'var(--refuge-navy, #214463)'); ?></span>
+      <span class="ros-hero-accent"><?php echo esc_html($hero_underlined); ?><?php echo refuge_customizer_marker_underline_svg('ros-hero-underline', '#ffffff'); ?></span>
 <?php endif; ?>
 <?php if ($hero_yellow !== '') : ?>
       <span class="ros-hero-yellow"><?php echo esc_html($hero_yellow); ?></span>
