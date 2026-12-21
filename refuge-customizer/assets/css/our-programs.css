@@ -3,12 +3,15 @@
 .refuge-programs {
   --rp-cream: var(--refuge-programs-cream, #fcf1c4);
   --rp-terracotta: var(--refuge-programs-terracotta, #d8704c);
-  --rp-forest: var(--refuge-programs-forest, #52734a);
+  --rp-forest: var(--refuge-programs-forest, var(--refuge-forest, #52734a));
   --rp-navy: var(--refuge-navy, #214463);
+  --rp-white: var(--refuge-white, #fefefe);
   --rp-badge-cream: #f6ebd4;
-  --rp-badge-yellow: #e6b95d;
-  --rp-cta: #22577a;
-  --rp-cta-hover: #1a4560;
+  --rp-badge-yellow: #e6b95d; /* badge chrome — illustration-adjacent */
+  /* Primary CTA: yellow fill + navy text (locked brand) */
+  --rp-cta: var(--refuge-yellow, #ffd100);
+  --rp-cta-text: var(--refuge-navy, #214463);
+  --rp-cta-hover: #f0c400;
   --rp-radius: 22px;
   --rp-gap: clamp(14px, 2vw, 22px);
   box-sizing: border-box;
@@ -60,12 +63,12 @@
 
 .refuge-programs__card--terracotta {
   background: var(--rp-terracotta);
-  color: #fff;
+  color: var(--rp-white);
 }
 
 .refuge-programs__card--forest {
   background: var(--rp-forest);
-  color: #fff;
+  color: var(--rp-white);
 }
 
 .refuge-programs__body {
@@ -86,7 +89,7 @@
   min-height: 24px;
   padding: 5px 12px;
   border-radius: 999px;
-  font-family: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
+  font-family: var(--refuge-body-font, var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -102,7 +105,7 @@
 
 .refuge-programs__card--cream .refuge-programs__badge:not(.refuge-programs__badge--spacer) {
   background: var(--rp-navy);
-  color: #fff;
+  color: var(--rp-white);
 }
 
 .refuge-programs__card--terracotta .refuge-programs__badge:not(.refuge-programs__badge--spacer) {
@@ -124,23 +127,25 @@
   letter-spacing: 0;
 }
 
+.refuge-programs__title--serif,
+.refuge-programs__title--sans {
+  font-family: var(--refuge-heading-font);
+  font-weight: 700;
+}
+
 .refuge-programs__title--serif {
-  font-family: var(--refuge-heading-font), Georgia, "Times New Roman", serif;
-  font-weight: 600;
   color: var(--rp-navy);
 }
 
 .refuge-programs__title--sans {
-  font-family: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  color: #fff;
+  color: var(--rp-white);
 }
 
 .refuge-programs__desc {
   margin: 10px 0 0;
   padding: 0;
   max-width: 62%;
-  font-family: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
+  font-family: var(--refuge-body-font, var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif);
   font-size: 0.95rem;
   font-weight: 400;
   line-height: 1.4;
@@ -152,7 +157,7 @@
 
 .refuge-programs__card--terracotta .refuge-programs__desc,
 .refuge-programs__card--forest .refuge-programs__desc {
-  color: #fff;
+  color: var(--rp-white);
 }
 
 .refuge-programs__cta {
@@ -164,8 +169,8 @@
   border: 0;
   border-radius: 100px;
   background: var(--rp-cta);
-  color: #fff !important;
-  font-family: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
+  color: var(--rp-cta-text) !important;
+  font-family: var(--refuge-body-font, var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.7;
@@ -178,9 +183,9 @@
 .refuge-programs__cta:hover,
 .refuge-programs__cta:focus {
   background: var(--rp-cta-hover);
-  color: #fff !important;
+  color: var(--rp-cta-text) !important;
   text-decoration: none !important;
-  opacity: 0.92;
+  opacity: 0.95;
 }
 
 .refuge-programs__cta:focus-visible {

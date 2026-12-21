@@ -20,8 +20,8 @@ function refuge_customizer_section_title_item_defaults() {
         'label' => 'Join our work',
         'text' => 'How can {{YOU}} join our work?',
         'subtitle' => '',
-        'font_family' => 'zilla',
-        'font_color' => '#1f2a44',
+        'font_family' => 'heading',
+        'font_color' => '#214463',
         'font_size' => '48',
         'show_stars' => true,
         'show_shine' => true,
@@ -453,7 +453,7 @@ function refuge_customizer_section_title_html($text, $underline_color = '#deae64
  */
 function refuge_customizer_section_title_font_css($key) {
     $fonts = refuge_customizer_section_title_fonts();
-    return isset($fonts[$key]) ? $fonts[$key] : $fonts['zilla'];
+    return isset($fonts[$key]) ? $fonts[$key] : $fonts['heading'];
 }
 
 /**

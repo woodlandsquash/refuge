@@ -12,20 +12,20 @@
   --rf-navy: var(--refuge-navy, #214463);
   --rf-yellow: var(--refuge-yellow, #ffd100);
   --rf-gray: var(--refuge-gray, #3a4654);
-  --rf-gold: #deae64;
-  --rf-blue: #22577a;
-  --rf-blue-hover: #1a4560;
+  --rf-gold: var(--refuge-gold, #deae64);
+  --rf-blue: var(--refuge-link, #22577a);
+  --rf-blue-hover: var(--refuge-link-hover, #1a4560);
   --rf-line: #c5ced6;
   --rf-line-hover: #8aa0b3;
-  --rf-fill: #ffffff;
+  --rf-fill: var(--refuge-white, #fefefe);
   --rf-fill-soft: #f7f4ec;
   --rf-error: #b42318;
   --rf-error-bg: #fdf2f0;
-  --rf-success: #168a45;
+  --rf-success: var(--refuge-green, #168a45);
   --rf-success-bg: #eef7f1;
   --rf-radius: 10px;
-  --rf-font: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
-  --rf-heading: var(--et_global_heading_font, "Arvo"), Helvetica, Arial, sans-serif;
+  --rf-font: var(--refuge-body-font, var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif);
+  --rf-heading: var(--refuge-heading-font, var(--et_global_heading_font, "Arvo"), Helvetica, Arial, sans-serif);
   color: var(--rf-gray);
   font-family: var(--rf-font);
 }

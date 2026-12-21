@@ -1,20 +1,20 @@
-/* Reusable section title */
-
-@import url("https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&display=swap");
+/* Reusable section title — Arvo (heading), navy, gold underline */
 
 .refuge-section-title {
-  --refuge-st-color: #1f2a44;
+  /* Locked brand defaults. Size / underline still come from admin when set inline. */
+  --refuge-st-color: var(--refuge-navy, #214463);
   --refuge-st-size: 48px;
-  --refuge-st-font: var(--refuge-display-font, "Zilla Slab", Georgia, serif);
-  --refuge-st-underline: #deae64;
+  --refuge-st-font: var(--refuge-heading-font);
+  --refuge-st-underline: var(--refuge-gold, #deae64);
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
   margin: 0;
   padding: clamp(12px, 2vw, 24px) clamp(12px, 3vw, 32px) 8px;
   text-align: center;
-  color: var(--refuge-st-color);
-  font-family: var(--refuge-st-font);
+  /* Force Arvo for section titles even if a saved admin option still emits Zilla. */
+  color: var(--refuge-navy, #214463);
+  font-family: var(--refuge-heading-font);
 }
 
 .refuge-section-title *,
@@ -37,8 +37,8 @@
   margin: 0;
   padding: 0;
   max-width: none;
-  color: var(--refuge-st-color);
-  font-family: var(--refuge-st-font);
+  color: var(--refuge-navy, #214463);
+  font-family: var(--refuge-heading-font);
   font-size: clamp(1.55rem, 0.55rem + 2.4vw, var(--refuge-st-size));
   font-weight: 700;
   line-height: 1.2;
@@ -100,7 +100,7 @@
   margin: clamp(14px, 2vw, 22px) auto 0;
   max-width: 42rem;
   color: var(--refuge-gray, #3a4654);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--refuge-body-font, var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif);
   font-size: clamp(0.98rem, 0.9rem + 0.3vw, 1.12rem);
   font-weight: 400;
   line-height: 1.55;
