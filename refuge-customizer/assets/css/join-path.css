@@ -1,14 +1,13 @@
 /* Join Path — winding how-you-can-help steps */
 
-@import url("https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&display=swap");
-
 .refuge-join-path {
   --rjp-ink: var(--refuge-navy, #214463);
-  --rjp-path: #c4a574;
+  --rjp-path: #c4a574; /* illustration vine — OK as art; UI gold stays --refuge-gold */
   --rjp-body: var(--refuge-gray, #3a4654);
-  --rjp-link: var(--refuge-navy, #214463);
+  --rjp-link: var(--refuge-link, #22577a);
+  --rjp-link-hover: var(--refuge-link-hover, #1a4560);
   --rjp-rail: 36px;
-  --rjp-flower: #d4a84b;
+  --rjp-flower: #d4a84b; /* illustration only */
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
@@ -16,7 +15,7 @@
   padding: clamp(12px, 2vw, 28px) 0 clamp(28px, 4vw, 48px);
   background: transparent;
   color: var(--rjp-ink);
-  font-family: var(--refuge-heading-font);
+  font-family: var(--refuge-body-font, var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif);
   overflow: visible;
 }
 
@@ -245,7 +244,7 @@
   margin: 0;
   padding: 0;
   color: var(--rjp-ink);
-  font-family: var(--refuge-display-font, "Zilla Slab", Georgia, serif);
+  font-family: var(--refuge-heading-font);
   font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2rem);
   font-weight: 700;
   line-height: 1.15;
@@ -258,7 +257,7 @@
   justify-content: center;
   padding: 5px 12px;
   border-radius: 999px;
-  font-family: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
+  font-family: var(--refuge-body-font, var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif);
   font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.2;
@@ -289,7 +288,7 @@
   margin: 0;
   max-width: 34rem;
   color: var(--rjp-body);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--refuge-body-font, var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif);
   font-size: clamp(0.98rem, 0.92rem + 0.25vw, 1.08rem);
   font-weight: 400;
   line-height: 1.55;
@@ -298,7 +297,7 @@
 .refuge-join-path__link {
   margin-top: 2px;
   color: var(--rjp-link) !important;
-  font-family: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
+  font-family: var(--refuge-body-font, var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif);
   font-size: 0.98rem;
   font-weight: 700;
   line-height: 1.4;
@@ -309,7 +308,7 @@
 
 .refuge-join-path__link:hover,
 .refuge-join-path__link:focus {
-  color: #16324a !important;
+  color: var(--rjp-link-hover) !important;
   opacity: 0.9;
 }
 

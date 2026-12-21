@@ -3,7 +3,7 @@
 .ros-hero-header {
   width: 100%;
   max-width: 100%;
-  color: #fff;
+  color: var(--refuge-white, #fefefe);
   font-family: var(--refuge-display-font, "Zilla Slab", Georgia, serif);
   -webkit-font-smoothing: antialiased;
 }
@@ -19,7 +19,7 @@ h1.ros-hero-header.ros-hero-title {
   padding: 0;
   border: 0;
   background: none;
-  color: #fff;
+  color: var(--refuge-white, #fefefe);
   font-family: var(--refuge-display-font, "Zilla Slab", Georgia, serif);
   font-style: normal;
   letter-spacing: normal;
@@ -46,7 +46,7 @@ h1.ros-hero-header.ros-hero-title::after {
 
 .ros-hero-header .ros-hero-above,
 .ros-hero-header .ros-hero-below {
-  color: #fff;
+  color: var(--refuge-white, #fefefe);
 }
 
 .ros-hero-header .ros-hero-highlight {
@@ -92,7 +92,7 @@ h1.ros-hero-header.ros-hero-title.is-builder-preview {
   max-width: 100%;
   margin: 0;
   padding: 18px 22px 22px;
-  background: #1f4762;
-  color: #fff;
+  background: var(--refuge-navy, #214463);
+  color: var(--refuge-white, #fefefe);
   text-align: left;
 }

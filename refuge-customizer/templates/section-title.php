@@ -14,8 +14,8 @@ if (!defined('ABSPATH')) {
 
 $text = isset($refuge_section_title['text']) ? $refuge_section_title['text'] : '';
 $subtitle = isset($refuge_section_title['subtitle']) ? $refuge_section_title['subtitle'] : '';
-$font_family = refuge_customizer_section_title_font_css(isset($refuge_section_title['font_family']) ? $refuge_section_title['font_family'] : 'zilla');
-$font_color = isset($refuge_section_title['font_color']) ? $refuge_section_title['font_color'] : '#1f2a44';
+$font_family = refuge_customizer_section_title_font_css(isset($refuge_section_title['font_family']) ? $refuge_section_title['font_family'] : 'heading');
+$font_color = isset($refuge_section_title['font_color']) ? $refuge_section_title['font_color'] : '#214463';
 $font_size = isset($refuge_section_title['font_size']) ? (int) $refuge_section_title['font_size'] : 48;
 $underline_color = isset($refuge_section_title['underline_color']) ? $refuge_section_title['underline_color'] : '#deae64';
 $show_stars = !empty($refuge_section_title['show_stars']);

@@ -1,13 +1,38 @@
+/**
+ * Refuge Outreach — locked brand tokens (OSW-16).
+ * Source of truth: Project docs/brand-system.md
+ *
+ * Divi Global Styles remain site-wide for primary/secondary/link/white + Arvo/Lato.
+ * Plugin shortcodes read these --refuge-* aliases.
+ *
+ * CTG brown (#854d47) is NOT a root token — keep --ros-brown in close-the-gap.css only.
+ */
 :root {
-  --refuge-yellow: #ffd100;
+  /* Colors */
+  --refuge-navy: #214463;
+  --refuge-forest: #52734a; /* site secondary (= programs forest) */
+  --refuge-gold: #deae64; /* underlines / sparkles — not CTA fill */
+  --refuge-yellow: #ffd100; /* primary CTA fill */
+  --refuge-link: #22577a;
+  --refuge-link-hover: #1a4560;
+  --refuge-white: #fefefe;
   --refuge-green: #168a45;
   --refuge-gray: #3a4654;
-  --refuge-navy: #214463;
-  --refuge-gold: #deae64;
+
+  /* Programs card art (scoped fills) */
   --refuge-programs-cream: #fcf1c4;
   --refuge-programs-terracotta: #d8704c;
   --refuge-programs-forest: #52734a;
+
+  /* Join-path section background (scoped) */
   --refuge-join-cream: #f7f1e6;
-  --refuge-heading-font: var(--et_global_heading_font, sans-serif), Helvetica, Arial, Lucida, sans-serif;
+
+  /* Typography
+   * Zilla = hero/display only (--refuge-display-font).
+   * Arvo = section headings / inner H1s via Divi heading global.
+   * Lato = body / UI via Divi body global.
+   */
+  --refuge-heading-font: var(--et_global_heading_font, "Arvo"), Helvetica, Arial, Lucida, sans-serif;
+  --refuge-body-font: var(--et_global_body_font, "Lato"), Helvetica, Arial, sans-serif;
   --refuge-display-font: "Zilla Slab", Georgia, serif;
 }

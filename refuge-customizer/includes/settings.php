@@ -421,7 +421,7 @@ function refuge_customizer_render_section_title_edit_screen($action) {
     echo '</select></p>';
 
     echo '<p style="margin:12px 0 0"><label for="refuge-st-color"><strong>Font color</strong></label><br>';
-    echo '<input type="text" class="regular-text" id="refuge-st-color" name="' . esc_attr($base . '[font_color]') . '" value="' . esc_attr($title['font_color']) . '" placeholder="#1f2a44"></p>';
+    echo '<input type="text" class="regular-text" id="refuge-st-color" name="' . esc_attr($base . '[font_color]') . '" value="' . esc_attr($title['font_color']) . '" placeholder="#214463"></p>';
 
     echo '<p style="margin:12px 0 0"><label for="refuge-st-size"><strong>Font size (px)</strong></label><br>';
     echo '<input type="number" min="18" max="96" step="1" id="refuge-st-size" name="' . esc_attr($base . '[font_size]') . '" value="' . esc_attr($title['font_size']) . '"></p>';
